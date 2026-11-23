@@ -37,7 +37,7 @@ function labelFor(id) {
 
 function addLines(section, role, scene, lines, detail = "") {
   for (const line of lines) {
-    const record = { section, role, scene, text: line, detail, status: "active" };
+    const record = { section, role, scene, text: line.replaceAll("<br>", "\n"), detail, status: "active" };
     if (line === settings.craftingBagDialogue) {
       const markup = document.createElement("template");
       markup.innerHTML = line;
@@ -196,7 +196,7 @@ function renderPlainList(content, entries) {
     const name = element("th", labelFor(record.role), "row-role");
     name.scope = "row";
     const detailText = [record.status === "reference" ? statusNames.reference : "", record.detail].filter(Boolean).join(" · ");
-    const dialogueCell = element("td", record.text);
+    const dialogueCell = element("td", record.text, "dialogue-text");
     if (record.html) dialogueCell.innerHTML = record.html;
     row.append(name, element("td", record.scene), dialogueCell, element("td", detailText, "minor"));
   }

@@ -62,6 +62,7 @@ const loadModel = `async loadModel(message = "", modelId = this.modelId, outfitI
   this.modelId = modelId;
   this.modelTexturesId = outfitId;
   this.dialogueId = this.modelList?.characterIds?.[modelId];
+  rememberCharacter(this.dialogueId);
   i(message, 4e3, 10);
   return true;
 }
@@ -103,7 +104,9 @@ const loadNextModel = `async loadNextModel() {
   const models = this.useCDN ? this.modelList.models : this.models;
   if (models.length < 2) return false;
   clearSceneDialogue();
-  const modelId = pickNextIndex(models.length, this.modelId, "model");
+  const characterIds = this.modelList?.characterIds;
+  const modelId = characterIds?.length === models.length ? pickNextCharacterIndex(characterIds, this.modelId) :
+    pickNextIndex(models.length, this.modelId, "model");
   const introduction = this.useCDN ? this.modelList.messages[modelId] : models[modelId].message;
   return this.changeSelection(modelId, 0, introduction);
 }`;
@@ -233,7 +236,7 @@ export function patchRuntimeScenes(source) {
   patched = replaceOnce(patched, 'null===(e=document.getElementById("waifu"))||void 0===e||e.classList.add("waifu-active")}),0)',
     'null===(e=document.getElementById("waifu"))||void 0===e||e.classList.add("waifu-active");showSpecialScene(activeDialogueManager,"reappear",void 0,4e3,11)}),0)', "same-page restoration");
 
-  const pickerImport = 'import { pickDialogue, pickSpecialDialogue, pickToolbarDialogue, tabReturnDialogue } from "./dialogue-picker.js?v=production-7";';
+  const pickerImport = 'import { pickDialogue, pickSpecialDialogue, pickToolbarDialogue, tabReturnDialogue } from "./dialogue-picker.js?v=production-12";';
   const pickerPattern = /import \{ pickDialogue \} from "[^"\n]*dialogue-picker\.js(?:\?[^"\n]*)?";\n?/;
   if (pickerPattern.test(patched)) patched = patched.replace(pickerPattern, pickerImport + "\n");
   else patched = pickerImport + "\n" + patched;
