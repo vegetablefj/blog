@@ -1,12 +1,3 @@
-{{ $totalWordCount := 0 }}
-{{ $totalReadingTime := 0 }}
-{{ $posts := (where .Page.Site.RegularPages "Section" "in" .Site.Params.mainSections) }}
-{{ range $posts }}
-  {{ $totalWordCount = add $totalWordCount .WordCount }}
-  {{ $totalReadingTime = add $totalReadingTime .ReadingTime }}
-{{ end }}
-
-
 <footer id="footer">
   <div style="width: 100%; overflow: hidden">
     <div class="footer-line"></div>
@@ -36,6 +27,13 @@
       </div>
     {{ end }}
     {{ if .Site.Params.footer.count }}
+      {{ $totalWordCount := 0 }}
+      {{ $totalReadingTime := 0 }}
+      {{ $posts := where .Site.RegularPages "Section" "in" .Site.Params.mainSections }}
+      {{ range $posts }}
+        {{ $totalWordCount = add $totalWordCount .WordCount }}
+        {{ $totalReadingTime = add $totalReadingTime .ReadingTime }}
+      {{ end }}
       <div>
         <span class="icon-brush"
           >&nbsp;{{ if gt $totalWordCount 1000 }}

@@ -51,7 +51,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: resources/_gen/images
-          key: hugo-images-${{ runner.os }}-${{ env.HUGO_VERSION }}-${{ github.sha }}
+          key: hugo-images-${{ runner.os }}-${{ env.HUGO_VERSION }}-latest
           restore-keys: |
             hugo-images-${{ runner.os }}-${{ env.HUGO_VERSION }}-
 
@@ -62,12 +62,21 @@ jobs:
           HUGO_BASEURL: ${{ steps.pages.outputs.base_url }}/
         run: hugo --minify --baseURL "$HUGO_BASEURL"
 
+      - name: Fingerprint Hugo image cache
+        id: hugo-image-cache-key
+        env:
+          HUGO_IMAGE_CACHE_HASH: ${{ hashFiles('resources/_gen/images/**') }}
+        run: |
+          if [[ -n "$HUGO_IMAGE_CACHE_HASH" ]]; then
+            echo "key=hugo-images-${RUNNER_OS}-${HUGO_VERSION}-${HUGO_IMAGE_CACHE_HASH}" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Save Hugo image cache
-        if: steps.hugo-image-cache.outputs.cache-hit != 'true'
+        if: steps.hugo-image-cache-key.outputs.key != '' && steps.hugo-image-cache-key.outputs.key != steps.hugo-image-cache.outputs.cache-matched-key
         uses: actions/cache/save@v4
         with:
           path: resources/_gen/images
-          key: ${{ steps.hugo-image-cache.outputs.cache-primary-key }}
+          key: ${{ steps.hugo-image-cache-key.outputs.key }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

@@ -54,7 +54,7 @@
             >
           </meting-js>
         {{ end }}
-        {{ partial "footer.html" . }}
+        {{ partialCached "footer.html" . }}
         {{ if .Site.Params.top.enable }}
           <div class="sidebar-top">
             <div class="sidebar-top-taichi {{ if .Site.Params.top.icon.rotate }}rotate{{ end }}"></div>
