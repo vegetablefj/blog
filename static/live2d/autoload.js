@@ -11,12 +11,12 @@
     styles.href = widgetAssets + "waifu.css";
     const portrait = document.createElement("link");
     portrait.rel = "stylesheet";
-    portrait.href = new URL("portrait.css?v=production-2", localAsset);
+    portrait.href = new URL("portrait.css?v=production-3", localAsset);
     document.head.append(styles, portrait);
 
     const [outfitsResponse] = await Promise.all([
       fetch(new URL("outfits.json", localAsset)),
-      import(new URL("widget.js?v=production-12", localAsset)),
+      import(new URL("widget.js?v=production-13", localAsset)),
     ]);
     if (!outfitsResponse.ok) {
       throw new Error(`Could not load the outfit list: ${outfitsResponse.status}`);

@@ -1,4 +1,4 @@
-import { enableClassicInteractions } from "./classic-interactions.js";
+import { enableClassicInteractions } from "./classic-interactions.js?v=production-1";
 import { installCandidateInputs, setupCandidateModel } from "./cubism-candidates.js?v=production-2";
 import { prepareGifRole } from "./gif-renderer.js?v=production-1";
 import { applyPortrait } from "./portrait.js?v=production-2";
@@ -42,7 +42,7 @@ function resetRenderer(manager) {
 const classicUrl = "https://cdn.jsdelivr.net/npm/live2d-widgets@1.0.1/dist/chunk/index.js";
 const modernUrl = "https://cdn.jsdelivr.net/npm/live2d-widgets@1.0.1/dist/chunk/index2.js";
 
-export async function renderModel(manager, url, manifest, loadScript) {
+export async function renderModel(manager, url, manifest, loadScript, characterId) {
   if (manager.loading) return false;
   const widget = document.getElementById("waifu");
   manager.loading = true;
@@ -76,7 +76,7 @@ export async function renderModel(manager, url, manifest, loadScript) {
       drawn = true;
     } else if (classic) {
       const app = manager.cubism2model = new renderer.default();
-      enableClassicInteractions(app);
+      enableClassicInteractions(app, characterId);
       await app.init("live2d", url, manifest);
       drawn = await waitForCubism2Frame(app);
     } else {

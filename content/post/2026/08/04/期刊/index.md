@@ -1,18 +1,11 @@
 ---
 title: 相关领域的期刊
-description: 综合/代数几何/复几何/表示论等方向的相对重要的期刊的简要介绍
-
-
+description: 56 本数学期刊的收稿范围、创刊年份、年发文量、引用指标、投稿要求及 AI 使用与披露规定。
 date: 2026-08-04T19:55:52+08:00
-lastmod: 2026-08-04T19:55:52+08:00
-
+lastmod: 2026-12-24T22:30:45+08:00
 math: true
 mermaid: false
-
 cover: /blog/post/2026/08/04/期刊/cover.jpg
-
-
-
 categories:
   - 数学小品
 tags:
@@ -20,6 +13,7 @@ tags:
   - 几何
   - AI生成
 ---
+
 # 相关领域的期刊
 
 *封面为北京动物园的某种袋鼠*
@@ -30,513 +24,523 @@ tags:
 
 ## 说明
 
-- 本文中的数据由GPT5.6于2026年8月5日获取, 可能存在不准确之处.  
-*从这里开始皆为GPT生成之内容, 存在一定程度的改写*  
-- 覆盖方向: 综合纯数学, 代数几何, 交换代数, 复几何, 表示论, 几何表示论, 数论, 几何分析及相关领域.
-- 分档说明: S/A/B/C 是便于快速定位的定性分档, 不是官方排名. 同档内不作严格排序. 专业刊和综合刊不宜仅凭引用指标直接横向比较.
+- 收录综合数学期刊及代数几何、复几何、表示论、几何分析等领域的专业期刊，共 56 本。
+- 按各刊近年的学术声誉及其在上述领域的影响力分档，档内大致由高到低排列。
+- 投稿规定核查日期为 2026 年 12 月 24 日。
 
-## 指标与记录口径
+[SS 档](#ss档) · [S 档](#s档) · [A 档](#a档) · [B 档](#b档) · [C 档](#c档) · [数据口径](#数据口径)
 
-- MCQ: Mathematical Citation Quotient, 由 MathSciNet/Mathematical Reviews 计算. 它使用数学文献引用数据和较长引用窗口, 通常比两年 JIF 更适合纯数学, 但仍只是期刊层面的平均指标.
-- JIF: Journal Impact Factor, 由 Clarivate Journal Citation Reports (JCR) 发布. 5-year JIF 使用更长窗口. 文件中凡列出 JIF 或 MCQ, 均尽量标明指标年度和公开页面来源.
-- 近年规模: 主要根据 2023-2025 三个完整出版年度的官网目录, 卷期页, Crossref/OpenAlex 记录和出版商给出的期数或页数作区间估计. 低通常约 25-50 篇/年, 中约 50-100 篇/年, 高约 100-200 篇/年, 很高通常超过 200 篇/年. 对超长论文期刊, 页数和篇数可能给出不同直观印象.
-- OA/费用: Diamond OA 表示读者免费且作者通常不付 APC; Gold OA 表示全文开放但可能收 APC; Hybrid 表示订阅刊内可选择付费 OA; S2O 表示当年是否开放取决于订阅支持. 政策可能逐年变化, 投稿前应再次查看官网. (大概可能也没有那么重要吧)
-- 公开指标: 只记录能在期刊, 出版商或学会官方公开页面直接核验的当前或明确标年数据. 无法公开核验时写为需在 MathSciNet/JCR 查询, 不采用年份不清的第三方聚合值.
+## SS档
 
-## 主要数据来源
+### [Annals of Mathematics](https://annals.math.princeton.edu/) {#annals-of-mathematics}
 
-- 期刊及主办方/出版商官网: 用于核实期刊名称, 主办机构, 出版商, 创刊时间, 办刊范围, 卷期安排, 投稿篇幅政策, OA/APC, 版权政策和当前出版状态. 这些基本事实以官网或主办机构公告为第一来源.
-- <a href="https://mathscinet.ams.org/mathscinet/" target="_blank">MathSciNet / Mathematical Reviews</a>: 用于查询 MSC, 数学文献收录, 论文评论, 参考文献和引用关系, 以及 MCQ. 完整期刊引用数据通常需要机构订阅. AMS 自有期刊页公开展示的 MCQ 也以 MathSciNet 数据为基础.
-- <a href="https://jcr.clarivate.com/jcr/home" target="_blank">Clarivate Journal Citation Reports</a>: 用于查询 JIF, 5-year JIF, 学科分类, 引用分布, cited half-life 等. 完整数据通常需要订阅, 引用时必须同时注明指标年度.
-- <a href="https://www.crossref.org/documentation/retrieve-metadata/rest-api/" target="_blank">Crossref REST API</a>: 用于核验 DOI, ISSN, 题名, 出版年份, 卷期, 文章类型和出版商提交的书目元数据. 按 ISSN 统计发文量时需要排除勘误, 社论, 前后页和重复 online-first 记录.
-- <a href="https://developers.openalex.org/api-reference/sources/list-sources" target="_blank">OpenAlex</a>: 用于辅助核验期刊 source, 分年度 works count, 主题和引用数据. OpenAlex 的引用统计不等同于 JIF, 5-year JIF 或 MCQ.
-- <a href="https://zbmath.org/" target="_blank">zbMATH Open</a>, <a href="https://doaj.org/" target="_blank">DOAJ</a>, <a href="https://projecteuclid.org/" target="_blank">Project Euclid</a>, <a href="https://www.centre-mersenne.org/en/" target="_blank">Centre Mersenne</a>, <a href="https://ems.press/" target="_blank">EMS Press</a>, 以及 <a href="https://msp.org/" target="_blank">MSP</a>: 用于交叉核验数学主题, 卷期目录, OA 状态和平台承载信息. 这些平台不替代 JCR 或 MathSciNet 的指标口径.
+- **简称**　Ann. of Math.
+- **创刊与出版**　1884 年，普林斯顿大学与高等研究院
+- **收稿范围**　综合数学
+- **2025 年发文量**　[约 27 篇](https://api.crossref.org/journals/0003-486X/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[AI 使用与披露](https://annals.math.princeton.edu/submission-guidelines)**　所有稿件均须附 AI Use Declaration，说明是否使用 AI。若 AI 提出了数学思路或证明，须说明具体内容并标明在文中的位置。
 
-特别提醒: 对纯数学投稿而言, 最近 3-5 年是否持续发表与你的 MSC, 方法和文章形态相近的论文, 通常比 JIF 或 MCQ 的小数点差异更重要.
+### [Publications Mathématiques de l’IHÉS](https://pmihes.centre-mersenne.org/) {#publications-mathématiques-de-lihés}
+
+- **简称**　Publ. Math. IHÉS
+- **创刊与出版**　1959 年，IHÉS
+- **收稿范围**　综合数学
+- **2025 年发文量**　[约 9 篇](https://api.crossref.org/journals/1618-1913/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[AI 使用与披露](https://pmihes.centre-mersenne.org/page/submit-article/)**　撰写或准备论文时使用 AI，须在文中单列一节详述用途。编辑部在决定是否录用时会考虑 AI 的使用情况，披露不充分可能导致拒稿。
+
+### [Acta Mathematica](https://www.mittag-leffler.se/publications/acta-mathematica/) {#acta-mathematica}
+
+- **简称**　Acta Math.
+- **创刊与出版**　1882 年，Institut Mittag-Leffler
+- **收稿范围**　综合数学
+- **2025 年发文量**　[约 6 篇](https://api.crossref.org/journals/0001-5962/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[AI 使用与披露](https://ef.msp.org/submit_new.php?j=acta)**　仅作拼写、语法等基础检查时，不需要声明。使用 AI 辅助论证或处理引文，须在稿件和投稿系统中分别说明。主要由 AI 撰写的稿件不予受理。另见[出版方通则](https://intlpress.com/ordering?p=1-1)。
+
+### [Journal of the American Mathematical Society](https://www.ams.org/journals/jams/) {#journal-of-the-american-mathematical-society}
+
+- **简称**　JAMS
+- **创刊与出版**　1988 年，AMS
+- **收稿范围**　纯数学与应用数学
+- **2025 年发文量**　[约 18 篇](https://api.crossref.org/journals/0894-0347/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2024 年 MCQ 4.83](https://www.ams.org/journals/jams/)
+- **[投稿要求](https://www.ams.org/journals/jams/)**　每位作者在任意连续 12 个月内限投 3 篇。特殊情况下可向编委会申请提交第 4 篇。
+- **[AI 使用与披露](https://www.ams.org/publications/journals/policies/UseofArtificialIntelligence)**　使用 AI 撰稿、制图、采集或分析数据，须在方法部分或相应章节说明所用工具及用途。美国数学会未单独说明仅作语言润色时是否需要声明。
+
+### [Inventiones mathematicae](https://link.springer.com/journal/222) {#inventiones-mathematicae}
+
+- **简称**　Invent. Math.
+- **创刊与出版**　1966 年，Springer
+- **收稿范围**　综合数学
+- **2025 年发文量**　[约 88 篇](https://api.crossref.org/journals/0020-9910/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2025 年 JIF 3.8，五年 JIF 4.0](https://link.springer.com/journal/222)
+- **[投稿要求](https://link.springer.com/journal/222/updates/53988082)**　通常须先将稿件上传至 arXiv 等公开预印本库，再用机构邮箱提交预印本编号、链接及 PDF。例外情况须在投稿信中说明。
+- **[AI 使用与披露](https://link.springer.com/journal/222/updates/53772850)**　所有稿件均须在参考文献前设 AI methodology 一节，说明是否使用 AI。如使用 AI，须分别说明语言校对及数学构思、论证或证明方面的用途，并由作者独立核查。
 
 ## S档
 
-### Annals of Mathematics
-- 主办/出版: 普林斯顿大学数学系;与 Institute for Advanced Study 合作编辑
-- 创刊/现系列: 1884
-- 重点领域: 综合;AG,NT,RT,几何,拓扑,分析
-- 近年规模: 低(约 30-50 篇/年)
-- OA/费用: 订阅为主;历史内容分布于 Project Euclid/JSTOR,开放政策以官网为准
-- 公开指标: 公开页未统一给出当前 MCQ/JIF;建议在 MathSciNet/JCR 查询
-- 典型文章: 突破性结果;通常要求对较宽数学读者有意义,而不只是子领域内的技术推进
-- 官方入口: <a href="https://projecteuclid.org/journals/annals-of-mathematics/scope-and-details" target="_blank">Annals of Mathematics</a>
+### [Duke Mathematical Journal](https://www.dukeupress.edu/duke-mathematical-journal) {#duke-mathematical-journal}
 
-### Publications Mathématiques de l'IHÉS
-- 主办/出版: Institut des Hautes Études Scientifiques; 2026 年起由 Centre Mersenne/Le Mersenne 出版.
-- 创刊/现系列: 1959
-- 重点领域: 综合;AG,NT,GRT,拓扑,几何,动力系统
-- 近年规模: 极低(通常约 8-15 篇/年,但文章常很长)
-- OA/费用: 2026 年起为 Diamond OA; 作者无需支付发表费, 读者无需订阅.
-- 公开指标: 当前公开页未给出可统一引用的 MCQ/JIF;需 MathSciNet/JCR 查询
-- 典型文章: 里程碑式,体系性或很长的深度论文;篇数极少
-- 区别/提示: 与一般综合刊相比更偏大型,成熟和长期影响显著的工作.
-- 官方入口: <a href="https://pmihes.centre-mersenne.org/" target="_blank">Publications Mathématiques de l'IHÉS</a>
+- **简称**　DMJ
+- **创刊与出版**　1935 年，Duke University Press
+- **收稿范围**　综合数学
+- **2025 年发文量**　[约 61 篇](https://api.crossref.org/journals/0012-7094/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2021 年 五年 JIF 2.721](https://www.dukeupress.edu/duke-mathematical-journal)
+- **[投稿要求](https://ef.msp.org/submit/duke)**　未曾在同行评议期刊发表数学论文的作者须提供推荐人。
+- **[AI 使用与披露](https://assets-us-01.kc-usercontent.com/f7ca9afb-82c2-002a-a423-84e111d5b498/94530db7-41b5-4832-9b37-59907ff517dc/DMJ%20AI%20Policy.pdf)**　仅检查拼写和语法时，不需要声明。使用 AI 编辑文稿、编排引文、构思或辅助证明，须在篇首说明。涉及论证或引文的，还须按[投稿协议](https://ef.msp.org/submit/duke)在投稿系统中声明。正文须主要由作者本人撰写。
 
-### Inventiones Mathematicae
-- 主办/出版: Springer Nature / Birkhäuser
-- 创刊/现系列: 1966
-- 重点领域: 综合;AG,NT,RT,几何,拓扑,分析
-- 近年规模: 中(约 60-100 篇/年)
-- OA/费用: Hybrid
-- 公开指标: 公开主页未给出稳定的当前 MCQ/JIF;需 MathSciNet/JCR 查询
-- 典型文章: 核心数学领域中的重大新贡献;允许相当专业,但通常需有明显重要性
-- 官方入口: <a href="https://link.springer.com/journal/222" target="_blank">Inventiones Mathematicae</a>
+### [Annales scientifiques de l’École normale supérieure](https://smf.emath.fr/en/publications/annales-scientifiques-de-lens) {#annales-scientifiques-de-lécole-normale-supérieure}
 
-### Journal of the American Mathematical Society
-- 主办/出版: American Mathematical Society (AMS)
-- 创刊/现系列: 1988
-- 重点领域: 综合;纯数学各主要方向
-- 近年规模: 低(约 25-40 篇/年)
-- OA/费用: 订阅为主;AMS 开放选项及作者政策见官网
-- 公开指标: 2024 MCQ 为 4.83 (AMS 官方期刊页). 当前 JIF 和 5-year JIF 需在 JCR 查询.
-- 典型文章: 重大成果,广泛影响或对重要问题的决定性推进
-- 区别/提示: AMS 旗舰研究刊;不要与 Proceedings/Transactions of the AMS 混为同一层级或文章形态.
-- 官方入口: <a href="https://www.ams.org/journals/jams/" target="_blank">Journal of the American Mathematical Society</a>
+- **简称**　Ann. Sci. ENS
+- **创刊与出版**　1864 年，法国数学会
+- **收稿范围**　综合数学
+- **2025 年发文量**　[约 44 篇](https://api.crossref.org/journals/0012-9593/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[投稿要求](https://annales-ens.centre-mersenne.org/index.php/ASENS/information/authors)**　须提供英、法文摘要，各不超过 150 词。法文摘要可在首次修订时补交。
+- **[AI 使用与披露](https://annales-ens.centre-mersenne.org/index.php/ASENS/information/authors)**　所有稿件均须声明是否使用 AI，并详述具体用途。准备阶段可与 AI 讨论，全文须由作者本人撰写。投稿时另请说明是否同意审稿人用 AI 核对计算或技术论证。
 
-### Acta Mathematica
-- 主办/出版: Institut Mittag-Leffler(瑞典皇家科学院研究所);International Press 制作发行
-- 创刊/现系列: 1882
-- 重点领域: 综合;几何,分析,AG,NT,拓扑
-- 近年规模: 极低至低(约 15-30 篇/年)
-- OA/费用: 官方当前页标示全部内容开放
-- 公开指标: 官方页显示 JIF 3.045,5-year JIF 3.75,MCQ 3.63;页面未清楚标注数据年度,引用时应再核对
-- 典型文章: 深度,完整,往往篇幅较长的重要论文
-- 官方入口: <a href="https://projecteuclid.org/journals/acta-mathematica/scope-and-details" target="_blank">Acta Mathematica</a>
+### [Journal of the European Mathematical Society](https://ems.press/journals/jems) {#journal-of-the-european-mathematical-society}
 
-### Annales scientifiques de l'École normale supérieure
-- 主办/出版: École normale supérieure;自 2008 年由 Société Mathématique de France 出版
-- 创刊/现系列: 1864(1889 年后专注数学)
-- 重点领域: 综合;AG,NT,RT,动力系统,分析,几何
-- 近年规模: 低至中(约 40-65 篇/年;每年 6 期)
-- OA/费用: 订阅/开放安排以 SMF 页面为准
-- 公开指标: MCQ 2.09(AMS 公共分销期刊页当前显示)
-- 典型文章: 数学内容实质性强,强调严谨和清晰;可较专业但需有明显重要性
-- 区别/提示: 常简称 Ann. Sci. ENS;不要与其他以"Annales"开头的法国期刊混淆.
-- 官方入口: <a href="https://smf.emath.fr/en/publications/annales-scientifiques-de-lens" target="_blank">Annales scientifiques de l'École normale supérieure</a>
+- **简称**　JEMS
+- **创刊与出版**　1999 年，EMS Press
+- **收稿范围**　纯数学与应用数学，兼收综述
+- **2025 年发文量**　[约 174 篇](https://api.crossref.org/journals/1435-9855/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[篇幅](https://ems.press/journals/jems/submit)**　超过 80 页的稿件，刊方建议改投 Memoirs of the European Mathematical Society。
+- **[投稿要求](https://ems.press/journals/jems/submit)**　每位作者在任意连续 12 个月内限投 1 篇。
+- **[AI 使用与披露](https://ef.msp.org/submit/ems_jems)**　按本刊投稿规定，仅作拼写、语法等基础检查时，不需要声明。使用 AI 辅助论证或处理引文，须在稿件和投稿系统中分别说明。主要由 AI 撰写的稿件不予受理。[EMS Press 通则](https://ems.press/ai-policy)要求声明所有 AI 用途。
 
-### Journal of the European Mathematical Society
-- 主办/出版: European Mathematical Society;EMS Press
-- 创刊/现系列: 1999
-- 重点领域: 综合;纯数学与部分高水平应用数学
-- 近年规模: 高(约 100-150 篇/年;2026 年约 5500 页,12 期)
-- OA/费用: S2O; OA 文章不收 APC. 按当前政策, 非 OA 文章可采用 green OA, 并在 5 年后免费开放.
-- 公开指标: 需 MathSciNet/JCR 查询当前 MCQ/JIF
-- 典型文章: 最高国际标准的综合研究论文;偶尔刊载重要综述
-- 官方入口: <a href="https://ems.press/journals/jems" target="_blank">Journal of the European Mathematical Society</a>
+### [Journal of Differential Geometry](https://math.cas.lehigh.edu/research/journal-differential-geometry) {#journal-of-differential-geometry}
 
-### Duke Mathematical Journal
-- 主办/出版: Duke University Press
-- 创刊/现系列: 1935
-- 重点领域: 综合;AG,RT,GRT,NT,几何,分析
-- 近年规模: 高(约 100-150 篇/年;每年 18 期)
-- OA/费用: 订阅为主;OA 选项见 Duke University Press
-- 公开指标: 官网仍展示较早的 2021 年 5-year JIF 2.721;不宜当作当前值
-- 典型文章: 一流综合成果;对代数几何,表示论和相关交叉尤其友好
-- 区别/提示: 比顶级"小体量"综合刊发文更多,方向适配和编辑匹配非常重要.
-- 官方入口: <a href="https://www.dukeupress.edu/duke-mathematical-journal" target="_blank">Duke Mathematical Journal</a>
+- **简称**　JDG
+- **创刊与出版**　1967 年，Lehigh University
+- **收稿范围**　微分几何及与之相关的微分方程、数学物理、代数几何与几何拓扑
+- **2025 年发文量**　[约 47 篇](https://api.crossref.org/journals/0022-040X/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[投稿要求](https://ef.msp.org/submit_new.php?j=ip_jdg)**　仅接收已在 arXiv 发布的稿件。主要由 AI 生成的稿件不符合本刊的学术标准。
+- **[AI 使用与披露](https://intlpress.com/ordering?p=1-1)**　按出版方规定，仅检查拼写和语法时，通常不需要声明。AI 实质参与构思、研究、编程或起草正文时，须在稿内单列 AI Disclosure Statement。出版方强烈建议声明使用 AI 大幅改写或翻译文字的情况。
+
+### [Forum of Mathematics, Pi](https://www.cambridge.org/core/journals/forum-of-mathematics-pi) {#forum-of-mathematics-pi}
+
+- **简称**　Forum Math. Pi
+- **创刊与出版**　2013 年，Cambridge
+- **收稿范围**　纯数学及相关领域，侧重对多个数学分支有意义的研究
+- **2025 年发文量**　[约 25 篇](https://api.crossref.org/journals/2050-5086/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2025 年 JIF 2.6，五年 JIF 3.3](https://www.cambridge.org/core/journals/forum-of-mathematics-pi/information/about-this-journal/journal-metrics)
+- **[投稿要求](https://www.cambridge.org/core/journals/forum-of-mathematics-pi/information/author-instructions/preparing-your-materials)**　除简短摘要外，须另附 350 至 500 词的研究概述，说明研究背景、与已有工作的关系及主要结果。
+- **[AI 使用与披露](https://www.cambridge.org/core/journals/forum-of-mathematics-pi/information/author-instructions/preparing-your-materials)**　仅用非生成式工具进行基础校对时，不需要声明。使用 AI 生成或翻译文字，须在文中说明，可列于致谢或脚注。用于数据分析的，须在方法部分说明。用于制图的，须在图注中说明。
+
+### [Geometric and Functional Analysis](https://link.springer.com/journal/39) {#geometric-and-functional-analysis-gafa}
+
+- **简称**　GAFA
+- **创刊与出版**　1991 年，Birkhäuser
+- **收稿范围**　几何、分析及相关领域
+- **2025 年发文量**　[约 31 篇](https://api.crossref.org/journals/1016-443X/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2025 年 JIF 2.2，五年 JIF 2.7](https://link.springer.com/journal/39)，[2023 年 MCQ 2.51](https://link.springer.com/journal/39/aims-and-scope)
+- **[AI 使用与披露](https://link.springer.com/journal/39/updates)**　编委会草案建议说明 AI 在构思、证明、阐释及关键计算中的实质性贡献及其程度。[出版方通则](https://group.springernature.com/gp/group/ai/ai-guidance-for-researchers-editors-reviewers)要求在文末声明使用生成式 AI 的情况，包括语言润色。
+
+### [Communications on Pure and Applied Mathematics](https://onlinelibrary.wiley.com/journal/10970312) {#communications-on-pure-and-applied-mathematics}
+
+- **简称**　CPAM
+- **创刊与出版**　1948 年，Courant 研究所与 Wiley
+- **收稿范围**　纯数学与应用数学，包括偏微分方程、概率论、数学物理、几何分析、代数几何及计算数学等
+- **2025 年发文量**　[约 51 篇](https://api.crossref.org/journals/0010-3640/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[AI 使用与披露](https://www.wiley.com/publishing/article/ai-guidelines)**　按出版方规定，仅用 AI 修正语法、提供用词建议或排版时，通常不需要声明。生成、翻译或大幅改写文字，须在致谢中说明。用于研究方法或文献综述，须在方法部分说明。另见[作者指南](https://onlinelibrary.wiley.com/page/journal/10970312/homepage/forauthors.html)。
 
 ## A档
 
-### Compositio Mathematica
-- 主办/出版: Foundation Compositio Mathematica 所有;London Mathematical Society / Cambridge University Press 出版发行
-- 创刊/现系列: 1935
-- 重点领域: AG,NT,代数,拓扑,微分几何,几何分析
-- 近年规模: 中(约 70-100 篇/年;每年 12 期)
-- OA/费用: 订阅/Hybrid
-- 公开指标: 需 MathSciNet/JCR 查询当前值
-- 典型文章: 一流,完整的主流纯数学论文;允许专业化,但最好不只对极少数专家有意义
-- 区别/提示: 比 Journal of Algebraic Geometry 覆盖更广;AG/NT 传统尤其强.
-- 官方入口: <a href="https://www.cambridge.org/core/journals/compositio-mathematica/information/about-this-journal" target="_blank">Compositio Mathematica</a>
+### [Compositio Mathematica](https://compositio.nl/) {#compositio-mathematica}
 
-### Advances in Mathematics
-- 主办/出版: Elsevier
-- 创刊/现系列: 1961
-- 重点领域: 综合;代数,AG,RT,GRT,组合,拓扑,分析
-- 近年规模: 很高(通常超过 250 篇/年)
-- OA/费用: Hybrid
-- 公开指标: 需 JCR/MathSciNet 查询;第三方聚合值不建议直接引用
-- 典型文章: 显著推进,长篇技术工作,新框架或跨方向成果均常见
-- 区别/提示: 体量远大于 Annals/Acta;"Advances"并不表示只收短通讯.
-- 官方入口: <a href="https://www.sciencedirect.com/journal/advances-in-mathematics" target="_blank">Advances in Mathematics</a>
+- **简称**　Compos. Math.
+- **创刊与出版**　1935 年，Foundation Compositio Mathematica
+- **收稿范围**　纯数学
+- **2025 年发文量**　[约 109 篇](https://api.crossref.org/journals/0010-437X/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[AI 使用与披露](https://www.lms.ac.uk/publications/policies/ethicalpolicy)**　根据[本刊提交说明](https://www.lms.ac.uk/publications/compositio-mathematica)，伦敦数学会《伦理规范》第 2.5.2 节要求所有稿件附 AI Declaration，说明是否使用 AI。用于构思、计算、证明、核验或语言润色时，须注明工具、型号、用途及参与程度。
 
-### Mathematische Annalen
-- 主办/出版: Springer Nature
-- 创刊/现系列: 1868
-- 重点领域: 综合;几何,分析,AG,拓扑,代数
-- 近年规模: 很高(通常超过 200 篇/年)
-- OA/费用: Hybrid
-- 公开指标: 需 MathSciNet/JCR 查询当前值
-- 典型文章: 高水平,专业深度较强的完整论文;方向覆盖宽
-- 区别/提示: 不要与 Acta Mathematica,Mathematische Zeitschrift 混淆;其整体定位通常高于后者.
-- 官方入口: <a href="https://link.springer.com/journal/208" target="_blank">Mathematische Annalen</a>
+### [American Journal of Mathematics](https://www.press.jhu.edu/journals/american-journal-mathematics) {#american-journal-of-mathematics}
 
-### American Journal of Mathematics
-- 主办/出版: Johns Hopkins University / Hopkins Press
-- 创刊/现系列: 1878
-- 重点领域: 综合;纯数学主要方向
-- 近年规模: 中(约 50-80 篇/年;双月刊)
-- OA/费用: 订阅为主
-- 公开指标: 当前指标需 JCR/MathSciNet 查询
-- 典型文章: 具有明确理论贡献和较广兴趣的完整研究论文
-- 区别/提示: 是综合研究刊,不是 AMS 旗下期刊;与 American Mathematical Monthly 的定位完全不同.
-- 官方入口: <a href="https://www.press.jhu.edu/journals/american-journal-mathematics" target="_blank">American Journal of Mathematics</a>
+- **简称**　Amer. J. Math.
+- **创刊与出版**　1878 年，Johns Hopkins University Press
+- **收稿范围**　综合数学
+- **2025 年发文量**　[约 39 篇](https://api.crossref.org/journals/1080-6377/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2025 年 JIF 1.9，五年 JIF 2.0](https://www.press.jhu.edu/journals/american-journal-mathematics)
+- **[AI 使用与披露](https://www.press.jhu.edu/journals/american-journal-mathematics)**　所有稿件均须在参考文献前设 AI methodology 一节，说明是否使用 AI。如使用 AI，须区分语言校对与数学构思、论证或证明方面的用途。声明随文发表。
 
-### International Mathematics Research Notices
-- 主办/出版: Oxford University Press
-- 创刊/现系列: 1991
-- 重点领域: 综合;AG,NT,RT,几何,分析等
-- 近年规模: 很高(通常超过 200 篇/年)
-- OA/费用: Hybrid;online-only
-- 公开指标: 2025 JIF 1.1;2025 5-year JIF 1.2(OUP 官方页面)
-- 典型文章: 当前兴趣强,结果集中,相对紧凑;通常不考虑超过约 35 页的稿件
-- 区别/提示: "Notices"不是学会新闻刊;它是正式同行评议研究期刊.
-- 官方入口: <a href="https://academic.oup.com/imrn/pages/about" target="_blank">International Mathematics Research Notices</a>
+### [Journal für die reine und angewandte Mathematik](https://www.degruyterbrill.com/journal/key/crll/html) {#crelle}
 
-### Forum of Mathematics, Pi
-- 主办/出版: Cambridge University Press
-- 创刊/现系列: 2013
-- 重点领域: 综合;要求对较广数学读者具有真实兴趣
-- 近年规模: 低 (Cambridge 指标页显示最近一个完整年度发表 25 篇文章).
-- OA/费用: 完全 OA; 可能收取 APC. 机构协议, 减免资格和当前费用需查看 Cambridge 费用页.
-- 公开指标: 2025 JIF 为 2.6; 2025 5-year JIF 为 3.3 (Cambridge 官方指标页).
-- 典型文章: 最高质量的综合数学论文;定位为领先综合刊的开放获取替代
-- 区别/提示: 与 Forum of Mathematics, Sigma 区分:Pi 的选择性和广泛兴趣要求通常更高.
-- 官方入口: <a href="https://www.cambridge.org/core/journals/forum-of-mathematics-pi/information/about-this-journal" target="_blank">Forum of Mathematics, Pi</a>
+- **简称**　Crelle’s Journal
+- **创刊与出版**　1826 年，De Gruyter Brill
+- **收稿范围**　综合数学
+- **2025 年发文量**　[约 103 篇](https://api.crossref.org/journals/0075-4102/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2025 年 MCQ 1.71，JIF 1.6，五年 JIF 1.6](https://www.degruyterbrill.com/journal/key/crll/html)
+- **[AI 使用与披露](https://www.degruyterbrill.com/publishing/for-authors/author-policies/artificial-intelligence)**　按出版方规定，仅作基础校对和文字编辑时，不需要声明。AI 对稿件任一部分有实质性贡献，须予以说明。涉及研究设计或方法的，须在致谢中说明。期刊不接收由 AI 生成的论文。
 
-### Selecta Mathematica, New Series
-- 主办/出版: Springer Nature / Birkhäuser
-- 创刊/现系列: 1995(New Series;前身始于 1981)
-- 重点领域: 综合;RT,GRT,几何,AG,NT,拓扑
-- 近年规模: 中至高(约 70-120 篇/年;官方称每卷约 3700 页)
-- OA/费用: Hybrid
-- 公开指标: 需 MathSciNet/JCR 查询当前值
-- 典型文章: 高质量且可能开启新视角的论文;偏好观点鲜明,概念性强的工作
-- 区别/提示: 正式名称包含 New Series;引用时常简写为 Selecta Math. (N.S.).
-- 官方入口: <a href="https://link.springer.com/journal/29" target="_blank">Selecta Mathematica, New Series</a>
+### [Cambridge Journal of Mathematics](https://intlpress.com/cjm) {#cambridge-journal-of-mathematics}
 
-### Cambridge Journal of Mathematics
-- 主办/出版: International Press of Boston;与 Cambridge 数学界学术网络有关,但并非 Cambridge University Press 期刊
-- 创刊/现系列: 2013
-- 重点领域: 综合,偏纯数学;AG,NT,几何,分析,拓扑
-- 近年规模: 低 (每年 4 期; 通常约 20-35 篇研究论文/年).
-- OA/费用: 订阅/部分历史内容经 Project Euclid;以 International Press 当前政策为准
-- 公开指标: 2024 JIF 为 2.8; 2024 5-year JIF 为 2.7 (International Press 官方页).
-- 典型文章: 高质量,较小体量,强调高效审稿和较少积压
-- 区别/提示: 最容易混淆之处:出版商是 International Press,不是 Cambridge University Press.
-- 官方入口: <a href="https://intlpress.com/cjm" target="_blank">Cambridge Journal of Mathematics</a>
+- **简称**　Camb. J. Math.
+- **创刊与出版**　2013 年，International Press
+- **收稿范围**　综合数学，以纯数学为主
+- **2025 年发文量**　[约 11 篇](https://api.crossref.org/journals/2168-0949/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2024 年 JIF 2.8，五年 JIF 2.7](https://intlpress.com/journals/journalList?id=1804412787329396737)
+- **[AI 使用与披露](https://intlpress.com/ordering?p=1-1)**　按出版方规定，仅检查拼写和语法时，通常不需要声明。AI 实质参与构思、研究、编程或起草正文时，须在稿内单列 AI Disclosure Statement。出版方强烈建议声明使用 AI 大幅改写或翻译文字的情况。
 
-### Geometric and Functional Analysis (GAFA)
-- 主办/出版: Springer Nature / Birkhäuser
-- 创刊/现系列: 1991
-- 重点领域: 几何分析,微分/辛几何,几何群论,泛函分析,NT 交叉
-- 近年规模: 中(约 45-70 篇/年;每年 6 期)
-- OA/费用: Hybrid
-- 公开指标: MCQ 2.51(Springer 官方 aims page 标注为 2023)
-- 典型文章: 几何与分析中的重大结果,尤其重视跨领域联系
-- 区别/提示: GAFA 是正式通用简称;不等同于一般的 functional analysis 专业刊.
-- 官方入口: <a href="https://link.springer.com/journal/39/aims-and-scope" target="_blank">Geometric and Functional Analysis (GAFA)</a>
+### [Journal of Algebraic Geometry](https://pubs.ams.org/journals/jag/) {#journal-of-algebraic-geometry}
 
-### Journal of Differential Geometry
-- 主办/出版: Lehigh University 所有;International Press 出版
-- 创刊/现系列: 1967
-- 重点领域: 微分几何,GA,几何 PDE,数学物理,AG,几何拓扑
-- 近年规模: 中(约 50-80 篇/年;每年 9 期)
-- OA/费用: 文章发表 4 年后开放
-- 公开指标: 官方页显示 JIF 1.759,5-year JIF 2.093,MCQ 2.02;数据年度未明确,使用前再核对
-- 典型文章: 几何核心结果;可长篇,重视完整性和几何意义
-- 区别/提示: 比 Journal of Geometric Analysis 更偏微分几何核心理论和重大成果.
-- 官方入口: <a href="https://projecteuclid.org/journals/journal-of-differential-geometry/scope-and-details" target="_blank">Journal of Differential Geometry</a>
+- **简称**　JAG
+- **创刊与出版**　1992 年，University Press, Inc.，AMS 发行
+- **收稿范围**　代数几何、奇点理论及相关的复几何与交换代数
+- **2025 年发文量**　[约 17 篇](https://api.crossref.org/journals/1056-3911/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2024 年 MCQ 1.66](https://pubs.ams.org/journals/jag/)
+- **[AI 使用与披露](https://pubs.ams.org/journals/jag/)**　凡使用 AI 或大语言模型，须在稿件中说明所用工具、计算资源、用途及参与程度，并指明涉及的论证、证明或结果。完全由 AI 生成的稿件不予受理。
 
-### Geometry & Topology
-- 主办/出版: Mathematical Sciences Publishers (MSP)
-- 创刊/现系列: 1997
-- 重点领域: 几何与拓扑广义范围;AG,辛几何,几何群论,低维/代数拓扑,GA
-- 近年规模: 高 (每年 9 期; 官方页面给出的年度规模约为 3500-5000 页).
-- OA/费用: S2O; 2023-2026 年文章全部 OA 且无作者费用. 常规模式为订阅制, 文章在发表 6 年后免费开放.
-- 公开指标: 需 MathSciNet/JCR 查询
-- 典型文章: 几何和拓扑中的重要,常为长篇的专业成果
-- 区别/提示: 与 Geometry & Topology Monographs 区分;后者是专著/会议文集系列.
-- 官方入口: <a href="https://msp.org/gt/about/journal/about.html" target="_blank">Geometry & Topology</a>
+### [Geometry & Topology](https://msp.org/gt/about/journal/about.html) {#geometry--topology}
 
-### Communications on Pure and Applied Mathematics
-- 主办/出版: Courant Institute of Mathematical Sciences / New York University;Wiley
-- 创刊/现系列: 1948
-- 重点领域: PDE,GA,概率,数学物理,分析及部分代数/计算交叉
-- 近年规模: 中(约 50-80 篇/年)
-- OA/费用: Hybrid
-- 公开指标: Wiley 官方产品页显示 JIF 2.7;页面未标注年度
-- 典型文章: 重大 PDE,几何分析和数学物理成果;强调广泛影响和分析深度
-- 区别/提示: 名称含 Applied,但并非一般应用数学刊;纯代数通常不适配.
-- 官方入口: <a href="https://www.wiley.com/en-us/journals/Communications%20on%20Pure%20and%20Applied%20Mathematics-p-b10970312" target="_blank">Communications on Pure and Applied Mathematics</a>
+- **简称**　Geom. Topol.
+- **创刊与出版**　1997 年，MSP
+- **收稿范围**　几何与拓扑
+- **2025 年发文量**　[约 84 篇](https://api.crossref.org/journals/1364-0380/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[AI 使用与披露](https://msp.org/gt/about/journal/policies.html)**　仅作语法校对时，不需要声明。其他用途须在稿件中说明。投稿时可注明是否同意审稿人使用 AI。
 
-### Algebra & Number Theory
-- 主办/出版: Mathematical Sciences Publishers (MSP,非营利)
-- 创刊/现系列: 2007
-- 重点领域: 代数,NT,AG,算术几何,CA,RT
-- 近年规模: 中至高(约 80-110 篇/年;12 期,约 2500 页)
-- OA/费用: S2O; 2026 年文章全部 OA 且无作者费用. 常规模式为订阅制并提供延迟免费开放.
-- 公开指标: 需 MathSciNet/JCR 查询当前值
-- 典型文章: 面向较宽代数/数论读者的高水平专业论文
-- 区别/提示: 比 Journal of Algebra 更强调显著性和跨子领域兴趣;比纯 NT 刊覆盖更宽.
-- 官方入口: <a href="https://msp.org/ant/about/journal/about.html" target="_blank">Algebra & Number Theory</a>
+### [Proceedings of the London Mathematical Society](https://www.lms.ac.uk/publications/plms) {#proceedings-of-the-london-mathematical-society}
 
-### Journal of Algebraic Geometry
-- 主办/出版: American Mathematical Society
-- 创刊/现系列: 1992
-- 重点领域: AG,算术几何,模空间,双有理几何,GRT 交叉
-- 近年规模: 低(约 25-45 篇/年)
-- OA/费用: 订阅为主;AMS 政策见官网
-- 公开指标: 2024 MCQ 为 1.66 (AMS 官方期刊页). 当前 JIF 和 5-year JIF 需在 JCR 查询.
-- 典型文章: 重要且完整的代数几何专业成果;不必强求跨整个数学界影响
-- 区别/提示: 与 Journal of Geometric Analysis,Algebraic Geometry 期刊不是同一本.
-- 官方入口: <a href="https://pubs.ams.org/journals/jag/" target="_blank">Journal of Algebraic Geometry</a>
+- **简称**　PLMS
+- **创刊与出版**　1865 年，LMS 与 Wiley
+- **收稿范围**　综合数学
+- **2025 年发文量**　[约 98 篇](https://api.crossref.org/journals/1460-244X/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[篇幅](https://www.lms.ac.uk/publications/plms/submission)**　不限篇幅。
+- **[投稿要求](https://www.lms.ac.uk/publications/plms/submission)**　每位作者在任意连续 12 个月内限投 1 篇。
+- **[AI 使用与披露](https://www.lms.ac.uk/publications/plms/submission)**　所有稿件均须在引言内或引言后设 Methodology 一节，并将内容填入投稿系统。仅作轻微语言润色时，不需要单独声明。涉及实质性计算或 AI 辅助的，须列明工具、型号及相关结果。两者均未使用时也须注明。
 
-### Analysis & PDE
-- 主办/出版: Mathematical Sciences Publishers (MSP)
-- 创刊/现系列: 2008
-- 重点领域: PDE,调和分析,GA,复几何,数学物理
-- 近年规模: 中至高(约 70-110 篇/年;约 10 期)
-- OA/费用: S2O; 2026 年文章全部 OA 且无作者费用. 常规模式为订阅制并提供延迟免费开放.
-- 公开指标: 需 MathSciNet/JCR 查询当前值
-- 典型文章: 重要分析与 PDE 成果;全体编辑参与把关,方向覆盖较宽
-- 区别/提示: 正式刊名常写 Analysis & PDE;不是一般"应用 PDE"期刊.
-- 官方入口: <a href="https://msp.org/apde/about/journal/about.html" target="_blank">Analysis & PDE</a>
+### [Mathematische Annalen](https://link.springer.com/journal/208) {#mathematische-annalen}
+
+- **简称**　Math. Ann.
+- **创刊与出版**　1868 年，Springer
+- **收稿范围**　综合数学
+- **2025 年发文量**　[约 241 篇](https://api.crossref.org/journals/0025-5831/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2025 年 JIF 1.8，五年 JIF 1.9](https://link.springer.com/journal/208)
+- **[投稿要求](https://link.springer.com/journal/208/updates/53965626)**　每位作者在任意连续 12 个月内限投 2 篇，独著与合著均计入。
+- **[AI 使用与披露](https://link.springer.com/journal/208/updates/53966040)**　刊方希望所有作者在稿内附 AI declaration，说明是否使用 AI，并区分校对、语言润色与数学构思、论证、证明等用途。声明随文发表。
+
+### [Algebra & Number Theory](https://msp.org/ant/about/journal/about.html) {#algebra--number-theory}
+
+- **简称**　ANT
+- **创刊与出版**　2007 年，MSP
+- **收稿范围**　代数与数论，包括代数几何与算术几何
+- **2025 年发文量**　[约 65 篇](https://api.crossref.org/journals/1937-0652/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[篇幅](https://msp.org/ant/about/journal/submissions.html)**　不设页数上限。长文的研究成果须与篇幅相称。
+- **[AI 使用与披露](https://msp.org/ant/about/journal/policies.html)**　仅作语言润色时，不需要声明。其他用途须说明 AI 生成或实质性影响了哪些结果、证明、计算或段落。
+
+### [Advances in Mathematics](https://www.sciencedirect.com/journal/advances-in-mathematics) {#advances-in-mathematics}
+
+- **简称**　Adv. Math.
+- **创刊与出版**　1961 年，Elsevier
+- **收稿范围**　纯数学
+- **2025 年发文量**　[约 467 篇](https://api.crossref.org/journals/0001-8708/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[AI 使用与披露](https://www.sciencedirect.com/journal/advances-in-mathematics/publish/guide-for-authors)**　仅检查拼写、语法和参考文献时，不需要声明。使用生成式 AI 辅助写作，须在初稿参考文献前单列声明，说明所用工具、用途及作者的核查情况。
+
+### [Analysis & PDE](https://msp.org/apde/about/journal/about.html) {#analysis--pde}
+
+- **简称**　Anal. PDE
+- **创刊与出版**　2008 年，MSP
+- **收稿范围**　数学分析与偏微分方程
+- **2025 年发文量**　[约 57 篇](https://api.crossref.org/journals/1948-206X/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[投稿要求](https://msp.org/apde/about/journal/policies.html)**　每位作者在任意连续 12 个月内限投 3 篇。
+- **[AI 使用与披露](https://msp.org/apde/about/journal/policies.html)**　仅作语言润色时，不需要声明。其他用途须说明 AI 生成或实质性影响了哪些结果、证明、计算或段落。
+
+### [Selecta Mathematica, New Series](https://link.springer.com/journal/29) {#selecta-mathematica-new-series}
+
+- **简称**　Selecta Math. (N.S.)
+- **创刊与出版**　1995 年（新系列），Birkhäuser
+- **收稿范围**　纯数学各领域及部分应用数学
+- **2025 年发文量**　[约 105 篇](https://api.crossref.org/journals/1022-1824/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2025 年 JIF 1.3，五年 JIF 1.5](https://link.springer.com/journal/29)
+- **[AI 使用与披露](https://group.springernature.com/gp/group/ai/ai-guidance-for-researchers-editors-reviewers)**　按出版方规定，使用生成式 AI 撰稿或润色，须在文末附 AI Use Declaration。用于研究的，还须在方法部分或相应章节详述。另见[作者指南](https://link.springer.com/journal/29/submission-guidelines)。
+
+### [Journal de l’École polytechnique — Mathématiques](https://jep.centre-mersenne.org/) {#journal-de-lécole-polytechnique---mathématiques}
+
+- **简称**　JEP
+- **创刊与出版**　2013 年（首卷 2014 年），École polytechnique
+- **收稿范围**　基础数学与应用数学
+- **2025 年发文量**　[约 38 篇](https://api.crossref.org/journals/2270-518X/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[AI 使用与披露](https://jep.centre-mersenne.org/page/politique-ia_fr/)**　仅作拼写、语法等基础检查时，不需要声明。使用 AI 辅助论证或处理引文，须在稿件和投稿系统中分别说明。违反规定的稿件将被拒，作者一年内不得再投稿。
+
+### [Journal of the Institute of Mathematics of Jussieu](https://www.cambridge.org/core/journals/journal-of-the-institute-of-mathematics-of-jussieu) {#journal-of-the-institute-of-mathematics-of-jussieu}
+
+- **简称**　JIMJ
+- **创刊与出版**　2002 年，IMJ 与 Cambridge
+- **收稿范围**　纯数学及与纯数学密切相关的领域
+- **2025 年发文量**　[约 70 篇](https://api.crossref.org/journals/1475-3030/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[投稿要求](https://ef.msp.org/submit/jimj)**　每位作者在任意连续 12 个月内限投 1 篇。
+- **[AI 使用与披露](https://www.cambridge.org/core/journals/journal-of-the-institute-of-mathematics-of-jussieu/information/author-instructions/preparing-your-materials)**　仅用非生成式工具进行基础校对时，不需要声明。使用 AI 生成或翻译文字，须在致谢或脚注中说明。用于数据分析的，须在方法部分说明。多次提交主要由 AI 生成的稿件可能受到投稿限制。
+
+### [Algebraic Geometry](https://algebraicgeometry.nl/) {#algebraic-geometry}
+
+- **简称**　Algebr. Geom.
+- **创刊与出版**　2014 年，Foundation Compositio Mathematica
+- **收稿范围**　代数几何及相关领域
+- **2025 年发文量**　[约 27 篇](https://api.crossref.org/journals/2214-2584/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[AI 使用与披露](https://euromathsoc.org/code-of-practice)**　欧洲数学会《出版行为准则》要求作者在使用 AI 或其他自动化工具生成内容时说明所用工具及用途。准则未单独规定仅作语言润色或未使用 AI 时是否需要声明。
+
+### [Forum of Mathematics, Sigma](https://www.cambridge.org/core/journals/forum-of-mathematics-sigma) {#forum-of-mathematics-sigma}
+
+- **简称**　Forum Math. Sigma
+- **创刊与出版**　2013 年，Cambridge
+- **收稿范围**　纯数学及相关领域，设代数几何与复几何、微分几何与几何分析等编辑组
+- **2025 年发文量**　[约 200 篇](https://api.crossref.org/journals/2050-5094/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2025 年 JIF 1.3，五年 JIF 1.6](https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/information/about-this-journal/journal-metrics)
+- **[投稿要求](https://cup.msp.org/submit_new.php?j=sigma)**　截至 2026 年 12 月 24 日，代数组和离散数学组暂停收稿。暂停范围不包括代数几何与复几何组。
+- **[AI 使用与披露](https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/information/author-instructions/preparing-your-materials)**　仅用非生成式工具进行基础校对时，不需要声明。使用 AI 生成或翻译文字，须在文中说明，可列于致谢或脚注。用于数据分析的，须在方法部分说明。用于制图的，须在图注中说明。
 
 ## B档
 
-### Algebraic Geometry
-- 主办/出版: Foundation Compositio Mathematica;EMS Press 提供印刷/平台支持
-- 创刊/现系列: 2014
-- 重点领域: AG,算术几何,复代数几何,CA/NT 交叉
-- 近年规模: 低(约 25-45 篇/年)
-- OA/费用: Diamond OA; 电子版对读者免费, 不收投稿费或发表费.
-- 公开指标: 已进入 MathSciNet,Scopus,Web of Science/JCR;当前数值需数据库查询
-- 典型文章: 一流代数几何及相关领域论文,专业匹配度很高
-- 区别/提示: 刊名就是 Algebraic Geometry;不要与 Journal of Algebraic Geometry 混淆.
-- 官方入口: <a href="https://algebraicgeometry.nl/" target="_blank">Algebraic Geometry</a>
+### [Transactions of the American Mathematical Society](https://www.ams.org/journals/tran/) {#transactions-of-the-american-mathematical-society}
 
-### Representation Theory
-- 主办/出版: American Mathematical Society
-- 创刊/现系列: 1997
-- 重点领域: RT,李论,代数群,量子群,GRT,范畴化
-- 近年规模: 低(约 20-40 篇/年;电子连续出版)
-- OA/费用: Diamond OA; 全部文章对读者免费, 作者无需支付发表费.
-- 公开指标: 2024 MCQ 为 0.71 (AMS 官方期刊页). 当前 JIF 收录和数值需在 JCR 查询.
-- 典型文章: 扎实,完整,专业影响明确的表示论论文
-- 区别/提示: 刊名非常通用,引用时应注明 AMS 的期刊 Representation Theory.
-- 官方入口: <a href="https://www.ams.org/journals/ert/" target="_blank">Representation Theory</a>
+- **简称**　Trans. AMS
+- **创刊与出版**　1900 年，AMS
+- **收稿范围**　纯数学与应用数学
+- **2025 年发文量**　[约 261 篇](https://api.crossref.org/journals/0002-9947/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2024 年 MCQ 1.48](https://www.ams.org/journals/tran/)
+- **[篇幅](https://www.ams.org/journals/tran/)**　宜超过 15 个印刷页。
+- **[投稿要求](https://www.ams.org/journals/tran/)**　每位作者在任意连续 12 个月内限投 2 篇。
+- **[AI 使用与披露](https://www.ams.org/publications/journals/policies/UseofArtificialIntelligence)**　使用 AI 撰稿、制图、采集或分析数据，须在方法部分或相应章节说明所用工具及用途。美国数学会未单独说明仅作语言润色时是否需要声明。
 
-### Journal of Algebra
-- 主办/出版: Elsevier(历史上 Academic Press)
-- 创刊/现系列: 1964
-- 重点领域: 群,环,模,RT,同调代数,非交换代数,CA
-- 近年规模: 很高(通常超过 400 篇/年)
-- OA/费用: Hybrid
-- 公开指标: 需 JCR/MathSciNet 查询
-- 典型文章: 实质性代数结果和新方法;可较技术,较专业
-- 区别/提示: 体量很大;与 Journal of Pure and Applied Algebra 相比更偏广义代数结构与表示.
-- 官方入口: <a href="https://www.sciencedirect.com/journal/journal-of-algebra" target="_blank">Journal of Algebra</a>
+### [International Mathematics Research Notices](https://academic.oup.com/imrn/pages/About) {#international-mathematics-research-notices}
 
-### Journal of Pure and Applied Algebra
-- 主办/出版: Elsevier
-- 创刊/现系列: 1971
-- 重点领域: 范畴/同调代数,AG,CA,代数拓扑,逻辑与一般代数结构
-- 近年规模: 很高(通常超过 200 篇/年)
-- OA/费用: Hybrid
-- 公开指标: 需 JCR/MathSciNet 查询
-- 典型文章: 具有一般数学意义或潜在应用的代数理论;常见范畴和同调方法
-- 区别/提示: 刊名中的 Applied 多指代数理论的广泛应用,不等同工程应用数学.
-- 官方入口: <a href="https://www.sciencedirect.com/journal/journal-of-pure-and-applied-algebra" target="_blank">Journal of Pure and Applied Algebra</a>
+- **简称**　IMRN
+- **创刊与出版**　1991 年，Oxford University Press
+- **收稿范围**　综合数学
+- **2025 年发文量**　[约 385 篇](https://api.crossref.org/journals/1687-0247/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2025 年 JIF 1.1，五年 JIF 1.2](https://academic.oup.com/imrn/pages/About)
+- **[篇幅](https://academic.oup.com/imrn/pages/ms_prep_submission)**　通常不考虑超过 35 页的稿件。
+- **[AI 使用与披露](https://academic.oup.com/pages/for-authors/journals/preparing-and-submitting-your-manuscript/ai-principles-for-oxford-journals/policy-on-ai-use-and-disclosure-for-oxford-journals-authors)**　按出版方规定，仅检查拼写、语法或调整参考文献格式时，不需要声明。使用 AI 实质性改写、翻译或生成代码等，须在投稿信和致谢中说明。涉及研究方法的，还应按要求在方法部分说明。
 
-### Journal of Commutative Algebra
-- 主办/出版: Rocky Mountain Mathematics Consortium
-- 创刊/现系列: 2009
-- 重点领域: CA,AG,代数数论,同调代数,半群
-- 近年规模: 低(约 20-35 篇/年;季刊)
-- OA/费用: 文章发表 5 年后开放
-- 公开指标: 官方页显示 JIF 0.407,5-year JIF 0.496,MCQ 0.48;年度未明确
-- 典型文章: 交换代数及紧密相关领域的实质结果;也可能刊载重要综述/会议专辑
-- 区别/提示: 专业受众很集中,引用指标不应与综合刊横比.
-- 官方入口: <a href="https://projecteuclid.org/journals/journal-of-commutative-algebra/scope-and-details" target="_blank">Journal of Commutative Algebra</a>
+### [Journal of the London Mathematical Society](https://www.lms.ac.uk/publications/jlms) {#journal-of-the-london-mathematical-society}
 
-### Algebras and Representation Theory
-- 主办/出版: Springer Nature
-- 创刊/现系列: 1998
-- 重点领域: 环与代数,RT,李/超代数,Hopf/量子代数,范畴化,几何化
-- 近年规模: 高(约 100-150 篇/年)
-- OA/费用: Hybrid
-- 公开指标: 需 MathSciNet/JCR 查询
-- 典型文章: 高水平,原创的结构与表示论论文;覆盖较宽
-- 区别/提示: 比 AMS Representation Theory 更广泛地覆盖各种代数结构;整体体量也更大.
-- 官方入口: <a href="https://link.springer.com/journal/10468/aims-and-scope" target="_blank">Algebras and Representation Theory</a>
+- **简称**　JLMS
+- **创刊与出版**　1926 年，LMS 与 Wiley
+- **收稿范围**　综合数学
+- **2025 年发文量**　[约 326 篇](https://api.crossref.org/journals/1469-7750/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[篇幅](https://www.lms.ac.uk/publications/jlms/submission)**　研究论文至少 18 页，无上限。不足 18 页的稿件可能自动转交 [BLMS](#bulletin-of-the-london-mathematical-society)。
+- **[投稿要求](https://www.lms.ac.uk/publications/jlms/submission)**　每位作者在任意连续 12 个月内限投 2 篇。
+- **[AI 使用与披露](https://www.lms.ac.uk/publications/jlms/submission)**　所有稿件均须在引言内或引言后设 Methodology 一节，并将内容填入投稿系统。仅作轻微语言润色时，不需要单独声明。涉及实质性计算或 AI 辅助的，须列明工具、型号及相关结果。两者均未使用时也须注明。
 
-### Transformation Groups
-- 主办/出版: Springer Nature / Birkhäuser
-- 创刊/现系列: 1996
-- 重点领域: 李群/李代数,代数群,不变量理论,齐性空间,量子群
-- 近年规模: 中(约 50-80 篇/年)
-- OA/费用: Hybrid
-- 公开指标: 需 MathSciNet/JCR 查询
-- 典型文章: 完整证明的新结果;偶尔刊载编辑邀请综述
-- 区别/提示: 重点是群作用和李理论,不是一般群论刊.
-- 官方入口: <a href="https://link.springer.com/journal/31/aims-and-scope" target="_blank">Transformation Groups</a>
+### [Annales de l’Institut Fourier](https://aif.centre-mersenne.org/) {#annales-de-linstitut-fourier}
 
-### Calculus of Variations and Partial Differential Equations
-- 主办/出版: Springer Nature
-- 创刊/现系列: 1993
-- 重点领域: 变分法,PDE,GA,几何测度论,复/微分几何,数学物理
-- 近年规模: 很高(通常超过 200 篇/年)
-- OA/费用: Hybrid
-- 公开指标: 2024 JIF 2.0;2024 5-year JIF 2.4(Springer 官方页面)
-- 典型文章: 高质量变分和 PDE 论文;几何分析交叉非常常见
-- 区别/提示: 比 Analysis & PDE 体量更大,范围更专注于变分/PDE.
-- 官方入口: <a href="https://link.springer.com/journal/526" target="_blank">Calculus of Variations and Partial Differential Equations</a>
+- **简称**　Ann. Inst. Fourier
+- **创刊与出版**　1949 年，Institut Fourier
+- **收稿范围**　综合数学
+- **2025 年发文量**　[约 63 篇](https://api.crossref.org/journals/1777-5310/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[AI 使用与披露](https://aif.centre-mersenne.org/page/journal_presentation_fr/)**　所有稿件均须单列一段，说明是否使用 AI 及其具体贡献。刊方拟于 2027 年 4 月确定新规。此前，若编辑部认为 AI 的贡献不可忽略，稿件将不予送审。
 
-### Journal of the Institute of Mathematics of Jussieu
-- 主办/出版: Institut de Mathématiques de Jussieu;Cambridge University Press
-- 创刊/现系列: 2002
-- 重点领域: 纯数学全领域;AG,NT,RT,几何尤其常见
-- 近年规模: 中(约 60-90 篇/年;每年 6 期)
-- OA/费用: 订阅/Hybrid
-- 公开指标: 需 MathSciNet/JCR 查询
-- 典型文章: 高水平专业成果,范围宽但整体质量门槛较高
-- 区别/提示: 常缩写 JIMJ;不要与 Jussieu 的研究所出版物或会议文集混淆.
-- 官方入口: <a href="https://www.cambridge.org/core/journals/journal-of-the-institute-of-mathematics-of-jussieu/information/about-this-journal" target="_blank">Journal of the Institute of Mathematics of Jussieu</a>
+### [Annali della Scuola Normale Superiore di Pisa – Classe di Scienze](https://journals.sns.it/index.php/annaliscienze/about) {#annali-pisa}
 
-### Journal de l'École polytechnique - Mathématiques
-- 主办/出版: École polytechnique; 由 Centre Mersenne 提供平台和制作支持, 基础设施由 CNRS 与 Université Grenoble Alpes 支持.
-- 创刊/现系列: 2013 年启动; 第 1 卷于 2014 年出版. 继承历史 Journal de l'École polytechnique (1795-1939) 的数学传统.
-- 重点领域: 基础与应用数学全领域;几何,分析,AG,NT 等
-- 近年规模: 低(约 30-50 篇/年)
-- OA/费用: Diamond/Fair OA; 文章即时免费开放, 不收作者费用.
-- 公开指标: 需 MathSciNet/JCR 查询;年轻刊应更多看近年目录和编辑委员会
-- 典型文章: 力求达到国际高水平综合刊标准的原创研究论文
-- 区别/提示: 现代 JEP 是新系列;不要把 1795 年当作当前期刊连续创刊年.
-- 官方入口: <a href="https://jep.centre-mersenne.org/" target="_blank">Journal de l'École polytechnique - Mathématiques</a>
+- **简称**　Ann. Sc. Norm. Super. Pisa
+- **创刊与出版**　1871 年（1932 年起专注数学），Scuola Normale Superiore
+- **收稿范围**　纯数学与应用数学
+- **2025 年发文量**　[约 105 篇](https://api.crossref.org/journals/0391-173X/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[AI 使用与披露](https://journals.sns.it/index.php/annaliscienze/Submissioninformation)**　刊方优先考虑未借助生成式 AI 完成的研究。凡使用生成式 AI，均须说明使用位置及具体方式。
 
-### Proceedings of the London Mathematical Society
-- 主办/出版: London Mathematical Society;Oxford University Press
-- 创刊/现系列: 1865
-- 重点领域: 综合;纯数学各方向
-- 近年规模: 中(约 70-100 篇/年)
-- OA/费用: 订阅/Hybrid
-- 公开指标: 当前值需 JCR/MathSciNet 或 OUP 官方 metrics 页面核验
-- 典型文章: 重要,完整,有充分理论内容的专业成果
-- 区别/提示: 虽然叫 Proceedings,但不是普通会议论文集;与 Bulletin/Journal of the LMS 定位不同.
-- 官方入口: <a href="https://academic.oup.com/plms" target="_blank">Proceedings of the London Mathematical Society</a>
+### [Documenta Mathematica](https://ems.press/journals/dm) {#documenta-mathematica}
 
-### Mathematical Research Letters
-- 主办/出版: International Press of Boston
-- 创刊/现系列: 1994
-- 重点领域: 综合;几何,代数,分析,NT
-- 近年规模: 中(约 50-80 篇/年)
-- OA/费用: 新卷访问政策以 International Press 为准;Project Euclid 上旧内容开放
-- 公开指标: 2024 JIF 为 0.6; 2024 5-year JIF 为 0.8 (International Press 官方页).
-- 典型文章: 结果集中,篇幅相对紧凑,想法清楚的重要论文;也偶刊特别有价值的研究公告
-- 区别/提示: Letters 不代表非严格或只收极短稿;仍要求完整论文和全体编辑批准.
-- 官方入口: <a href="https://intlpress.com/mrl" target="_blank">Mathematical Research Letters</a>
+- **简称**　Doc. Math.
+- **创刊与出版**　1996 年，EMS Press
+- **收稿范围**　综合数学
+- **2025 年发文量**　[约 74 篇](https://api.crossref.org/journals/1431-0643/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[AI 使用与披露](https://ef.msp.org/submit_new.php?j=ems_dm)**　按本刊投稿规定，仅作拼写、语法等基础检查时，不需要声明。使用 AI 辅助论证或处理引文，须在稿件和投稿系统中分别说明。主要由 AI 撰写的稿件不予受理。[EMS Press 通则](https://ems.press/ai-policy)要求声明所有 AI 用途。
 
-### Annales de l'Institut Fourier
-- 主办/出版: Association des Annales de l'Institut Fourier;Institut Fourier/CNRS/Université Grenoble Alpes 支持;Centre Mersenne
-- 创刊/现系列: 1949
-- 重点领域: 综合;几何,分析,NT,AG,动力系统
-- 近年规模: 中(官方称约 80 篇/年;通常 6 期)
-- OA/费用: Diamond OA;自 2015 年即时开放,无作者费
-- 公开指标: 需 MathSciNet/JCR 查询;专业声誉和方向匹配比单一指标更重要
-- 典型文章: 原创且重要的综合数学论文;高度专业稿需写得让较广读者可进入
-- 区别/提示: 不要与 Annales Henri Poincaré,Annales scientifiques de l'ENS 等法文刊名混淆.
-- 官方入口: <a href="https://aif.centre-mersenne.org/page/journal_presentation_en/" target="_blank">Annales de l'Institut Fourier</a>
+### [Calculus of Variations and Partial Differential Equations](https://link.springer.com/journal/526) {#calculus-of-variations-and-partial-differential-equations}
+
+- **简称**　Calc. Var.
+- **创刊与出版**　1993 年，Springer
+- **收稿范围**　变分法与偏微分方程，包括几何测度论、微分几何和复几何中的变分问题
+- **2025 年发文量**　[约 305 篇](https://api.crossref.org/journals/1432-0835/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2025 年 JIF 2.1，五年 JIF 2.4](https://link.springer.com/journal/526)
+- **[投稿要求](https://www.springer.com/journal/526/updates/54020010)**　每位作者在任意连续 12 个月内限投 2 篇，独著与合著均计入。
+- **[AI 使用与披露](https://group.springernature.com/gp/group/ai/ai-guidance-for-researchers-editors-reviewers)**　按出版方规定，使用生成式 AI 撰稿或润色，须在文末附 AI Use Declaration。用于研究的，还须在方法部分或相应章节详述。核查时未能访问[本刊指南](https://link.springer.com/journal/526/submission-guidelines)。
+
+### [Mathematical Research Letters](https://intlpress.com/mrl) {#mathematical-research-letters}
+
+- **简称**　Math. Res. Lett.
+- **创刊与出版**　1994 年，International Press
+- **收稿范围**　数学各领域的原创研究，偶尔刊载综述和研究简报
+- **2025 年发文量**　[约 66 篇](https://api.crossref.org/journals/1945-001X/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2025 年 JIF 0.6，五年 JIF 0.8](https://intlpress.com/journals/journalList?id=1804416324302073857)
+- **[投稿要求](https://ef.msp.org/submit_new.php?j=ip_mrl)**　仅接收已在 arXiv 发布的稿件。
+- **[AI 使用与披露](https://ef.msp.org/submit_new.php?j=ip_mrl)**　仅作拼写、语法等基础检查时，不需要声明。使用 AI 辅助论证或处理引文，须在稿件和投稿系统中分别说明。主要由 AI 撰写的稿件不予受理。另见[出版方规定](https://intlpress.com/ordering?p=1-1)。
+
+### [Épijournal de Géométrie Algébrique](https://epiga.episciences.org/) {#épijournal-de-géométrie-algébrique}
+
+- **简称**　Épiga
+- **创刊与出版**　2016 年（首卷 2017 年），Épisciences
+- **收稿范围**　广义的代数几何，包括复几何、算术几何、代数群及表示论
+- **2025 年发文量**　[约 29 篇](https://api.crossref.org/journals/2491-6765/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[投稿要求](https://epiga.episciences.org/page/information)**　须先将稿件上传至 arXiv 或 HAL，再凭预印本编号投稿。
+- **[AI 使用与披露](https://epiga.episciences.org/page/a-propos)**　AI 对论文的任何贡献均须声明，刊方未指定声明位置。AI 不得署名，作者对全文负责。
+
+### [Representation Theory](https://www.ams.org/journals/ert/) {#representation-theory}
+
+- **简称**　Represent. Theory
+- **创刊与出版**　1997 年，AMS
+- **收稿范围**　表示论及相关领域
+- **2025 年发文量**　[约 24 篇](https://api.crossref.org/journals/1088-4165/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2024 年 MCQ 0.71](https://www.ams.org/journals/ert/)
+- **[AI 使用与披露](https://www.ams.org/publications/journals/policies/UseofArtificialIntelligence)**　使用 AI 撰稿、制图、采集或分析数据，须在方法部分或相应章节说明所用工具及用途。美国数学会未单独说明仅作语言润色时是否需要声明。
+
+### [Mathematische Zeitschrift](https://link.springer.com/journal/209) {#mathematische-zeitschrift}
+
+- **简称**　Math. Z.
+- **创刊与出版**　1918 年，Springer
+- **收稿范围**　纯数学与应用数学
+- **2025 年发文量**　[约 253 篇](https://api.crossref.org/journals/0025-5874/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2025 年 JIF 1.1，五年 JIF 1.1](https://link.springer.com/journal/209)
+- **[AI 使用与披露](https://link.springer.com/journal/00209/submission-guidelines)**　按本刊作者指南，仅作语言润色时，不需要声明。使用大语言模型的其他情况须在方法部分或相应章节说明。[出版方通则](https://group.springernature.com/gp/group/ai/ai-guidance-for-researchers-editors-reviewers)要求在文末声明使用生成式 AI 润色的情况。
+
+### [Nagoya Mathematical Journal](https://www.cambridge.org/core/journals/nagoya-mathematical-journal) {#nagoya-mathematical-journal}
+
+- **简称**　Nagoya Math. J.
+- **创刊与出版**　1950 年，Foundation Nagoya Mathematical Journal
+- **收稿范围**　纯数学
+- **2025 年发文量**　[约 47 篇](https://api.crossref.org/journals/0027-7630/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[AI 使用与披露](https://www.cambridge.org/core/services/publishing-ethics/authorship-and-contributorship-journals)**　剑桥大学出版社要求在文中说明 AI 对研究内容的具体贡献。本刊未单独规定仅作语言润色或未使用 AI 时是否需要声明。
+
+### [Transformation Groups](https://link.springer.com/journal/31) {#transformation-groups}
+
+- **简称**　Transform. Groups
+- **创刊与出版**　1996 年，Birkhäuser
+- **收稿范围**　变换群及其作用，包括李群与李代数、代数群、全纯变换群、齐性空间与不变量理论等
+- **2025 年发文量**　[约 40 篇](https://api.crossref.org/journals/1531-586X/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2025 年 JIF 0.6，五年 JIF 0.6](https://link.springer.com/journal/31)
+- **[AI 使用与披露](https://link.springer.com/journal/31/submission-guidelines)**　按本刊作者指南，仅作语言润色时，不需要声明。使用大语言模型的其他情况须在方法部分或相应章节说明。[出版方通则](https://group.springernature.com/gp/group/ai/ai-guidance-for-researchers-editors-reviewers)要求在文末声明使用生成式 AI 润色的情况。
+
+### [Communications in Analysis and Geometry](https://intlpress.com/cag) {#communications-in-analysis-and-geometry}
+
+- **简称**　Comm. Anal. Geom.
+- **创刊与出版**　1993 年，International Press
+- **收稿范围**　分析与几何
+- **2025 年发文量**　[约 59 篇](https://api.crossref.org/journals/1944-9992/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[投稿要求](https://ef.msp.org/submit_new.php?j=ip_cag)**　主要由 AI 生成的稿件不符合本刊的学术标准。
+- **[AI 使用与披露](https://intlpress.com/ordering?p=1-1)**　按出版方规定，仅检查拼写和语法时，通常不需要声明。AI 实质参与构思、研究、编程或起草正文时，须在稿内单列 AI Disclosure Statement。出版方强烈建议声明使用 AI 大幅改写或翻译文字的情况。
+
+### [Bulletin of the London Mathematical Society](https://www.lms.ac.uk/publications/blms) {#bulletin-of-the-london-mathematical-society}
+
+- **简称**　BLMS
+- **创刊与出版**　1969 年，LMS 与 Wiley
+- **收稿范围**　综合数学，刊载短篇研究论文与综述
+- **2025 年发文量**　[约 269 篇](https://api.crossref.org/journals/1469-2120/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[篇幅](https://www.lms.ac.uk/publications/blms/submission)**　研究论文不超过 20 页。超过 20 页的稿件可能自动转交 [JLMS](#journal-of-the-london-mathematical-society)。综述不限篇幅。
+- **[投稿要求](https://www.lms.ac.uk/publications/blms/submission)**　每位作者在任意连续 12 个月内限投 2 篇。
+- **[AI 使用与披露](https://www.lms.ac.uk/publications/blms/submission)**　所有稿件均须在引言内或引言后设 Methodology 一节，并将内容填入投稿系统。仅作轻微语言润色时，不需要单独声明。涉及实质性计算或 AI 辅助的，须列明工具、型号及相关结果。两者均未使用时也须注明。
+
+### [Michigan Mathematical Journal](https://lsa.umich.edu/math/centers-outreach/michigan-mathematical-journal.html) {#michigan-mathematical-journal}
+
+- **简称**　Michigan Math. J.
+- **创刊与出版**　1952 年，密歇根大学数学系
+- **收稿范围**　综合数学
+- **2025 年发文量**　[约 40 篇](https://api.crossref.org/journals/0026-2285/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[AI 使用与披露](https://lsa.umich.edu/math/centers-outreach/michigan-mathematical-journal.html)**　所有稿件均须附 AI Statement，说明研究或写作中是否使用 AI、具体用途及作者对全文承担的责任。声明可列为不编号的注释。主要由生成式 AI 撰写的稿件不予受理。
+
+### [Journal of Algebra](https://www.sciencedirect.com/journal/journal-of-algebra) {#journal-of-algebra}
+
+- **简称**　J. Algebra
+- **创刊与出版**　1964 年，Elsevier
+- **收稿范围**　代数，包括计算代数
+- **2025 年发文量**　[约 562 篇](https://api.crossref.org/journals/0021-8693/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[AI 使用与披露](https://www.sciencedirect.com/journal/journal-of-algebra/publish/guide-for-authors)**　仅检查拼写、语法和参考文献时，不需要声明。使用生成式 AI 辅助写作，须在初稿参考文献前单列声明，说明所用工具、用途及作者的核查情况。
+
+### [Moduli](https://moduli.nl/) {#moduli}
+
+- **创刊与出版**　2024 年（首卷），Foundation Compositio Mathematica
+- **收稿范围**　模空间及相关理论
+- **2025 年发文量**　[约 21 篇](https://api.crossref.org/journals/2977-1382/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[AI 使用与披露](https://www.lms.ac.uk/publications/policies/ethicalpolicy)**　根据[本刊提交说明](https://www.lms.ac.uk/publications/moduli)，伦敦数学会《伦理规范》第 2.5.2 节要求所有稿件附 AI Declaration，说明是否使用 AI。用于构思、计算、证明、核验或语言润色时，须注明工具、型号、用途及参与程度。
 
 ## C档
 
-### Journal of Lie Theory
-- 主办/出版: 2026 年起由 Université de Reims Champagne-Ardenne 所有, 并通过 Centre Mersenne 出版; 此前由 Heldermann Verlag 出版.
-- 创刊/现系列: 1991(1994 年改为现名)
-- 重点领域: 李群/李代数,RT,代数群,齐性空间,调和分析,量子群
-- 近年规模: 低(约 25-40 篇/年;4 期,约 800 页)
-- OA/费用: 2026 年起为 Diamond OA; 采用 CC BY 4.0, 不收作者费用.
-- 公开指标: 当前值需 MathSciNet/JCR 查询
-- 典型文章: 主题明确的李理论和相关表示论专业论文
-- 官方入口: <a href="https://jolt.centre-mersenne.org/page/home_en/" target="_blank">Journal of Lie Theory</a>
+### [Proceedings of the American Mathematical Society](https://www.ams.org/journals/proc/) {#proceedings-of-the-american-mathematical-society}
 
-### Épijournal de Géométrie Algébrique
-- 主办/出版: EpiGA / Episciences;CCSD,CNRS 等开放基础设施支持
-- 创刊/现系列: 2016(首卷随后出版)
-- 重点领域: 广义 AG;复/算术几何,代数群,RT
-- 近年规模: 极低(约 10-20 篇/年)
-- OA/费用: Diamond OA;作者保留权利,无作者或读者费用
-- 公开指标: 新而小的专业刊,传统引用指标可比性有限;建议查 MathSciNet/zbMATH 收录与近年目录
-- 典型文章: 严格同行评议的专业研究论文;overlay/开放仓储工作流
-- 区别/提示: "Épijournal"不是预印本目录,文章经过正常编辑和审稿.
-- 官方入口: <a href="https://epiga.episciences.org/" target="_blank">Épijournal de Géométrie Algébrique</a>
+- **简称**　Proc. AMS
+- **创刊与出版**　1950 年，AMS
+- **收稿范围**　纯数学与应用数学，限短篇研究论文
+- **2025 年发文量**　[约 413 篇](https://api.crossref.org/journals/1088-6826/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2024 年 MCQ 0.85](https://www.ams.org/journals/proc/)
+- **[篇幅](https://www.ams.org/journals/proc/)**　按 AMS-LaTeX 排版，不超过 15 个印刷页。
+- **[投稿要求](https://www.ams.org/journals/proc/)**　每位作者在任意连续 12 个月内限投 3 篇。
+- **[AI 使用与披露](https://www.ams.org/publications/journals/policies/UseofArtificialIntelligence)**　使用 AI 撰稿、制图、采集或分析数据，须在方法部分或相应章节说明所用工具及用途。美国数学会未单独说明仅作语言润色时是否需要声明。
 
-### Journal of Number Theory
-- 主办/出版: Elsevier(历史上 Academic Press)
-- 创刊/现系列: 1969
-- 重点领域: NT 全领域,算术几何,计算数论
-- 近年规模: 很高(通常超过 200 篇/年)
-- OA/费用: Hybrid;具体延迟开放和栏目政策以 Elsevier 当前页面为准
-- 公开指标: 需 JCR/MathSciNet 查询
-- 典型文章: 数论覆盖宽;可容纳长篇,一般栏目和计算数论工作
-- 区别/提示: 体量和范围明显大于 Algebra & Number Theory.
-- 官方入口: <a href="https://www.sciencedirect.com/journal/journal-of-number-theory" target="_blank">Journal of Number Theory</a>
+### [Algebraic Combinatorics](https://alco.centre-mersenne.org/) {#algebraic-combinatorics}
 
-### Research in Number Theory
-- 主办/出版: Springer Nature
-- 创刊/现系列: 2015
-- 重点领域: NT,算术几何,传统与新兴交叉方向
-- 近年规模: 中(约 70-100 篇/年;通常每年 4 期)
-- OA/费用: Hybrid
-- 公开指标: 需 JCR/MathSciNet 查询
-- 典型文章: 高质量且范围较集中的数论论文;也刊载综合性综述
-- 区别/提示: 较年轻;不要与 Research in the Mathematical Sciences 混淆.
-- 官方入口: <a href="https://link.springer.com/journal/40993" target="_blank">Research in Number Theory</a>
+- **简称**　Algebr. Comb.
+- **创刊与出版**　2018 年（首卷），Centre Mersenne
+- **收稿范围**　代数组合及组合数学与其他数学分支的交叉领域
+- **2025 年发文量**　[约 63 篇](https://api.crossref.org/journals/2589-5486/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[AI 使用与披露](https://alco.centre-mersenne.org/page/journal-policy_en/)**　仅用于检查错别字等事务性工作时，不需要声明。其他用途须在文中说明。使用 AI 寻找证明时，作者须独立核验，并在文中给出可供读者复核的完整论证。
 
-### Communications in Analysis and Geometry
-- 主办/出版: International Press of Boston
-- 创刊/现系列: 1993
-- 重点领域: 经典分析,PDE,AG,微分几何,拓扑
-- 近年规模: 中(公开数据库约 50-60 篇/年)
-- OA/费用: 订阅/历史内容开放情况以官网与 Project Euclid 为准
-- 公开指标: 需 JCR/MathSciNet 查询
-- 典型文章: 分析与几何交叉的专业成果,尤其是曲率,几何流和几何 PDE
-- 区别/提示: 不要与 Communications on Pure and Applied Mathematics 或 Journal of Geometric Analysis 混淆.
-- 官方入口: <a href="https://projecteuclid.org/journals/communications-in-analysis-and-geometry/scope-and-details" target="_blank">Communications in Analysis and Geometry</a>
+### [Journal of Number Theory](https://www.sciencedirect.com/journal/journal-of-number-theory) {#journal-of-number-theory}
 
-### The Journal of Geometric Analysis
-- 主办/出版: Springer Nature
-- 创刊/现系列: 1990(首卷 1991)
-- 重点领域: 分析-几何-PDE;复动力,Ricci flow,黎曼几何,调和分析
-- 近年规模: 很高(约 250-350 篇/年)
-- OA/费用: Hybrid
-- 公开指标: 需 JCR/MathSciNet 查询;公开聚合数据库显示体量很大
-- 典型文章: 几何分析和相关应用的新结果,也接收高水平综述
-- 区别/提示: 与 Journal of Differential Geometry 相比体量更大,范围更偏分析接口.
-- 官方入口: <a href="https://link.springer.com/journal/12220" target="_blank">The Journal of Geometric Analysis</a>
+- **简称**　JNT
+- **创刊与出版**　1969 年，Elsevier
+- **收稿范围**　数论，含计算数论
+- **2025 年发文量**　[约 147 篇](https://api.crossref.org/journals/0022-314X/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[篇幅](https://www.sciencedirect.com/journal/journal-of-number-theory/publish/guide-for-authors)**　普通栏目以短篇论文为主，不设页数上限。JNT Prime 接收附完整证明的长篇论文。
+- **[AI 使用与披露](https://www.sciencedirect.com/journal/journal-of-number-theory/publish/guide-for-authors)**　仅检查拼写、语法和参考文献时，不需要声明。使用生成式 AI 辅助写作，须在初稿参考文献前单列声明，说明所用工具、用途及作者的核查情况。
 
-### Mathematische Zeitschrift
-- 主办/出版: Springer Nature
-- 创刊/现系列: 1918
-- 重点领域: 纯数学与部分应用数学的广泛方向
-- 近年规模: 很高(通常超过 200 篇/年)
-- OA/费用: Hybrid
-- 公开指标: 需 MathSciNet/JCR 查询
-- 典型文章: 有明确新意,完整但影响较专业化的研究论文
-- 区别/提示: 通常与 Mathematische Annalen 区分:两者均为综合刊,但 Annalen 的长期定位和平均选择性更高.
-- 官方入口: <a href="https://link.springer.com/journal/209" target="_blank">Mathematische Zeitschrift</a>
+### [The Journal of Geometric Analysis](https://link.springer.com/journal/12220) {#the-journal-of-geometric-analysis}
 
-### Proceedings of the American Mathematical Society
-- 主办/出版: American Mathematical Society
-- 创刊/现系列: 1950
-- 重点领域: 综合;纯数学和应用数学主要方向
-- 近年规模: 很高(通常超过 400 篇/年)
-- OA/费用: 订阅为主;AMS 开放选项见官网
-- 公开指标: 2024 MCQ 为 0.85 (AMS 官方期刊页). 当前 JIF 和 5-year JIF 需在 JCR 查询.
-- 典型文章: 定理集中,篇幅较短,证明完整的研究论文
-- 区别/提示: 不是会议 proceedings;与 Transactions of the AMS 相比通常更短,更集中.
-- 官方入口: <a href="https://www.ams.org/journals/proc/" target="_blank">Proceedings of the American Mathematical Society</a>
+- **简称**　J. Geom. Anal.
+- **创刊与出版**　1990 年（首卷 1991 年），Springer
+- **收稿范围**　分析、几何与偏微分方程的交叉领域
+- **2025 年发文量**　[约 411 篇](https://api.crossref.org/journals/1559-002X/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2025 年 JIF 1.5，五年 JIF 1.4](https://link.springer.com/journal/12220)
+- **[AI 使用与披露](https://group.springernature.com/gp/group/ai/ai-guidance-for-researchers-editors-reviewers)**　按出版方规定，使用生成式 AI 撰稿或润色，须在文末附 AI Use Declaration。用于研究的，还须在方法部分或相应章节详述。核查时未能访问[本刊指南](https://link.springer.com/journal/12220/submission-guidelines)。
+
+### [Journal of Pure and Applied Algebra](https://www.sciencedirect.com/journal/journal-of-pure-and-applied-algebra) {#journal-of-pure-and-applied-algebra}
+
+- **简称**　JPAA
+- **创刊与出版**　1971 年，Elsevier
+- **收稿范围**　纯代数与应用代数
+- **2025 年发文量**　[约 328 篇](https://api.crossref.org/journals/0022-4049/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[AI 使用与披露](https://www.sciencedirect.com/journal/journal-of-pure-and-applied-algebra/publish/guide-for-authors)**　仅检查拼写、语法和参考文献时，不需要声明。使用生成式 AI 辅助写作，须在初稿参考文献前单列声明，说明所用工具、用途及作者的核查情况。
+
+### [Algebras and Representation Theory](https://link.springer.com/journal/10468) {#algebras-and-representation-theory}
+
+- **简称**　Algebr. Represent. Theory
+- **创刊与出版**　1998 年，Springer
+- **收稿范围**　环、代数及其表示理论，包括李代数、群代数、Hopf 代数等
+- **2025 年发文量**　[约 62 篇](https://api.crossref.org/journals/1386-923X/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2025 年 JIF 0.6，五年 JIF 0.5](https://link.springer.com/journal/10468)
+- **[AI 使用与披露](https://link.springer.com/journal/10468/submission-guidelines)**　按本刊作者指南，仅作语言润色时，不需要声明。使用大语言模型的其他情况须在方法部分或相应章节说明。[出版方通则](https://group.springernature.com/gp/group/ai/ai-guidance-for-researchers-editors-reviewers)要求在文末声明使用生成式 AI 润色的情况。
+
+### [Annals of Global Analysis and Geometry](https://link.springer.com/journal/10455) {#annals-of-global-analysis-and-geometry}
+
+- **简称**　Ann. Global Anal. Geom.
+- **创刊与出版**　1983 年，Springer
+- **收稿范围**　整体分析与几何及其在数学物理中的应用
+- **2025 年发文量**　[约 44 篇](https://api.crossref.org/journals/1572-9060/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2025 年 JIF 0.8，五年 JIF 0.7](https://link.springer.com/journal/10455)
+- **[AI 使用与披露](https://link.springer.com/journal/10455/submission-guidelines)**　按本刊作者指南，仅作语言润色时，不需要声明。使用大语言模型的其他情况须在方法部分或相应章节说明。[出版方通则](https://group.springernature.com/gp/group/ai/ai-guidance-for-researchers-editors-reviewers)要求在文末声明使用生成式 AI 润色的情况。
+
+### [Research in Number Theory](https://link.springer.com/journal/40993) {#research-in-number-theory}
+
+- **简称**　Res. Number Theory
+- **创刊与出版**　2015 年，Springer
+- **收稿范围**　数论及相关领域
+- **2025 年发文量**　[约 92 篇](https://api.crossref.org/journals/2363-9555/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **引用指标**　[2025 年 JIF 0.8，五年 JIF 0.7](https://link.springer.com/journal/40993)
+- **[AI 使用与披露](https://link.springer.com/journal/40993/submission-guidelines)**　按本刊作者指南，仅作语言润色时，不需要声明。使用大语言模型的其他情况须在方法部分或相应章节说明。[出版方通则](https://group.springernature.com/gp/group/ai/ai-guidance-for-researchers-editors-reviewers)要求在文末声明使用生成式 AI 润色的情况。
+
+### [Journal of Lie Theory](https://jolt.centre-mersenne.org/) {#journal-of-lie-theory}
+
+- **简称**　J. Lie Theory
+- **创刊与出版**　1991 年（1994 年更名），兰斯香槟-阿登大学
+- **收稿范围**　李群、李代数及相关领域
+- **2025 年发文量**　[约 44 篇](https://api.crossref.org/journals/0949-5932/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[AI 使用与披露](https://jolt.centre-mersenne.org/page/home_en/)**　仅用于检查拼写和语法、辅助绘制图表等工作时，不需要声明。生成式 AI 对内容有实质性贡献时，须在文末简述。主要由 AI 生成的稿件不予受理。
+
+### [Journal of Commutative Algebra](https://rmmc.asu.edu/jca/jca.html) {#journal-of-commutative-algebra}
+
+- **简称**　J. Commut. Algebra
+- **创刊与出版**　2009 年，Rocky Mountain Mathematics Consortium
+- **收稿范围**　交换代数及相关领域
+- **2025 年发文量**　[约 36 篇](https://api.crossref.org/journals/1939-2346/works?filter=from-pub-date:2025-01-01,until-pub-date:2025-12-31,type:journal-article&rows=0)
+- **[AI 使用与披露](https://ef.msp.org/submit/jca)**　仅作拼写、语法等基础检查时，不需要声明。使用 AI 辅助论证或处理引文，须在稿件和投稿系统中分别说明。主要由 AI 撰写的稿件不予受理。
+
+## 数据口径
+
+- **年发文量**　按各刊 ISSN 统计 [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-filters/) 中出版日期为 2025 年、类型为 `journal-article` 的文献。统计结果可能包含勘误和社论。在线发表与编入卷期的年份可能不同。
+- **引用指标**　MCQ 为 [MathSciNet](https://mathscinet.ams.org/mathscinet/) 的数学引文商。JIF 和五年 JIF 分别为 [Journal Citation Reports](https://jcr.clarivate.com/jcr/home) 的期刊影响因子和五年期刊影响因子。数值及年份以期刊、学会或出版方公布的数据为准。

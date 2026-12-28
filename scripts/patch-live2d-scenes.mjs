@@ -58,10 +58,11 @@ const loadModel = `async loadModel(message = "", modelId = this.modelId, outfitI
     manifest = await this.fetchWithCache(url);
     if (!manifest) return false;
   }
-  if (!await renderModel(this, url, manifest, o)) return false;
+  const characterId = this.modelList?.characterIds?.[modelId];
+  if (!await renderModel(this, url, manifest, o, characterId)) return false;
   this.modelId = modelId;
   this.modelTexturesId = outfitId;
-  this.dialogueId = this.modelList?.characterIds?.[modelId];
+  this.dialogueId = characterId;
   rememberCharacter(this.dialogueId);
   i(message, 4e3, 10);
   return true;

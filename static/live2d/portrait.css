@@ -26,8 +26,13 @@
   height: 100%;
 }
 
+#waifu.pio-portrait #waifu-canvas {
+  /* Reveal 25px more at the bottom at full size without clipping tall hats. */
+  height: calc(var(--waifu-canvas-size) * 0.866667);
+}
+
 #waifu.pio-portrait #live2d {
-  translate: 0 -12px;
+  translate: 0 -4%;
 }
 
 #waifu #waifu-tips {

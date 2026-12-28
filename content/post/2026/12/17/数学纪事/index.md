@@ -3,7 +3,7 @@ title: 数学纪事
 description: "东临碣石有遗篇"
 
 date: 2026-12-17T04:51:08+08:00
-lastmod: 2026-12-18
+lastmod: 2026-12-19
 draft: false
 
 math: true
@@ -36,6 +36,8 @@ tags:
 **•　约前 530 年**　毕达哥拉斯移居意大利南部的克罗顿，聚徒讲学，门人遵守共同的生活戒律。前 5 世纪，学派成员斐洛劳斯用整数比 $2:1$、$3:2$、$4:3$ 分别表示八度、五度和四度音程。
 
 **•　前 4 世纪**　柏拉图在《泰阿泰德篇》中记述了一堂几何课。老师逐一证明面积为 3、5 等的正方形的边长与单位长度不可公度，讲到 17 为止。两个学生想把这些例子归在一起，给出一般的分类。
+
+**•　约前 320 年**　亚里士多德的学生 Eudemus 写成现知最早的希腊几何史专著<a href="https://mathshistory.st-andrews.ac.uk/Biographies/Eudemus/" target="_blank" rel="noopener noreferrer">《几何史》</a>。原书已佚，Proclus 等人的著作里还留有引文。
 
 **•　约前 300 年**　欧几里得在《几何原本》第一卷中列出定义、公设和公理，逐一证明各命题。前 28 个命题的证明都没有用到第五公设（平行公设）。<a href="https://www.claymath.org/library/historical/euclid/files/elem.1.47.html" target="_blank" rel="noopener noreferrer">第 47 命题</a>是勾股定理。
 
@@ -147,6 +149,8 @@ tags:
 
 **•　1794—1795**　法国创办中央公共工程学校，次年改名<a href="https://www.polytechnique.edu/ecole/histoire/1794-1804-revolution-et-periode-napoleonienne" target="_blank" rel="noopener noreferrer">巴黎综合理工学院</a>。学生经全国考试选拔，先学习数学、物理、化学，再分赴桥路、矿业、炮兵等专门学校。
 
+**•　1795—1799**　阮元主持编纂的<a href="https://www.nlcpress.com/ProductView.aspx?Id=12881" target="_blank" rel="noopener noreferrer">《畴人传》</a>四十六卷初成。这是中国第一部专为历代天文学家、数学家立传的书，末四卷写的是西洋诸家。
+
 ### 1800—1899
 
 **•　1810.07.01**　Gergonne 等创办《纯粹与应用数学年刊》。<a href="https://www.numdam.org/item/AMPA_1810-1811__1__R1_0.pdf" target="_blank" rel="noopener noreferrer">创刊启事</a>列出的办刊目的包括避免重复劳动和确立新结果的优先权。
@@ -166,6 +170,8 @@ tags:
 **1856**　非国教徒可以取得剑桥大学的学士学位。
 
 **1871**　<a href="https://www.jesus.cam.ac.uk/college/about-us/history/1863-1945" target="_blank" rel="noopener noreferrer">限制进一步解除</a>，涉及神学以外的各级学位和学院研究员资格。
+
+**•　1846**　Gustav Fechner 出版《四个悖论》，其中收录了现知最早用<a href="https://etheses.whiterose.ac.uk/id/eprint/371/1/uk_bl_ethos_441200.pdf#page=13" target="_blank" rel="noopener noreferrer">平面上的小人解释第四维</a>的文章。小人在纸上走来走去，想不出垂直于纸面的方向，正如我们想不出第四维。
 
 **•　1851—1854**　Riemann 在 Gauss 指导下完成复函数论方面的论文，获哥廷根大学博士学位。为取得独立授课资格，他另交了一篇关于三角级数的论文。
 
@@ -192,6 +198,8 @@ tags:
 ### 1900—1949
 
 **•　1900.08.08**　Hilbert 在巴黎国际数学家大会上讲了十个问题，刊出的<a href="https://www.gutenberg.org/cache/epub/71655/pg71655-images.html" target="_blank" rel="noopener noreferrer">讲稿</a>列有二十三个。第二问要求证明算术公理的相容性。第六问要求仿照几何学把物理学公理化，首先提到概率论和力学。第十问要求给出一个方法，对任意整系数多项式方程，用有限次运算判定它有没有整数解。
+
+**•　1902—1908**　《L’Enseignement Mathématique》发起了已知最早的<a href="https://files.eric.ed.gov/fulltext/EJ848493.pdf#page=1" target="_blank" rel="noopener noreferrer">数学创造力调查</a>之一，一百多位数学家作答。<a href="https://worrydream.com/refs/Hadamard_1945_-_The_psychology_of_invention_in_the_mathematical_field.pdf#page=159" target="_blank" rel="noopener noreferrer">第十九题</a>问，音乐和诗歌会妨碍数学研究，还是能让头脑歇一歇，反倒有助于想出新东西？
 
 **•　1902.06.16**　Russell <a href="https://danielwharris.com/teaching/380/readings/Frege-Russell.pdf" target="_blank" rel="noopener noreferrer">写信</a>告诉 Frege 一个悖论。把所有不以自身为元素的集合收在一个集合里，这个集合是否以自身为元素？六天后 Frege 回信，承认这个矛盾动摇了他为算术打下的基础。《算术基本定律》第二卷已在印刷，他在卷末加了一篇附录，说明此事。
 
@@ -369,6 +377,8 @@ Voevodsky 后来写道，Simpson 没有指出原证明具体错在哪里。原�
 
 **•　2008.06**　国际数学联盟等三个学术组织联合发表<a href="https://www.mathunion.org/fileadmin/IMU/Report/CitationStatistics-2.pdf#page=6" target="_blank" rel="noopener noreferrer">《引文统计》</a>。在报告考察的三百多万条数学期刊引文中，约九成落在影响因子所取的两年期限之外。
 
+**•　2010.08.27**　海德拉巴国际数学家大会首次颁发 <a href="https://www.mathunion.org/imu-awards/leelavati-prize" target="_blank" rel="noopener noreferrer">Leelavati 奖</a>，表彰数学科普。首位得主是拍摄纪录片《费马大定理》的 Simon Singh。这个奖原定只颁一次，后来改为每四年颁一次。
+
 **•　2012.06.14**　《美国数学月刊》的专门委员会<a href="https://www.ams.org/about-us/governance/council-meetings/council-minutes0121.pdf#page=69" target="_blank" rel="noopener noreferrer">建议保留单盲审稿</a>。报告在反对双盲的理由中提到，审稿人未必能核对证明的每个细节，对作者的信任也就成了对论文的信任。
 
 **2012.08**　美国数学协会（MAA）理事会通过决议，要求旗下期刊一律采用双盲审稿。《美国数学月刊》主编 Scott Chapman 比决议要求的时间提前一年，于 2015 年 1 月 1 日<a href="https://doi.org/10.4169/amer.math.monthly.122.01.3" target="_blank" rel="noopener noreferrer">开始实行</a>。
@@ -405,9 +415,19 @@ Voevodsky 后来写道，Simpson 没有指出原证明具体错在哪里。原�
 
 **•　2024.07.25**　Google DeepMind 的 <a href="https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/" target="_blank" rel="noopener noreferrer">AlphaProof 和 AlphaGeometry 2</a> 解出当年 IMO 六题中的四题，得 28 分，达到银牌水平。题目由人手工翻译成形式语言，个别题目用时达三天。
 
+**2025.07.19**　OpenAI 公布模型对当年 IMO 试题的解答。经往届 IMO 奖牌得主评分，得 35 分，达到金牌水平。有人在 Lean 社区说，这样的模型应该已经能帮数学家做研究了。Kevin Buzzard <a href="https://leanprover-community.github.io/archive/stream/219941-Machine-Learning-for-Theorem-Proving/topic/Blind.20Speculation.20about.20IMO.202025.html#:~:text=clutching%20my%20IMO%20gold%20medal" target="_blank" rel="noopener noreferrer">答道</a>，自己当年揣着 IMO 金牌去剑桥读本科，也帮不上那里任何一位数学家的忙。
+
 **2025.07.21**　Google DeepMind 公布 <a href="https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/" target="_blank" rel="noopener noreferrer">Gemini Deep Think 的 IMO 成绩</a>。模型直接读题，在与选手相同的时限内用自然语言作答。经 IMO 官方评分，六题中五题满分，共 35 分，达到金牌水平。
 
 **•　2024.09.12**　OpenAI 公布推理模型 <a href="https://openai.com/index/learning-to-reason-with-llms/" target="_blank" rel="noopener noreferrer">o1</a>。对同一个训练好的模型，增加解题时的计算量也能提高数学题的正确率。
+
+**2024.10.04**　陶哲轩在<a href="https://www.theatlantic.com/technology/archive/2024/10/terence-tao-ai-interview/680153/" target="_blank" rel="noopener noreferrer">《大西洋月刊》的访谈</a>中谈到，他拿一道自己会做的题试了试 o1。模型起初不理会他的提示，碰壁后照着提示往下做，很快又卡住了。证明中最巧妙的几步，它始终没想出来。
+
+**•　2025.10.17**　Mark Sellke 和 Mehtaab Sawhney 报告，借助 GPT-5 找到了十道 Erdős 问题的解答，十题在网站上都标作「未解」。OpenAI 副总裁 Kevin Weil 据此称 GPT-5 解出了十道此前未解的题。Erdős 问题网站的维护者 Thomas Bloom <a href="https://techcrunch.com/2025/10/19/openais-embarrassing-math/" target="_blank" rel="noopener noreferrer">指出</a>，「未解」只表示自己还没见过解答，这次找到的是已有的文献。Weil 随后删帖。
+
+第 1043 题的解答就写在 Pommerenke 1961 年的一篇论文里，<a href="https://cdn.openai.com/pdf/4a25f921-e4e0-479a-9b38-5367b47e8fd0/early-science-acceleration-experiments-with-gpt-5.pdf#page=28" target="_blank" rel="noopener noreferrer">夹在两个定理之间</a>，只有几行字。
+
+**2026.10.06**　Bloom <a href="https://terrytao.wordpress.com/2026/10/06/changes-to-the-erdos-problems-web-site/" target="_blank" rel="noopener noreferrer">宣布</a>撤去网站上「已解」「未解」等标记和解题率，暂不接受各题下的新评论和解题声明。他说，许多人贴出 AI 生成的证明只为抢占优先权，连一句解释也不写。
 
 ### 2026 年
 
@@ -415,17 +435,37 @@ Voevodsky 后来写道，Simpson 没有指出原证明具体错在哪里。原�
 
 同日，Will Sawin <a href="https://arxiv.org/abs/2605.20579" target="_blank" rel="noopener noreferrer">给出显式指数</a>。对无穷多个 $n$，可以选取 $n$ 个点，使相距为一的点对数超过 $n^{1.014}$。
 
+**•　2026.06.02**　<a href="https://leidendeclaration.ai/" target="_blank" rel="noopener noreferrer">《关于人工智能与数学的莱顿宣言》</a>发表，建议作者在论文中专列一节，说明用过哪些工具和计算资源。宣言还呼吁设立研究数学自动化的实验室，经费和管理均独立于企业。国际数学联盟<a href="https://www.mathunion.org/imu-news/archive/2026/imu-news-137-may-2026" target="_blank" rel="noopener noreferrer">表示支持</a>。
+
 **•　2026.09.04**　Anthropic 公布费马大定理的 <a href="https://www.anthropic.com/research/formalizing-fermats-last-theorem" target="_blank" rel="noopener noreferrer">Lean 证明</a>。数十个 Claude 智能体沿已有证明路线协作，历时十一天，写下约一千三百万行代码。
+
+**•　2026.09.10**　加州理工学院的一批数学工作者发表<a href="https://proofsandprompts.com/2026/09/10/open-letter-about-the-mathathon/" target="_blank" rel="noopener noreferrer">公开信</a>，要求暂停举办 Mathathon。按原定赛制，参赛者用 AI 攻克公开难题，限时四十小时。写信人担心，核查这些证明的工作会留给同行，耗时数周乃至数月。
+
+**09.28**　主办方和公开信起草人等<a href="https://proofsandprompts.com/2026/09/28/joint-statement-about-mathathon/" target="_blank" rel="noopener noreferrer">共同公布新赛制</a>，题为「旧问题，新证明」。参赛者用四十小时研读一个难懂的证明，讲给其他选手听，再用两个月另找证法或写一篇解说。
+
+**11.13—15**　<a href="https://www.caltech.edu/about/news/rethinking-how-to-use-ai-tools-in-math" target="_blank" rel="noopener noreferrer">约三百名学生参赛</a>，题目中有五十年前就已证明的四色定理。
+
+**•　2026.09.11**　Deligne、Scholze、陶哲轩等菲尔兹奖得主发表<a href="https://www.mathandai.org/multilingual.php?lang=zh" target="_blank" rel="noopener noreferrer">联合声明</a>，批评 AI 公司拿攻克数学难题来评测模型。一个名题解出后，往往还要经过多次报告、讨论和简化，证明里的新思想才写得进研究生教材。
 
 **•　2026.09.12**　人类数学协会（<a href="https://www.ahmath.org/" target="_blank" rel="noopener noreferrer">Association for Human Mathematics</a>，AHM）发表<a href="https://proofsandprompts.com/2026/09/12/the-association-for-human-mathematics/" target="_blank" rel="noopener noreferrer">成立公告</a>。会员承诺不向商业 AI 公司提供技术、数学、咨询或宣传服务，不发表由 AI 生成的数学文本。会员还可自愿承诺在数学研究中完全不用 AI。
 
 **•　2026.10.06**　OpenAI 一次公开内部模型生成的 <a href="https://github.com/openai/math/blob/adc7f124/README.md" target="_blank" rel="noopener noreferrer">722 份数学手稿</a>，按相关结果分为 372 组，含同一结论的不同证明及推论，核查程度不一。
 
-**10.07**　一篇关于 Weil 类的手稿中有一处符号错误。这篇手稿连同依赖它的另两篇一并<a href="https://github.com/openai/math/blob/main/history.md#october-7-2026" target="_blank" rel="noopener noreferrer">撤回</a>。另有十四篇作了修订。
+**10.07**　OpenAI 称一篇关于 Weil 类的手稿中有一处符号错误，将它连同依赖它的另两篇一并<a href="https://github.com/openai/math/blob/main/history.md#october-7-2026" target="_blank" rel="noopener noreferrer">撤回</a>。另有十四篇作了修订。
+
+同日，AHM <a href="https://terrytao.wordpress.com/2026/10/07/ahm-statement-on-openais-october-6-release-of-mathematical-documents/" target="_blank" rel="noopener noreferrer">呼吁</a>数学家停止与 OpenAI 合作，称一次公布七百多份文件是在炫耀实力。
 
 **10.15**　Simons Foundation、Anthropic 与 OpenAI <a href="https://www.simonsfoundation.org/news/simons-foundation-launches-15m-effort-to-help-mathematicians-navigate-ai-era/" target="_blank" rel="noopener noreferrer">宣布</a>共同投入价值一千五百万美元的经费和资源，支持数学家评估、理解 AI 的研究成果，开发工具，制定规范。
 
+**10.22**　Yankı Lekili 和 Nick Sheridan 在<a href="https://arxiv.org/abs/2610.30976" target="_blank" rel="noopener noreferrer">预印本</a>中解释了三篇手稿为何同时出错。手稿和所引文献对自交点的正负号约定恰好相反。证明要求一个拉格朗日浸入的自交点次数全为奇数，所用的构造却总会留下一个次数为二的自交点。
+
 **10.26**　OpenAI 又<a href="https://github.com/openai/math/blob/main/history.md#october-26-2026" target="_blank" rel="noopener noreferrer">公开两份手稿及相应的 Lean 证明</a>，一份讨论欧氏空间中波动方程的局部光滑性，另一份给出一个求解 3-SAT 的亚指数时间算法，由此否定指数时间假设。
+
+**11.13**　袁新意等人<a href="https://terrytao.wordpress.com/2026/11/13/introducing-mathhelm-a-place-to-discuss-ai-generated-papers/" target="_blank" rel="noopener noreferrer">介绍</a>他们为讨论 AI 生成的论文开设的 MathHelm。读者可以只解释证明中的一步，补一条参考文献，或提一个问题，无须先对全文下结论。
+
+**12.07**　Lekili 和 Sheridan 又<a href="https://proofsandprompts.com/2026/12/07/on-the-openai-retractions/" target="_blank" rel="noopener noreferrer">指出</a>，三篇手稿把一大段论证各写了一遍，同一个错误也犯了三次。若把共用的命题单独写出来，倒容易看出它强得可疑。
+
+**•　2026.10.19**　国际数学联盟候任主席 Ulrike Tillmann 在<a href="https://www.mathunion.org/imu-news/archive/2026/imu-news-139-september-2026" target="_blank" rel="noopener noreferrer">会讯</a>中写道，已经有人问她，下一届国际数学家大会还开不开，以后还发不发菲尔兹奖。她对两个问题的回答都是肯定的。
 
 **•　2026.11.20**　Levent Alpöge <a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener noreferrer">宣布</a>与 Claude 合作得到了黎曼猜想的证明，公开约一千七百万行 Lean 代码。
 

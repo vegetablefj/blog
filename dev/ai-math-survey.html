@@ -1,0 +1,1405 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>数学与AI的过去, 现在与未来 · Mathematics and AI: Past, Present and Future</title>
+<style>
+  :root {
+    --paper: #f8f7f3;
+    --ink: #222526;
+    --muted: #686c6d;
+    --line: #e2e1db;
+    --red: #c4442c;
+    --blue: #486b88;
+    --serif: Georgia, "Songti SC", "STSong", SimSun, serif;
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  * { box-sizing: border-box }
+  body, h1, h2, h3, h4, p, fieldset { margin: 0 }
+  [hidden] { display: none !important }
+  button, input { color: inherit; font: inherit }
+  button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; cursor: pointer; background: none; border: 0; padding: 0 }
+  button, summary, label { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+  button:disabled { cursor: default; color: #a6a6a3 }
+  :focus-visible { outline: 3px solid #315d86; outline-offset: 4px }
+  [tabindex="-1"]:focus { outline: none }
+  .icon { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none }
+  .top { border-bottom: 1px solid var(--line) }
+  .top-inner { max-width: 1120px; margin: auto; padding: 0 40px; height: 78px; display: flex; justify-content: space-between; align-items: center }
+  .brand { display: flex; gap: 11px; align-items: center; font: bold 24px/1 Georgia, "Times New Roman", serif; letter-spacing: -.6px }
+  .mark { width: 33px; height: 33px; color: var(--red) }
+  .plain { min-height: 44px; color: #515656; font-size: 15px }
+  .plain:enabled:hover, summary:hover { color: var(--red) }
+  main { max-width:920px; width:calc(100% - 80px); margin:auto }
+  .intro { display: flex; align-items: center; justify-content: space-between; padding: 32px 12px 30px 4px; gap: 8px }
+  h1 { font:bold 32px/1.35 var(--serif); font-size:clamp(32px, 4.4vw, 46px); letter-spacing: .01em }
+  .mesh { width: 29%; height: auto; flex: none; color: var(--red); overflow: visible }
+  .sheet, dialog { border: 1px solid #deddd7; border-radius: 14px; background: #fff; box-shadow: 0 3px 6px #37312104 }
+  .sheet { padding: 36px 48px 28px }
+  .progress { display: flex; align-items: center; gap: 24px }
+  .number { display: flex; align-items: baseline; gap: 7px; color: var(--muted); font: 15px/1.2 Consolas, monospace }
+  .number b { color: var(--red); font-size: 23px; font-weight: 600 }
+  fieldset { padding: 0; min-width: 0; border: 0 }
+  legend { width: 100%; padding: 0; float: left; margin-top: 34px }
+
+  .scale { clear: both; display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); padding: 26px 0 15px }
+  .choice { --tone: var(--blue); display: flex; flex-direction: column; gap: 9px; align-items: center; cursor: pointer; position: relative; padding-block: 6px; color: #555b5c; font-size: 15px }
+  .choice:nth-child(4) { --tone: #858886 }
+  .choice:nth-child(n+5) { --tone: var(--red) }
+  .choice input { position: absolute; left:0; top:0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer }
+  .circle { height: 48px; display: grid; place-items: center }
+  .circle::before, .circle::after { content: ""; grid-area: 1 / 1; pointer-events: none }
+  .circle::before {
+    width: var(--d); height: var(--d); box-sizing: border-box; border-radius: 50%; border: 2px solid var(--tone);
+    transition: background-color .12s, box-shadow .12s;
+  }
+  .circle::after { width: 6px; height: 11px; border: solid white; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); visibility: hidden }
+  .choice input:focus-visible + .circle::before { outline: 2px solid var(--tone); outline-offset: 5px }
+  @media (hover:hover) {
+    .choice:hover .circle::before { background: color-mix(in srgb, var(--tone) 9%, white) }
+  }
+  .choice input:checked + .circle::before { background: var(--tone) }
+  .choice input:checked + .circle::after { visibility: visible }
+  .choice input:checked ~ .caption { font-weight: 600; color: var(--tone) }
+  .caption { text-align: center }
+  .error { font-size: 14px; color: #ad311a; min-height: 24px; margin-bottom: 6px; text-align: center }
+  .actions { display: flex; gap: 12px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 25px }
+  .primary { background: var(--red); color: white; padding: 12px 25px; min-height: 48px; border-radius: 8px; gap: 16px; font-weight: 500 }
+  .primary:hover { background: #a93925 }
+  .footnote { color: var(--muted); padding: 26px 0 32px; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 7px }
+  .footnote .icon { width: 15px; height: 15px }
+  dialog { width:92vw; max-width:510px; color:var(--ink); padding:30px; max-height:85vh; max-height:85dvh; overflow:auto }
+  dialog:not([open]) { display:none }
+  dialog.legacy[open] { display:block; position:fixed; top:50%; left:50%; margin:0; transform:translate(-50%,-50%); z-index:10; box-shadow:0 0 0 100vmax rgba(0,0,0,.35) }
+  dialog::backdrop { background: #20232154 }
+  .dialog-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px }
+  .close { width: 36px; height: 36px; border-radius: 50%; background: var(--paper) }
+  dialog p { font-size: 15px; margin: 12px 0; line-height: 1.8 }
+  dialog h2, #type { font: bold 26px/1.5 var(--serif) }
+  .eyebrow { font-size: 14px; font-weight: 600; color: var(--red); margin-bottom: 7px }
+  #type { font-size: 30px; text-wrap: balance }
+  #summary { margin: 12px 0 24px; line-height: 1.9; color: #535657 }
+  .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 27px 60px; padding: 26px 0; border-top: 1px solid var(--line) }
+  .stat header, .poles { display: flex; align-items: baseline; justify-content: space-between; gap: 8px }
+  .stat h4 { font-size: 16px; font-weight: 600 }
+  .stat strong { font: 600 17px Consolas, monospace }
+  .stat small { font-size: 13px; color: var(--muted); margin-right: 10px }
+  .track { position: relative; height: 5px; background: linear-gradient(to right, #8da8be, #e0dfd9, #de9383); border-radius: 6px; margin: 15px 9px 12px }
+  .track::before { content: ""; position: absolute; left: 50%; top: -3px; height: 11px; width: 1px; background: #a5a39e }
+  .track::after { content: ""; position: absolute; left: var(--pos); top: 50%; transform: translate(-50%,-50%); height: 13px; width: 13px; border: 2px solid white; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1px #0002 }
+  .poles { font-size: 13px; color: var(--muted) }
+  .tip { font-size: 14px; color: var(--muted); margin-bottom: 18px }
+  summary { cursor: pointer; padding: 12px 0; font-size: 15px }
+  details { padding-bottom: 10px }
+  #answers button { text-align: left; width: 100%; padding: 13px 0; border-top: 1px solid var(--line); font-size: 14px; gap: 12px; justify-content: flex-start }
+  #answers button:hover { color: var(--red) }
+  #answers b { margin-left: auto; font-weight: 500; flex: none; color: var(--muted) }
+  @media (max-width: 820px) {
+    .top-inner { padding-inline: 24px; height: 66px }
+    main { width: calc(100% - 48px) }
+    .intro { padding: 28px 0 }
+    .sheet { padding: 28px 26px 22px }
+    .choice { font-size: 14px }
+
+    .metrics { gap: 24px 35px }
+  }
+  @media (max-width: 640px) {
+    .top-inner { height: 60px; padding-inline: 18px }
+    .brand { font-size: 20px; gap: 7px }
+    .mark { width: 27px; height: 27px }
+    .plain { font-size: 14px; gap: 6px }
+    main { width: calc(100% - 28px) }
+    h1 { font-size: clamp(22px, 6.5vw, 32px) }
+    .intro { padding: 28px 4px; gap: 0 }
+        .mesh { width: 29% }
+    .sheet { border-radius: 12px; padding: 20px 18px }
+    .progress { gap: 14px }
+    .number { font-size: 13px; gap: 4px }
+    .number b { font-size: 20px }
+    legend { margin-top: 24px }
+
+    .scale { margin-inline: -11px; padding: 28px 0 14px }
+    .choice { font-size: clamp(11px, 3.15vw, 14px); line-height: 1.45; gap: 11px }
+    .caption { display: flex; flex-direction: column; min-height: 2.9em; justify-content: center }
+    .circle { height: 39px }
+    .circle::before { width: calc(var(--d) * .76); height: calc(var(--d) * .76) }
+    .circle::after { width: 5px; height: 9px }
+    .actions { padding-top: 18px }
+    .primary { font-size: 15px; padding: 10px 18px; min-height: 44px; gap: 10px }
+    .footnote { font-size: 12px }
+    #type { font-size: 24px }
+    #summary { font-size: 15px }
+    .metrics { grid-template-columns: 1fr; gap: 23px }
+    dialog { padding: 20px }
+  }
+  @media (max-width: 380px) {
+    .mesh { width: 24% }
+    h1 { font-size: 6.15vw; white-space: nowrap }
+
+  }
+  @media (max-width: 340px) {
+    .circle::before { width: calc(var(--d) * .68); height: calc(var(--d) * .68) }
+  }
+  @media (min-width: 641px) and (max-height: 800px) {
+    .top-inner { height: 64px }
+    .intro { padding-block: 21px }
+    .mesh { max-width: 211px }
+    .sheet { padding-block: 24px }
+    legend { margin-top: 24px }
+    .actions { padding-top: 21px }
+    .footnote { padding-block: 20px }
+  }
+
+  .en { display:block; color:var(--muted); font-size:.88em; line-height:1.4; font-weight:400 }
+  button .en { display:inline; color:inherit; margin-left:3px; font-size:.88em }
+  .intro { padding-block:24px }
+  h1 { font-size:clamp(25px,3.1vw,39px); letter-spacing:0; text-wrap:balance }
+  h1 .en { font:normal 19px/1.3 Georgia,serif; font-size:clamp(17px,2vw,24px); margin-top:10px }
+  .mesh { width:25% }
+  fieldset { width:100% }
+  legend { float:none; margin-top:0; margin-bottom:14px; line-height:1.5; font-weight:600; font-size:19px }
+  legend .en { font-size:15px }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:16px }
+  .select { display:flex; align-items:center; gap:14px; position:relative; border:1px solid #d7d9d4; border-radius:9px; padding:13px 18px; cursor:pointer; min-width:0; line-height:1.5 }
+  .select:hover { border-color:#bf9288 }
+  .select input { flex:none; -webkit-appearance:none; appearance:none; display:grid; place-items:center; height:19px; width:19px; margin:0; border-radius:50%; border:1.5px solid #a3a8a4; cursor:pointer }
+  .select input:checked { border:5px solid var(--red) }
+  .select.chosen { border-color:var(--red); background:#fff8f4 }
+  .select .en { margin-top:3px; font-size:14px }
+  .select b { font-weight:500 }
+  .select small { margin-left:auto; color:#606664; font-size:13px; line-height:1.5 }
+  .select small .en { font-size:13px }
+  #setup fieldset+fieldset { margin-top:25px }
+  #setup .actions { margin-top:27px }
+  #setup .error { margin:0; text-align:left; min-height:0 }
+  .error .en { color:inherit }
+  #setup .primary { margin-left:auto; flex:none }
+  #quiz .error { min-height:0; margin:0 }
+  #quiz .error:not(:empty){ margin-bottom:13px }
+  .footnote { text-align:center; padding:20px 0 }
+  .footnote .en { margin-top:2px; font-size:12px }
+  .progress { margin-bottom:25px; gap:17px }
+  .rail { background:#e9e9e5; flex:1; border-radius:4px; height:5px; overflow:hidden }
+  #bar { height:100%; background:var(--red); border-radius:4px }
+  #jump { font-size:14px; min-height:34px }
+  #jump svg { width:16px }
+  #prompt { display:block; font-size:22px; line-height:1.6; text-wrap:pretty }
+  #prompt .en { font-size:17px; line-height:1.5; margin-top:11px; color:#555d5f }
+  .scale { padding-block:13px 24px }
+  .caption { line-height:1.5 }
+  .rating { font:14px Consolas,monospace; color:var(--tone) }
+  .choice .en { font-size:13px; text-align:center; max-width:84px }
+  .choice input:checked ~ .en { color:var(--tone) }
+  .choice input:checked ~ .rating { font-weight:bold }
+  .actions { gap:10px; padding-top:20px }
+  .primary { padding:12px 20px; gap:10px }
+  .rule { margin:0; font-size:14px; line-height:1.65 }
+  .rule+.rule { margin-top:15px }
+  .rule .en { margin-top:4px; font-size:13px }
+  #map { display:grid; grid-template-columns:repeat(6,1fr); gap:7px; margin-top:15px }
+  #map button { min-height:38px; border:1px solid #dcded6; border-radius:6px; font-size:14px }
+  #map button.answered { color:#385970; border-color:#bdd2de; background:#f0f7fa }
+  #map button[aria-current] { color:white; background:var(--red); border-color:var(--red) }
+  #map button:hover { box-shadow:0 0 0 1px currentColor }
+  #type .en { font:normal 18px/1.45 Georgia,serif; margin-top:6px }
+  #summary { margin:18px 0 22px; line-height:1.7 }
+  #summary .en { margin-top:5px }
+  .stat h4 .en { font-size:13px }
+  .stat strong { white-space:nowrap; color:var(--ink) }
+  .stat small { display:block; text-align:right; margin:0; line-height:1.4 }
+  .stat header { align-items:flex-start }
+  .stat header>div { text-align:right }
+  .stat .poles span+span { text-align:right }
+  .stat .en { font-size:12px }
+  .tip .en { margin-top:4px }
+  .tip { line-height:1.6 }
+  #answers b { font-weight:500; text-align:right; max-width:24%; color:var(--ink) }
+  #answers .en { margin-top:5px; font-size:13px }
+  #answers .key { display:block; font-size:12px; color:#707675; margin-top:7px }
+  #who { font-size:13px; margin:6px 0 18px }
+  .inline { display:inline; font-size:.9em }
+  @media(max-width:780px) {
+    .select { padding:13px; gap:9px }
+    .progress { margin-bottom:20px }
+    .intro { padding-block:24px }
+    .brand { font-size:20px; gap:6px }
+    .choice .en { font-size:12px }
+  }
+  @media(max-width:680px){
+    .top-inner { height:62px; padding-inline:16px }
+    h1 { font-size:clamp(21px,5.4vw,30px); white-space:normal }
+    h1 .en { font-size:clamp(15px,3.9vw,19px); text-wrap:balance; margin-top:6px }
+    .mesh { width:22% }
+    .intro { gap:6px; padding-block:22px }
+    .sheet { padding:20px 17px }
+    .select small { margin-left:0; font-size:13px }
+    .select { padding:12px; align-items:center; flex-wrap:wrap; gap:6px 9px }
+    .select small { width:100%; padding-left:26px }
+    .select small .en { display:inline; margin-left:4px; font-size:12px }
+    .select input { width:17px; height:17px }
+    .select .en { font-size:13px }
+    .select b { font-size:15px }
+    .pair { gap:10px }
+    legend { font-size:17px; margin-bottom:12px }
+    legend .en { font-size:14px }
+    #setup fieldset+fieldset { margin-top:22px }
+    #setup .actions { align-items:stretch; flex-direction:column; margin-top:21px; gap:0 }
+    #setup .error:not(:empty) { margin-bottom:10px }
+    #setup .primary { margin:0 }
+    .actions button { font-size:14px; gap:6px; line-height:1.4 }
+    .actions button .en { display:block; margin:0; font-size:12px }
+    .actions .primary { padding:9px 14px }
+    #setup .primary .en { display:inline; margin-left:6px }
+    .progress { gap:10px; margin-bottom:14px }
+    #prompt { font-size:18px; min-height:0; line-height:1.55 }
+    #prompt .en { font-size:15px; margin-top:8px }
+    #quiz legend { margin-bottom:4px }
+    .scale { margin-inline:-10px; padding-block:17px 18px }
+    .choice { gap:7px }
+    .choice .en { font-size:11px; line-height:1.25 }
+    .choice .caption { font-size:12px }
+    .footnote { padding:18px 6px; font-size:12px; gap:4px }
+    .footnote .en { font-size:11px }
+    #who .en { display:block; margin-top:2px }
+    #summary { font-size:14px }
+    #summary .en { font-size:14px }
+    #answers button { gap:8px; font-size:13px }
+    #answers .en { font-size:12px }
+    #type { font-size:22px }
+    #type .en { font-size:17px }
+    #map { grid-template-columns:repeat(5,1fr) }
+  }
+  @media(max-width:480px){
+    .scale { grid-template-columns:1fr; gap:6px; padding:11px 0 15px; margin:0 }
+    .choice { flex-direction:row; border:1px solid #e4e4e0; border-radius:8px; padding:7px 10px; gap:10px; min-height:44px }
+    .choice .en { display:block; font-size:12px; text-align:left; max-width:none }
+    .choice .caption { min-height:0; flex-direction:row; font-size:14px; display:block }
+    .choice .rating { margin-left:auto; order:1; font-size:13px }
+    .circle { height:22px }
+    .circle::before { width:20px; height:20px; border-width:1.6px }
+    .circle::after { height:9px; width:5px }
+    .choice.chosen { border-color:var(--tone) }
+    .choice input:focus-visible + .circle::before { outline-offset:2px }
+    .actions { padding-top:14px }
+    #setup .actions { padding-top:17px }
+    #help { font-size:13px }
+  }
+  @media(max-width:380px){
+    .mesh { display:none }
+    .select { padding:10px 8px; gap:5px }
+    .select small { padding-left:0 }
+    .select small .en { font-size:11px }
+    .select input { width:16px;height:16px }
+    .choice { gap:6px; padding:6px; min-height:41px }
+    .choice .en { font-size:11.5px }
+    .top-inner { padding-inline:12px }
+    .brand { font-size:18px }
+  }
+  @media(min-width:481px) {
+    .choice .en { min-height:2.8em }
+    .actions button .en { margin-left:7px }
+  }
+  @media(min-width:681px) {
+    #quiz { padding-block:25px }
+    #prompt { min-height:6.6em }
+    #prompt .en { font-size:16px }
+    .progress { margin-bottom:16px }
+  }
+  @media(max-width:680px) {
+    #shortCount .en, #fullCount .en { display:block; margin:0 }
+    #setup .select small { padding-left:26px }
+    #setup fieldset+fieldset .select { align-content:flex-start }
+  }
+  @media(max-width:380px) {
+    #setup .select small { padding-left:21px }
+  }
+  .stat header { min-height:60px }
+  .stat small { font-size:12px; line-height:1.45 }
+  .stat small .en { display:block; margin:0 }
+  .stat h4 { min-width:0 }
+  .stat header>div { flex-shrink:0 }
+  #quiz { scroll-margin-top:8px }
+  .error:empty { display:none }
+  .topic { display:flex; gap:12px; align-items:center; justify-content:space-between; border-left:3px solid var(--red); margin-bottom:15px; padding-left:10px; font-size:15px }
+  #axis { font-weight:600; color:var(--red); text-wrap:pretty }
+  #local { font:14px Consolas,monospace; color:var(--muted); white-space:nowrap }
+  #map { max-height:54vh; max-height:54dvh; overflow:auto; padding:0 5px 4px 1px; scroll-padding-top:48px; overscroll-behavior:contain }
+  #map h3, #answers h3 { grid-column:1/-1; font-size:15px; margin:12px 0 2px; color:var(--blue) }
+  #map h3:first-child { margin-top:0 }
+  #map .en, #answers h3 .en { display:inline; margin-left:8px }
+  #axis .en { margin-top:1px; font-size:13px }
+  #answers button .en { display:block; margin-left:0 }
+  @media(max-width:540px) {
+    .topic { margin-bottom:12px; font-size:14px }
+    #axis .en, #answers h3 .en, #map .en { display:block; margin:2px 0 0 }
+  }
+  #interpretation { line-height:1.85; font-size:17px; margin-bottom:20px }
+  #interpretation .en { line-height:1.6; margin-top:6px }
+  #basis { display:grid; grid-template-columns:1fr 1fr; gap:13px 36px; margin-bottom:18px }
+  #basis:empty, #summary:empty { display:none }
+  #basis div { display:flex; justify-content:space-between; align-items:baseline; gap:8px; color:var(--blue); font-size:15px }
+  #basis strong { font:600 16px/1.2 Consolas,monospace; white-space:nowrap }
+  #basis .en { font-size:13px }
+  #scores section>h3 { font-size:16px; color:var(--blue); margin:8px 0 }
+  #scores section>h3 .en { display:inline; margin-left:8px; font-size:14px }
+  #results details { border-top:1px solid var(--line); padding:0 }
+  #results details[open] { padding-bottom:18px }
+  #results #summary { margin:0 }
+  #results summary { padding:15px 0 }
+  #results .actions { margin-top:6px }
+  @media(max-width:560px) {
+    #basis { grid-template-columns:1fr; gap:10px }
+    #basis .en { display:inline; margin-left:6px; font-size:12px }
+    #interpretation { font-size:16px }
+    #scores section>h3 .en { display:block; margin:0 }
+  }
+  @media(max-width:680px) { body.answering .intro { display:none } }
+  .purpose { font-size:16px; line-height:1.7; margin:0 4px 23px }
+  .purpose .en { line-height:1.5; margin-top:5px }
+  .intro { padding:20px 4px 12px }
+  .mesh { max-width:158px }
+  @media(max-width:680px) { #quiz { margin-top:14px } }
+  #preview h2 { font: bold 22px/1.5 var(--serif); margin-bottom:14px }
+  #preview h3 { color:var(--blue); margin:24px 0 6px; font-size:17px }
+  #preview fieldset { border-top:1px solid var(--line); padding:8px 0 12px; margin:0 }
+  #preview legend { float:left; font-size:16px; font-weight:500; padding:0; margin:0 0 10px }
+  #preview legend .en { margin-top:4px }
+  #preview fieldset div { clear:both; max-width:460px; font-size:0; text-align:center }
+  #preview label { display:inline-block; width:14.28%; padding:6px 0; font-size:14px; cursor:pointer }
+  #preview input { display:block; margin:0 auto 4px; width:18px; height:18px; accent-color:var(--red) }
+  #csvBackup { margin-top:16px; font-size:14px }
+  #csvText { display:block; margin-top:8px; width:100%; padding:8px; resize:vertical; font-size:14px }
+  .select input { margin-right:12px }
+  .select { gap:0 }
+  @media(max-width:680px) {
+    h1 { font-size:21px; font-size:clamp(21px,5.4vw,30px) }
+    h1 .en { font-size:16px }
+    .purpose { font-size:15px; margin-bottom:18px }
+    .intro { padding:18px 0 13px }
+    .select input { margin-right:9px }
+    .select small { margin-top:6px }
+    .top-inner { padding:0 16px }
+  }
+  @media(max-width:480px) {
+    .choice { padding:8px; gap:0 }
+    .circle, .choice .caption { margin-right:7px }
+    .choice .en { max-width:45% }
+  }
+  @media(max-width:380px) {
+    .select input { margin-right:6px }
+    .choice { padding:6px }
+    .circle, .choice .caption { margin-right:5px }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <svg class="mark" viewBox="-20 -20 40 40" aria-hidden="true" stroke="currentColor" stroke-width="1.7" fill="none">
+        <ellipse id="petal" rx="18" ry="6.3"/>
+        <use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/>
+      </svg>
+      AI × Math
+    </div>
+    <button hidden id="help" class="plain" aria-haspopup="dialog">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.7 2.2c-.9.5-1.2 1-1.2 2M12 16v.2"/></svg>
+      <span>问卷说明 <span class="en" lang="en">Guide</span></span>
+    </button>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <div>
+      <h1>数学与AI的过去, 现在与未来<span class="en" lang="en">Mathematics and AI: Past, Present and Future</span></h1>
+    </div>
+    <svg class="mesh" viewBox="-113 -62 226 124" aria-hidden="true"><g transform="rotate(-12)" fill="none" stroke="currentColor" stroke-width="1.05"><path d="M0 0 C-110 -143 -110 143 0 0 C110 -143 110 143 0 0Z"/><path d="M0 0 C-112 -138 -112 138 0 0 C112 -138 112 138 0 0Z"/><path d="M0 0 C-114 -133 -114 133 0 0 C114 -133 114 133 0 0Z"/><path d="M0 0 C-116 -128 -116 128 0 0 C116 -128 116 128 0 0Z"/><path d="M0 0 C-118 -123 -118 123 0 0 C118 -123 118 123 0 0Z"/><path d="M0 0 C-120 -118 -120 118 0 0 C120 -118 120 118 0 0Z"/><path d="M0 0 C-122 -113 -122 113 0 0 C122 -113 122 113 0 0Z"/><path d="M0 0 C-124 -108 -124 108 0 0 C124 -108 124 108 0 0Z"/><path d="M0 0 C-126 -103 -126 103 0 0 C126 -103 126 103 0 0Z"/><path d="M0 0 C-128 -98 -128 98 0 0 C128 -98 128 98 0 0Z"/><path d="M0 0 C-130 -93 -130 93 0 0 C130 -93 130 93 0 0Z"/><path d="M0 0 C-132 -88 -132 88 0 0 C132 -88 132 88 0 0Z"/><path d="M0 0 C-134 -83 -134 83 0 0 C134 -83 134 83 0 0Z"/></g></svg>
+  </div>
+  <p class="purpose" id="purpose">这份问卷主要想让你了解数学界的一些现象和 AI 带来的新问题，看到人们对同一件事可以有多么不同的看法。分数和分型仅供参考。<span class="en" lang="en">This survey explores practices in mathematics, questions raised by AI and how differently people can view the same issue. Scores and profiles are for reflection only.</span></p>
+  <section id="preview" class="sheet">
+    <h2>简要版 · 预览<span class="en" lang="en">Short form · Preview</span></h2>
+    <p class="rule">当前预览无法计分。请在菜单中选择「在浏览器中打开」。如果收到的是 HTML 文件，请先保存，再用浏览器打开。预览中的勾选不会保留。<span class="en" lang="en">Scoring is unavailable in this preview. Choose “Open in browser” from the menu. If you received an HTML file, save it first and open it in a browser. Preview selections will not carry over.</span></p>
+    <p class="rule">−3 表示非常不认同，0 表示中立，+3 表示非常认同。数学工作者共 29 题，其他人可跳过带 * 的两题。<span class="en" lang="en">Rate from −3 (strongly disagree) to +3 (strongly agree). Zero is neutral. Skip the two starred items if you do not work in mathematics.</span></p>
+    <h3>理论丰富性<span class="en" lang="en">Richness of mathematical theory</span></h3>
+    <fieldset><legend>1. 即便今天已知的数学问题悉数解决，数学中仍有许多尚未触及的基本思想。<span class="en" lang="en">Even if every mathematical problem known today were solved, many fundamental ideas in mathematics would remain unexplored.</span></legend>
+      <div><label><input type="radio" name="p12" value="-3">-3</label><label><input type="radio" name="p12" value="-2">-2</label><label><input type="radio" name="p12" value="-1">-1</label><label><input type="radio" name="p12" value="0">0</label><label><input type="radio" name="p12" value="1">+1</label><label><input type="radio" name="p12" value="2">+2</label><label><input type="radio" name="p12" value="3">+3</label></div></fieldset>
+    <fieldset><legend>2. 现有的数学理论已经涵盖了数学中绝大多数本质不同的思想。<span class="en" lang="en">Existing mathematical theories already encompass most of the fundamentally distinct ideas in mathematics.</span></legend>
+      <div><label><input type="radio" name="p33" value="-3">-3</label><label><input type="radio" name="p33" value="-2">-2</label><label><input type="radio" name="p33" value="-1">-1</label><label><input type="radio" name="p33" value="0">0</label><label><input type="radio" name="p33" value="1">+1</label><label><input type="radio" name="p33" value="2">+2</label><label><input type="radio" name="p33" value="3">+3</label></div></fieldset>
+    <fieldset><legend>3. 即使人永远无法发现，数学中也存在远比现有理论丰富的结构。<span class="en" lang="en">Mathematics contains structures far richer than those in our current theories, even if we never discover them.</span></legend>
+      <div><label><input type="radio" name="p29" value="-3">-3</label><label><input type="radio" name="p29" value="-2">-2</label><label><input type="radio" name="p29" value="-1">-1</label><label><input type="radio" name="p29" value="0">0</label><label><input type="radio" name="p29" value="1">+1</label><label><input type="radio" name="p29" value="2">+2</label><label><input type="radio" name="p29" value="3">+3</label></div></fieldset>
+    <h3>人文价值<span class="en" lang="en">Humanistic value</span></h3>
+    <fieldset><legend>4. 数学与文学、音乐一样，是人类文化中不可替代的一部分。<span class="en" lang="en">Like literature and music, mathematics is an irreplaceable part of human culture.</span></legend>
+      <div><label><input type="radio" name="p31" value="-3">-3</label><label><input type="radio" name="p31" value="-2">-2</label><label><input type="radio" name="p31" value="-1">-1</label><label><input type="radio" name="p31" value="0">0</label><label><input type="radio" name="p31" value="1">+1</label><label><input type="radio" name="p31" value="2">+2</label><label><input type="radio" name="p31" value="3">+3</label></div></fieldset>
+    <fieldset><legend>5. 如果一种数学理论永远没有实际应用，理解它本身也没有多少价值。<span class="en" lang="en">If a mathematical theory will never have a practical application, there is little value in understanding it for its own sake.</span></legend>
+      <div><label><input type="radio" name="p38" value="-3">-3</label><label><input type="radio" name="p38" value="-2">-2</label><label><input type="radio" name="p38" value="-1">-1</label><label><input type="radio" name="p38" value="0">0</label><label><input type="radio" name="p38" value="1">+1</label><label><input type="radio" name="p38" value="2">+2</label><label><input type="radio" name="p38" value="3">+3</label></div></fieldset>
+    <fieldset><legend>6. 即使 AI 能解决所有数学问题，亲自探索数学仍值得一个人投入一生。<span class="en" lang="en">Even if AI could solve every mathematical problem, a lifetime spent exploring mathematics for oneself would still be worthwhile.</span></legend>
+      <div><label><input type="radio" name="p39" value="-3">-3</label><label><input type="radio" name="p39" value="-2">-2</label><label><input type="radio" name="p39" value="-1">-1</label><label><input type="radio" name="p39" value="0">0</label><label><input type="radio" name="p39" value="1">+1</label><label><input type="radio" name="p39" value="2">+2</label><label><input type="radio" name="p39" value="3">+3</label></div></fieldset>
+    <h3>AI 参与<span class="en" lang="en">AI involvement</span></h3>
+    <fieldset><legend>7. 我愿意使用 AI 直接尝试解决数学问题。<span class="en" lang="en">I am willing to use AI to try to solve mathematical problems directly.</span></legend>
+      <div><label><input type="radio" name="p01" value="-3">-3</label><label><input type="radio" name="p01" value="-2">-2</label><label><input type="radio" name="p01" value="-1">-1</label><label><input type="radio" name="p01" value="0">0</label><label><input type="radio" name="p01" value="1">+1</label><label><input type="radio" name="p01" value="2">+2</label><label><input type="radio" name="p01" value="3">+3</label></div></fieldset>
+    <fieldset><legend>8. 数学研究必须由人类主导。<span class="en" lang="en">Humans must lead mathematical research.</span></legend>
+      <div><label><input type="radio" name="p07" value="-3">-3</label><label><input type="radio" name="p07" value="-2">-2</label><label><input type="radio" name="p07" value="-1">-1</label><label><input type="radio" name="p07" value="0">0</label><label><input type="radio" name="p07" value="1">+1</label><label><input type="radio" name="p07" value="2">+2</label><label><input type="radio" name="p07" value="3">+3</label></div></fieldset>
+    <fieldset><legend>9. 在数学研究中，AI 与其他工具没有本质区别。<span class="en" lang="en">In mathematical research, AI is fundamentally no different from other tools.</span></legend>
+      <div><label><input type="radio" name="p48" value="-3">-3</label><label><input type="radio" name="p48" value="-2">-2</label><label><input type="radio" name="p48" value="-1">-1</label><label><input type="radio" name="p48" value="0">0</label><label><input type="radio" name="p48" value="1">+1</label><label><input type="radio" name="p48" value="2">+2</label><label><input type="radio" name="p48" value="3">+3</label></div></fieldset>
+    <h3>人的理解<span class="en" lang="en">Human understanding</span></h3>
+    <fieldset><legend>10. AI 的证明已通过严格核验，所证命题也核对无误。即使无人理解证明的思路，问题也算解决了。<span class="en" lang="en">An AI proof has been rigorously verified and the statement checked against the original problem. I consider the problem solved even if no one understands the reasoning behind the proof.</span></legend>
+      <div><label><input type="radio" name="p26" value="-3">-3</label><label><input type="radio" name="p26" value="-2">-2</label><label><input type="radio" name="p26" value="-1">-1</label><label><input type="radio" name="p26" value="0">0</label><label><input type="radio" name="p26" value="1">+1</label><label><input type="radio" name="p26" value="2">+2</label><label><input type="radio" name="p26" value="3">+3</label></div></fieldset>
+    <fieldset><legend>11. 如果一项数学工作只有 AI 能够理解，它就没有数学价值。<span class="en" lang="en">If only AI can understand a piece of mathematical work, that work has no mathematical value.</span></legend>
+      <div><label><input type="radio" name="p27" value="-3">-3</label><label><input type="radio" name="p27" value="-2">-2</label><label><input type="radio" name="p27" value="-1">-1</label><label><input type="radio" name="p27" value="0">0</label><label><input type="radio" name="p27" value="1">+1</label><label><input type="radio" name="p27" value="2">+2</label><label><input type="radio" name="p27" value="3">+3</label></div></fieldset>
+    <fieldset><legend>12. 一套数学理论已经由 AI 整理得十分清楚，却还没有人读懂。第一个读懂它的人即使没有新发现，也做了有价值的工作。<span class="en" lang="en">AI has given a clear account of a mathematical theory that no human has yet understood. The first person to understand it makes a valuable contribution even without discovering anything new.</span></legend>
+      <div><label><input type="radio" name="p51" value="-3">-3</label><label><input type="radio" name="p51" value="-2">-2</label><label><input type="radio" name="p51" value="-1">-1</label><label><input type="radio" name="p51" value="0">0</label><label><input type="radio" name="p51" value="1">+1</label><label><input type="radio" name="p51" value="2">+2</label><label><input type="radio" name="p51" value="3">+3</label></div></fieldset>
+    <h3>贡献认定<span class="en" lang="en">Recognition of contributions</span></h3>
+    <fieldset><legend>13. 为数学研究设计 AI 探索流程构成数学贡献。<span class="en" lang="en">Designing workflows for AI to explore mathematical problems counts as a mathematical contribution.</span></legend>
+      <div><label><input type="radio" name="p03" value="-3">-3</label><label><input type="radio" name="p03" value="-2">-2</label><label><input type="radio" name="p03" value="-1">-1</label><label><input type="radio" name="p03" value="0">0</label><label><input type="radio" name="p03" value="1">+1</label><label><input type="radio" name="p03" value="2">+2</label><label><input type="radio" name="p03" value="3">+3</label></div></fieldset>
+    <fieldset><legend>14. 一个人仅仅出钱让 AI 证明了一条定理，也应分得证明这条定理的功劳。<span class="en" lang="en">Someone whose only role was to pay for AI to prove a theorem deserves a share of the credit for proving it.</span></legend>
+      <div><label><input type="radio" name="p52" value="-3">-3</label><label><input type="radio" name="p52" value="-2">-2</label><label><input type="radio" name="p52" value="-1">-1</label><label><input type="radio" name="p52" value="0">0</label><label><input type="radio" name="p52" value="1">+1</label><label><input type="radio" name="p52" value="2">+2</label><label><input type="radio" name="p52" value="3">+3</label></div></fieldset>
+    <fieldset><legend>15. 把一个难懂的证明理解和讲清楚，即使没有得到新定理，也构成数学研究贡献。<span class="en" lang="en">Understanding a difficult proof and explaining it clearly counts as a contribution to mathematical research even without a new theorem.</span></legend>
+      <div><label><input type="radio" name="p24" value="-3">-3</label><label><input type="radio" name="p24" value="-2">-2</label><label><input type="radio" name="p24" value="-1">-1</label><label><input type="radio" name="p24" value="0">0</label><label><input type="radio" name="p24" value="1">+1</label><label><input type="radio" name="p24" value="2">+2</label><label><input type="radio" name="p24" value="3">+3</label></div></fieldset>
+    <h3>学术责任要求<span class="en" lang="en">Academic obligations</span></h3>
+    <fieldset><legend>16 *. 只要一个结论在同行间广为流传，就可以将它作为公认事实引用，无须给出出处或证明。<span class="en" lang="en">A result widely circulated among specialists may be cited as a known fact without a source or proof.</span></legend>
+      <div><label><input type="radio" name="p16" value="-3">-3</label><label><input type="radio" name="p16" value="-2">-2</label><label><input type="radio" name="p16" value="-1">-1</label><label><input type="radio" name="p16" value="0">0</label><label><input type="radio" name="p16" value="1">+1</label><label><input type="radio" name="p16" value="2">+2</label><label><input type="radio" name="p16" value="3">+3</label></div></fieldset>
+    <fieldset><legend>17. 已发表的证明有漏洞，即使同行都知道怎样补上，作者也有义务公开修正。<span class="en" lang="en">Authors have a duty to publish a correction to a gap in a published proof even if everyone in the field knows how to fill it.</span></legend>
+      <div><label><input type="radio" name="p17" value="-3">-3</label><label><input type="radio" name="p17" value="-2">-2</label><label><input type="radio" name="p17" value="-1">-1</label><label><input type="radio" name="p17" value="0">0</label><label><input type="radio" name="p17" value="1">+1</label><label><input type="radio" name="p17" value="2">+2</label><label><input type="radio" name="p17" value="3">+3</label></div></fieldset>
+    <fieldset><legend>18 *. 未经对方同意，我也可以把同行私下告诉我的未发表思路交给第三方 AI 服务处理。<span class="en" lang="en">I may submit an unpublished idea a colleague shared with me privately to a third-party AI service without the colleague’s permission.</span></legend>
+      <div><label><input type="radio" name="p21" value="-3">-3</label><label><input type="radio" name="p21" value="-2">-2</label><label><input type="radio" name="p21" value="-1">-1</label><label><input type="radio" name="p21" value="0">0</label><label><input type="radio" name="p21" value="1">+1</label><label><input type="radio" name="p21" value="2">+2</label><label><input type="radio" name="p21" value="3">+3</label></div></fieldset>
+    <fieldset><legend>19. 即使使用 AI 的程度很难核实，作者也应说明论文中的关键思路有哪些来自 AI。<span class="en" lang="en">Authors should identify which key ideas in a paper came from AI even when the extent of AI use is hard to verify.</span></legend>
+      <div><label><input type="radio" name="p25" value="-3">-3</label><label><input type="radio" name="p25" value="-2">-2</label><label><input type="radio" name="p25" value="-1">-1</label><label><input type="radio" name="p25" value="0">0</label><label><input type="radio" name="p25" value="1">+1</label><label><input type="radio" name="p25" value="2">+2</label><label><input type="radio" name="p25" value="3">+3</label></div></fieldset>
+    <fieldset><legend>20. 审稿人有理由对知名数学家给出的证明少做一些核查。<span class="en" lang="en">Referees are justified in checking proofs by well-known mathematicians less thoroughly.</span></legend>
+      <div><label><input type="radio" name="p14" value="-3">-3</label><label><input type="radio" name="p14" value="-2">-2</label><label><input type="radio" name="p14" value="-1">-1</label><label><input type="radio" name="p14" value="0">0</label><label><input type="radio" name="p14" value="1">+1</label><label><input type="radio" name="p14" value="2">+2</label><label><input type="radio" name="p14" value="3">+3</label></div></fieldset>
+    <h3>研究支持<span class="en" lang="en">Support for research</span></h3>
+    <fieldset><legend>21. 即使一项纯数学研究永远不会有实际应用，也值得用公共经费支持。<span class="en" lang="en">Pure mathematical research can merit public funding even if it will never have practical applications.</span></legend>
+      <div><label><input type="radio" name="p30" value="-3">-3</label><label><input type="radio" name="p30" value="-2">-2</label><label><input type="radio" name="p30" value="-1">-1</label><label><input type="radio" name="p30" value="0">0</label><label><input type="radio" name="p30" value="1">+1</label><label><input type="radio" name="p30" value="2">+2</label><label><input type="radio" name="p30" value="3">+3</label></div></fieldset>
+    <fieldset><legend>22. 如果 AI 能以更低的成本取得同样的数学成果，政府就应减少对职业数学家的资助。<span class="en" lang="en">If AI can produce the same mathematical results at lower cost, governments should reduce funding for professional mathematicians.</span></legend>
+      <div><label><input type="radio" name="p32" value="-3">-3</label><label><input type="radio" name="p32" value="-2">-2</label><label><input type="radio" name="p32" value="-1">-1</label><label><input type="radio" name="p32" value="0">0</label><label><input type="radio" name="p32" value="1">+1</label><label><input type="radio" name="p32" value="2">+2</label><label><input type="radio" name="p32" value="3">+3</label></div></fieldset>
+    <fieldset><legend>23. 如果 AI 公司的定价使研究者无法平等地使用 AI，后果应由研究者自己承担。<span class="en" lang="en">If AI companies’ pricing gives researchers unequal access to AI, the researchers themselves should bear the consequences.</span></legend>
+      <div><label><input type="radio" name="p68" value="-3">-3</label><label><input type="radio" name="p68" value="-2">-2</label><label><input type="radio" name="p68" value="-1">-1</label><label><input type="radio" name="p68" value="0">0</label><label><input type="radio" name="p68" value="1">+1</label><label><input type="radio" name="p68" value="2">+2</label><label><input type="radio" name="p68" value="3">+3</label></div></fieldset>
+    <h3>对 AI 的预期<span class="en" lang="en">Expectations of AI</span></h3>
+    <fieldset><legend>24. AI 永远不会提出有价值的新数学理论。<span class="en" lang="en">AI will never develop a valuable new mathematical theory.</span></legend>
+      <div><label><input type="radio" name="p71" value="-3">-3</label><label><input type="radio" name="p71" value="-2">-2</label><label><input type="radio" name="p71" value="-1">-1</label><label><input type="radio" name="p71" value="0">0</label><label><input type="radio" name="p71" value="1">+1</label><label><input type="radio" name="p71" value="2">+2</label><label><input type="radio" name="p71" value="3">+3</label></div></fieldset>
+    <fieldset><legend>25. 五年内，AI 将能独立发展一套数学理论，并在其中提出和解决新的问题。<span class="en" lang="en">Within five years, AI will be able to develop a mathematical theory on its own and pose and solve new problems within it.</span></legend>
+      <div><label><input type="radio" name="p72" value="-3">-3</label><label><input type="radio" name="p72" value="-2">-2</label><label><input type="radio" name="p72" value="-1">-1</label><label><input type="radio" name="p72" value="0">0</label><label><input type="radio" name="p72" value="1">+1</label><label><input type="radio" name="p72" value="2">+2</label><label><input type="radio" name="p72" value="3">+3</label></div></fieldset>
+    <fieldset><legend>26. 将来，AI 在每一项可观察的数学能力上都会远远超过人类。<span class="en" lang="en">AI will eventually far surpass humans in every observable mathematical ability.</span></legend>
+      <div><label><input type="radio" name="p87" value="-3">-3</label><label><input type="radio" name="p87" value="-2">-2</label><label><input type="radio" name="p87" value="-1">-1</label><label><input type="radio" name="p87" value="0">0</label><label><input type="radio" name="p87" value="1">+1</label><label><input type="radio" name="p87" value="2">+2</label><label><input type="radio" name="p87" value="3">+3</label></div></fieldset>
+    <h3>数学前景<span class="en" lang="en">Outlook for mathematics</span></h3>
+    <fieldset><legend>27. 今后十年，以数学研究为业的人数会大幅减少。<span class="en" lang="en">Over the next ten years, the number of people who make a living from mathematical research will fall substantially.</span></legend>
+      <div><label><input type="radio" name="p74" value="-3">-3</label><label><input type="radio" name="p74" value="-2">-2</label><label><input type="radio" name="p74" value="-1">-1</label><label><input type="radio" name="p74" value="0">0</label><label><input type="radio" name="p74" value="1">+1</label><label><input type="radio" name="p74" value="2">+2</label><label><input type="radio" name="p74" value="3">+3</label></div></fieldset>
+    <fieldset><legend>28. 即使没有任何报酬，仍会有一批人长期独立探索数学。<span class="en" lang="en">Even without any compensation, some people will continue to explore mathematics independently for years.</span></legend>
+      <div><label><input type="radio" name="p75" value="-3">-3</label><label><input type="radio" name="p75" value="-2">-2</label><label><input type="radio" name="p75" value="-1">-1</label><label><input type="radio" name="p75" value="0">0</label><label><input type="radio" name="p75" value="1">+1</label><label><input type="radio" name="p75" value="2">+2</label><label><input type="radio" name="p75" value="3">+3</label></div></fieldset>
+    <fieldset><legend>29. 今后十年，AI 会加深人们对数学的理解。<span class="en" lang="en">Over the next ten years, AI will deepen human understanding of mathematics.</span></legend>
+      <div><label><input type="radio" name="p40" value="-3">-3</label><label><input type="radio" name="p40" value="-2">-2</label><label><input type="radio" name="p40" value="-1">-1</label><label><input type="radio" name="p40" value="0">0</label><label><input type="radio" name="p40" value="1">+1</label><label><input type="radio" name="p40" value="2">+2</label><label><input type="radio" name="p40" value="3">+3</label></div></fieldset>
+  </section>
+  <form hidden id="setup" class="sheet" autocomplete="off" novalidate>
+    <fieldset>
+      <legend>你是数学工作者吗？<span class="en" lang="en">Do you work in mathematics?</span></legend>
+      <div class="pair">
+        <label class="select"><input name="role" type="radio" value="yes" required><b>是<span class="en" lang="en">Yes</span></b></label>
+        <label class="select"><input name="role" type="radio" value="no"><b>否<span class="en" lang="en">No</span></b></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>选择问卷版本<span class="en" lang="en">Choose a version</span></legend>
+      <div class="pair">
+        <label class="select"><input name="length" type="radio" value="short" required><b>简要版<span class="en" lang="en">Short</span></b><small id="shortCount"></small></label>
+        <label class="select"><input name="length" type="radio" value="full"><b>详细版<span class="en" lang="en">Full</span></b><small id="fullCount"></small></label>
+      </div>
+    </fieldset>
+    <div class="actions">
+      <p class="error" role="alert"></p>
+      <button class="primary" type="submit"><span>开始作答<span class="en" lang="en">Start</span></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </div>
+  </form>
+  <form class="sheet" id="quiz" autocomplete="off" hidden>
+    <div class="progress">
+      <div class="number"><b id="current"></b> / <span id="total"></span></div>
+      <div class="rail"><div id="bar"></div></div>
+      <button type="button" class="plain" id="jump" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>题号<span class="en" lang="en">Jump</span></span></button>
+    </div>
+    <div class="topic" id="topic"><span id="axis"></span><span id="local" title="本指标进度 / Progress within this dimension"></span></div>
+    <fieldset>
+      <legend><span id="prompt" tabindex="-1" aria-describedby="topic"></span></legend>
+      <div class="scale"></div>
+    </fieldset>
+    <p class="error" role="alert"></p>
+    <div class="actions">
+      <button id="back" type="button" class="plain"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span></span></button>
+      <button type="submit" class="primary"><span id="next"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </div>
+  </form>
+  <section class="sheet" id="results" aria-labelledby="type" hidden>
+    <p class="eyebrow">综合结果　<span class="en inline" lang="en">Overall result</span></p>
+    <h2 id="type" tabindex="-1"></h2>
+    <p class="tip" id="who"></p>
+    <p class="tip">以下解读仅供参考。同一道题，人们作出不同选择的理由也值得讨论。<span class="en" lang="en">This interpretation is for reflection. It can be just as useful to consider why someone else might answer differently.</span></p>
+    <p id="interpretation"></p>
+    <div id="basis"></div>
+    <details id="cross" hidden>
+      <summary>回答对照　<span class="en inline" lang="en">Related answers</span></summary>
+      <div id="summary"></div>
+    </details>
+    <details id="breakdown">
+      <summary>各项得分　<span class="en inline" lang="en">Scores by dimension</span></summary>
+      <p class="tip">分数从 −3 到 +3，0 居中。<span class="en" lang="en">Scores range from −3 to +3, with 0 at the midpoint.</span></p>
+      <div id="scores"></div>
+    </details>
+    <details>
+      <summary>计分与分型　<span class="en inline" lang="en">Scoring and profile</span></summary>
+      <p class="rule">每题的第一项是主指标。各项得分为答案与权重的乘积之和除以权重绝对值之和。负权重反向计分。<span class="en" lang="en">The first weight identifies the main dimension. Each score is the weighted sum of responses divided by the sum of absolute weights. Negative weights reverse the direction.</span></p>
+      <p class="rule">每项至少有三道主问题。「视情形而定」表示同组回答在调整计分方向后，既有 +2 或更高，也有 −2 或更低。<span class="en" lang="en">Each dimension has at least three primary items. “Mixed” means that after reversing negatively weighted items, this group contains responses of both +2 or higher and −2 or lower.</span></p>
+      <p class="rule">综合结果比较各项得分与不同立场的符合程度。每种立场有两个主要指标，其他相关指标可加强或减弱匹配。没有问到的指标不参与。<span class="en" lang="en">The overall result compares your scores with different positions. Two dimensions define each profile. Other relevant dimensions can strengthen or weaken the match. Unmeasured dimensions are omitted.</span></p>
+      <p class="rule">同一组内意见分歧较大时，该组对分型的影响减小。若回答直接否定了某项结论的前提，就排除该结论。原始分数不变。<span class="en" lang="en">Opposing responses within a dimension reduce its influence on the match. A direct answer ruling out a premise excludes that profile. Your displayed scores do not change.</span></p>
+      <p class="rule">全选中立时显示「暂未表态」。全选同一非中立选项，或整卷严格循环一个不超过七题的序列至少四轮，会提示「你是瞎填的？」。这两种情况都保留原始得分。<span class="en" lang="en">An all-neutral response is labeled “No position taken.” A single non-neutral choice throughout, or an exact cycle of up to seven answers repeated at least four times across the entire form, prompts “Just clicking through?” Scores are retained in either case.</span></p>
+      <p class="rule">分型规则为初稿。学术责任要求反映你赞成的规范，不评价个人品德。<span class="en" lang="en">Profiles are provisional. Academic obligations describe the standards you endorse. They do not measure personal integrity.</span></p>
+    </details>
+    <details>
+      <summary>回看答案与权重　<span class="en inline" lang="en">Responses and weights</span></summary>
+      <p class="tip">点击题目可改答。<span class="en" lang="en">Select an item to revise it.</span></p>
+      <div id="answers"></div>
+    </details>
+    <div class="actions">
+      <button class="plain" id="restart"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg><span>重新作答<span class="en" lang="en">Restart</span></span></button>
+      <button class="primary" id="save"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>下载答卷<span class="en" lang="en">Download CSV</span></span></button>
+    </div>
+    <div id="csvBackup" hidden>
+      <label for="csvText">如果未开始下载，可以复制下方的 CSV 文本。<span class="en" lang="en">If the download did not start, copy the CSV text below.</span></label>
+      <textarea id="csvText" rows="4" readonly></textarea>
+    </div>
+  </section>
+  <p class="footnote" hidden>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>
+    <span>答案仅在本页计算，不会上传。刷新后清空。<span class="en" lang="en">Answers stay on this page and are cleared on refresh.</span></span>
+  </p>
+</main>
+<dialog id="navigator" aria-labelledby="mapTitle">
+  <div class="dialog-top"><h2 id="mapTitle">选择题目<span class="en" lang="en">Go to an item</span></h2><button class="close" aria-label="关闭 Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <p id="mapInfo"></p>
+  <div id="map"></div>
+</dialog>
+<dialog id="guide" aria-labelledby="help-title">
+  <div class="dialog-top">
+    <h2 id="help-title">问卷说明<span class="en" lang="en">Survey guide</span></h2>
+    <button class="close" aria-label="关闭 Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <p class="rule">请选择身份和问卷版本。<span class="en" lang="en">Choose your group and a version.</span></p>
+  <p class="rule">从 −3（非常不认同）到 +3（非常认同），0 表示中立。<span class="en" lang="en">Rate each statement from −3 (strongly disagree) to +3 (strongly agree). Zero is neutral.</span></p>
+  <p class="rule">点「题号」跳题或改答。<span class="en" lang="en">Use Jump to skip ahead or revise an answer.</span></p>
+</dialog>
+<script id="bank" type="application/json">
+[
+  {"id":"12","main":"depth","short":true,"pro":false,"zh":"即便今天已知的数学问题悉数解决，数学中仍有许多尚未触及的基本思想。","en":"Even if every mathematical problem known today were solved, many fundamental ideas in mathematics would remain unexplored.","weights":{"depth":2.25}},
+  {"id":"33","main":"depth","short":true,"pro":false,"zh":"现有的数学理论已经涵盖了数学中绝大多数本质不同的思想。","en":"Existing mathematical theories already encompass most of the fundamentally distinct ideas in mathematics.","weights":{"depth":-2}},
+  {"id":"29","main":"depth","short":true,"pro":false,"zh":"即使人永远无法发现，数学中也存在远比现有理论丰富的结构。","en":"Mathematics contains structures far richer than those in our current theories, even if we never discover them.","weights":{"depth":1.75}},
+  {"id":"31","main":"value","short":true,"pro":false,"zh":"数学与文学、音乐一样，是人类文化中不可替代的一部分。","en":"Like literature and music, mathematics is an irreplaceable part of human culture.","weights":{"value":2}},
+  {"id":"38","main":"value","short":true,"pro":false,"zh":"如果一种数学理论永远没有实际应用，理解它本身也没有多少价值。","en":"If a mathematical theory will never have a practical application, there is little value in understanding it for its own sake.","weights":{"value":-1.75}},
+  {"id":"39","main":"value","short":true,"pro":false,"zh":"即使 AI 能解决所有数学问题，亲自探索数学仍值得一个人投入一生。","en":"Even if AI could solve every mathematical problem, a lifetime spent exploring mathematics for oneself would still be worthwhile.","weights":{"value":2.25}},
+  {"id":"09","main":"value","short":false,"pro":false,"zh":"数学研究具有不可侵犯的神圣性。","en":"Mathematical research is sacred and inviolable.","weights":{"value":0.75}},
+  {"id":"120","main":"value","short":false,"pro":false,"zh":"即使一条定理已经有了简洁的证明，弄清人们最初是怎样想到它的，仍有独立的价值。","en":"Even if a theorem now has a short proof, finding out how people first came to think of it has value in its own right.","weights":{"value":1.5}},
+  {"id":"121","main":"value","short":false,"pro":false,"zh":"一个数学学派如果没有留下今天仍在使用的成果，就不太值得为它写一部历史。","en":"If a school of mathematics left no results still in use today, there is little reason to write its history.","weights":{"value":-1.25}},
+  {"id":"122","main":"value","short":false,"pro":false,"zh":"一部小说即使没有讲清任何一条定理，也可以让人感受到做数学的乐趣。","en":"A novel can convey the pleasure of doing mathematics without explaining a single theorem in full.","weights":{"value":1.25}},
+  {"id":"123","main":"value","short":false,"pro":false,"zh":"一件艺术作品可以让人领略某个数学思想的美，即使观众说不出它的严格表述。","en":"A work of art can convey the beauty of a mathematical idea to people who could not state it rigorously.","weights":{"value":1.25}},
+  {"id":"83","main":"limits","short":false,"pro":false,"zh":"人类解决数学问题的能力有其本质的局限。","en":"There are inherent limits to the human ability to solve mathematical problems.","weights":{"limits":2}},
+  {"id":"84","main":"limits","short":false,"pro":false,"zh":"有些数学理论，人类凭自身的认知能力永远无法创立。","en":"Some mathematical theories are beyond what humans could ever conceive on their own.","weights":{"limits":2}},
+  {"id":"85","main":"limits","short":false,"pro":false,"zh":"只要有充分的时间和合适的讲解，任何数学理论原则上都能被人理解。","en":"Given enough time and a suitable explanation, humans can in principle understand any mathematical theory.","weights":{"limits":-2.25}},
+  {"id":"86","main":"limits","short":false,"pro":false,"zh":"有些数学理论本身极其有效、优美，却很难为人类所理解。","en":"Some mathematical theories are remarkably powerful and beautiful in their own right, yet very difficult for humans to understand.","weights":{"limits":1.25}},
+  {"id":"95","main":"discovery","zh":"对我来说，探索未知的数学比世界上任何其他事情都有趣。","en":"For me, exploring the unknown in mathematics is more interesting than anything else in the world.","short":false,"pro":false,"weights":{"discovery":1.5}},
+  {"id":"96","main":"discovery","zh":"即使很可能一无所获，我也喜欢琢磨还没有人解决的数学问题。","en":"I enjoy thinking about an unsolved mathematical problem even when I am unlikely to get anywhere.","short":false,"pro":false,"weights":{"discovery":2}},
+  {"id":"97","main":"discovery","zh":"尝试提出新的数学猜想，很少能给我带来乐趣。","en":"I rarely enjoy trying to come up with a new conjecture.","short":false,"pro":false,"weights":{"discovery":-1.75}},
+  {"id":"98","main":"learning","zh":"即使一个定理早已为人熟知，我也能从读懂它的证明中得到很大的乐趣。","en":"Even when a theorem is well known, I take great pleasure in understanding its proof.","short":false,"pro":false,"weights":{"learning":2}},
+  {"id":"99","main":"learning","zh":"即使用不到，我也喜欢花时间学习一套已经成熟的数学理论。","en":"I enjoy spending time learning an established mathematical theory even if I never get to use it.","short":false,"pro":false,"weights":{"learning":1.75}},
+  {"id":"100","main":"learning","zh":"知道了一个数学结论以后，我就没多少兴趣去了解别人是怎样得到它的。","en":"Once I know a mathematical result, I have little interest in learning how others arrived at it.","short":false,"pro":false,"weights":{"learning":-1.5}},
+  {"id":"117","main":"social","zh":"如果做数学几乎不能给社会带来任何价值，我做数学的意愿会大大降低。","en":"If doing mathematics brought almost no benefit to society, I would be much less inclined to pursue it.","pro":false,"short":false,"weights":{"social":2.25}},
+  {"id":"118","main":"social","zh":"两个问题同样有趣时，我更愿意研究那个可能让更多人受益的问题。","en":"When I find two problems equally interesting, I prefer to work on the one that could benefit more people.","pro":false,"short":false,"weights":{"social":1.75}},
+  {"id":"119","main":"social","zh":"一项数学研究能否给社会带来好处，很少影响我愿意在它上面花多少时间。","en":"Whether a mathematical project could benefit society rarely affects how much time I want to spend on it.","pro":false,"short":false,"weights":{"social":-2}},
+  {"id":"41","main":"freedom","short":false,"pro":false,"zh":"一个人应当可以仅凭好奇心从事数学研究。","en":"Curiosity alone should be a sufficient reason for someone to pursue mathematical research.","weights":{"freedom":1.75,"value":0.5}},
+  {"id":"42","main":"freedom","short":false,"pro":false,"zh":"数学工作者应当尊重彼此的数学爱好和品味。","en":"People who work in mathematics should respect one another’s mathematical interests and tastes.","weights":{"freedom":1}},
+  {"id":"43","main":"freedom","short":false,"pro":false,"zh":"人们应当探索能给自己带来愉悦的数学理论。","en":"People should explore mathematical theories that give them pleasure.","weights":{"freedom":2}},
+  {"id":"44","main":"freedom","short":false,"pro":false,"zh":"选题时，我会把同行对问题重要性的判断放在个人兴趣之前。","en":"When choosing a problem, I would give more weight to my peers’ judgment of its importance than to my own interest.","weights":{"freedom":-2}},
+  {"id":"131","main":"freedom","short":false,"pro":false,"zh":"只有家境尚可、又身处发达地区的人，才有资格把数学研究当作自己的志业。","en":"Only people from financially secure families who live in developed regions are entitled to pursue mathematics as their life’s work.","weights":{"freedom":-1.75}},
+  {"id":"45","main":"theory","short":false,"pro":false,"zh":"人们应当致力于寻找能使已有证明更简短的理论。","en":"We should seek theories that yield shorter proofs of known results.","weights":{"theory":1.25}},
+  {"id":"46","main":"theory","short":false,"pro":false,"zh":"人们应当致力于寻找能统一尽可能多数学理论的框架。","en":"We should seek frameworks that unify as many mathematical theories as possible.","weights":{"theory":2.25}},
+  {"id":"47","main":"theory","short":false,"pro":false,"zh":"一个理论如果没有解决新的问题，仅凭它能统一已有的结果，很难说有多大价值。","en":"A theory that solves no new problems has little value merely by virtue of unifying known results.","weights":{"theory":-2,"result":0.75}},
+  {"id":"01","main":"ai","short":true,"pro":false,"zh":"我愿意使用 AI 直接尝试解决数学问题。","en":"I am willing to use AI to try to solve mathematical problems directly.","weights":{"ai":2}},
+  {"id":"07","main":"ai","short":true,"pro":false,"zh":"数学研究必须由人类主导。","en":"Humans must lead mathematical research.","weights":{"ai":-1.75}},
+  {"id":"08","main":"ai","short":false,"pro":true,"zh":"我不会引用任何借助 AI 写成的论文中的结论。","en":"I would not cite a result from any paper written with AI assistance.","weights":{"ai":-1.5}},
+  {"id":"48","main":"ai","short":true,"pro":false,"zh":"在数学研究中，AI 与其他工具没有本质区别。","en":"In mathematical research, AI is fundamentally no different from other tools.","weights":{"ai":1.25}},
+  {"id":"49","main":"ai","short":false,"pro":false,"zh":"人们应当致力于探索 AI 做不了的数学。","en":"We should focus on areas of mathematics that AI cannot tackle.","weights":{"ai":-0.75}},
+  {"id":"110","main":"ai","short":false,"pro":false,"zh":"即使证明完全正确，作者也如实披露了 AI 的作用，数学期刊仍应拒绝发表关键思路来自 AI 的论文。","en":"Mathematics journals should reject papers whose key ideas came from AI, even if the proofs are entirely correct and the authors fully disclosed AI's role.","weights":{"ai":-1.75}},
+  {"id":"111","main":"ai","short":false,"pro":false,"zh":"只要使用 AI 能显著加快研究进度，接受公共经费资助的数学工作者就有义务使用它。","en":"Publicly funded mathematicians have a duty to use AI whenever doing so would substantially speed up their research.","weights":{"ai":1.5}},
+  {"id":"02","main":"formal","short":false,"pro":true,"zh":"如果 Lean 核验了证明，且有人确认形式化陈述与原命题一致，我就认可这份证明在所用公理下的正确性。","en":"If Lean verifies a proof and someone confirms that the formal statement matches the original claim, I accept the proof as valid under the axioms used.","weights":{"formal":2.25}},
+  {"id":"50","main":"formal","short":false,"pro":true,"zh":"即使形式化陈述已经核对无误，仅有 Lean 代码的证明仍不足以作为后续研究的依据。","en":"Even after the formal statement has been checked, a proof available only as Lean code is insufficient as a basis for further research.","weights":{"formal":-1.75,"insight":0.5}},
+  {"id":"92","main":"formal","short":false,"pro":true,"zh":"审稿时，即使没有逐步读过证明，只要核对过形式化的命题和前提，我也愿意接受形式化核验的结果。","en":"As a referee, I would accept a formal verification after checking the formal statement and assumptions, even if I had not read the proof step by step.","weights":{"formal":1.5}},
+  {"id":"26","main":"insight","short":true,"pro":false,"zh":"AI 的证明已通过严格核验，所证命题也核对无误。即使无人理解证明的思路，问题也算解决了。","en":"An AI proof has been rigorously verified and the statement checked against the original problem. I consider the problem solved even if no one understands the reasoning behind the proof.","weights":{"insight":-2.25}},
+  {"id":"27","main":"insight","short":true,"pro":false,"zh":"如果一项数学工作只有 AI 能够理解，它就没有数学价值。","en":"If only AI can understand a piece of mathematical work, that work has no mathematical value.","weights":{"insight":1.75}},
+  {"id":"51","main":"insight","short":true,"pro":false,"zh":"一套数学理论已经由 AI 整理得十分清楚，却还没有人读懂。第一个读懂它的人即使没有新发现，也做了有价值的工作。","en":"AI has given a clear account of a mathematical theory that no human has yet understood. The first person to understand it makes a valuable contribution even without discovering anything new.","weights":{"insight":2,"value":0.5}},
+  {"id":"10","main":"insight","short":false,"pro":true,"zh":"即使可能被别人抢先发表，我也愿意等到自己能解释 AI 给出的证明后再公开它。","en":"Even if someone else might publish first, I would wait until I could explain an AI-generated proof before making it public.","weights":{"insight":1.5,"access":0.75}},
+  {"id":"137","main":"explanation","short":false,"pro":false,"zh":"即使没有证明任何自己原先不知道的命题，一个人也可以加深对一条定理的理解。","en":"A person can deepen their understanding of a theorem without proving any proposition that is new to them.","weights":{"explanation":2.25}},
+  {"id":"138","main":"explanation","short":false,"pro":false,"zh":"对一个数学事实作出解释，本质上总是在证明某个新的命题，哪怕这个命题没有被明确说出来。","en":"Explaining a mathematical fact always amounts to proving a new proposition, even if that proposition is never stated explicitly.","weights":{"explanation":-2.25}},
+  {"id":"139","main":"explanation","short":false,"pro":false,"zh":"把一段代数推导画成图，可以让人看出结论为什么成立，即使这幅图没有多证明任何东西。","en":"Drawing a diagram of an algebraic argument can reveal why the result holds even if the diagram proves nothing further.","weights":{"explanation":1.5}},
+  {"id":"140","main":"explanation","short":false,"pro":false,"zh":"当我看出两个证明用的是同一个想法时，我实际上已经证明了一个关于这两个证明的新命题。","en":"When I see that two proofs use the same idea, I have in effect proved a new proposition about the two proofs.","weights":{"explanation":-1.5}},
+  {"id":"141","main":"explanation","short":false,"pro":false,"zh":"一个人可以比前人更深入地理解一套理论，而没有证明任何前人未曾证明的命题。","en":"A person can understand a theory more deeply than their predecessors without proving any previously unproved proposition.","weights":{"explanation":1}},
+  {"id":"03","main":"credit","short":true,"pro":false,"zh":"为数学研究设计 AI 探索流程构成数学贡献。","en":"Designing workflows for AI to explore mathematical problems counts as a mathematical contribution.","weights":{"credit":1.75}},
+  {"id":"23","main":"credit","short":false,"pro":false,"zh":"把一个公开的数学难题原样交给 AI，一次得到正确证明的人也有解题之功。","en":"Someone who submits a publicly known mathematical problem to AI verbatim and gets a correct proof on the first try deserves some credit for solving it.","weights":{"credit":1.5}},
+  {"id":"52","main":"credit","short":true,"pro":false,"zh":"一个人仅仅出钱让 AI 证明了一条定理，也应分得证明这条定理的功劳。","en":"Someone whose only role was to pay for AI to prove a theorem deserves a share of the credit for proving it.","weights":{"credit":2.25}},
+  {"id":"53","main":"credit","short":false,"pro":false,"zh":"借助 AI 取得数学结果的人，至少应当得到一部分功劳。","en":"Someone who obtains a mathematical result using AI deserves at least a share of the credit for obtaining it.","weights":{"credit":1.25,"ai":0.5}},
+  {"id":"22","main":"credit","short":false,"pro":true,"zh":"导师只要提出了论文研究的问题，就有资格成为这篇论文的作者。","en":"A supervisor qualifies for authorship of a paper solely by proposing the problem it addresses.","weights":{"credit":1.25}},
+  {"id":"24","main":"credit","short":true,"pro":false,"zh":"把一个难懂的证明理解和讲清楚，即使没有得到新定理，也构成数学研究贡献。","en":"Understanding a difficult proof and explaining it clearly counts as a contribution to mathematical research even without a new theorem.","weights":{"credit":2,"insight":0.75}},
+  {"id":"101","main":"credit","short":false,"pro":false,"zh":"如果 AI 从一部古代算书的几个算例中归纳出一条通用公式，我愿意把发现这条公式的功劳归给原作者。","en":"If AI inferred a general formula from a few worked examples in an ancient mathematical text, I would credit the original author with discovering the formula.","weights":{"credit":1.25}},
+  {"id":"124","main":"credit","short":false,"pro":false,"zh":"考证出一条沿用多年的定理最早由谁证明，也算是对数学的学术贡献。","en":"Establishing who first proved a long-used theorem counts as a scholarly contribution to mathematics.","weights":{"credit":1.5}},
+  {"id":"125","main":"credit","short":false,"pro":false,"zh":"为公众找到一种讲清深刻数学思想的新方法，即使没有证明新定理，也构成数学贡献。","en":"Finding a new way to explain a deep mathematical idea to the public counts as a mathematical contribution even without a new theorem.","weights":{"credit":1.75}},
+  {"id":"136","main":"credit","short":false,"pro":false,"zh":"一个人即使没有取得原创性的数学成果，仅凭吸引一批有才华的年轻人投身数学研究，也可以对数学作出重要贡献。","en":"Someone who draws talented young people into mathematical research can make an important contribution to mathematics even without producing original results.","weights":{"credit":1.75}},
+  {"id":"54","main":"result","short":false,"pro":false,"zh":"评价一项数学工作时，结果本身至少和取得结果的过程同样重要。","en":"When assessing mathematical work, the result itself matters at least as much as the process that led to it.","weights":{"result":1.25}},
+  {"id":"55","main":"result","short":false,"pro":false,"zh":"如果 AI 能轻易得到一项结果，单凭得到这项结果就不应获得多少学术荣誉。","en":"If AI can obtain a result easily, obtaining it alone should carry little academic distinction.","weights":{"result":-1.75}},
+  {"id":"56","main":"result","short":false,"pro":false,"zh":"两个人独立得到同一个结果，即使其中一人完全借助 AI，两人也应得到同等的学术评价。","en":"Two people who independently obtain the same result deserve equal academic recognition even if one relied entirely on AI.","weights":{"result":2}},
+  {"id":"65","main":"result","short":false,"pro":false,"zh":"数学界应当始终奖励那些能独立给出证明、发展新理论的人。","en":"The mathematical community should always reward those able to produce proofs and develop new theories independently.","weights":{"result":-1.75}},
+  {"id":"66","main":"result","short":false,"pro":false,"zh":"数学界应当始终奖励那些最有数学天分的人。","en":"The mathematical community should always reward those with the greatest mathematical talent.","weights":{"result":-1.25}},
+  {"id":"67","main":"result","short":false,"pro":false,"zh":"评奖时，只需考虑已经完成的工作，无须另行考察获奖者的个人能力。","en":"Awards should be based on completed work alone, without a separate assessment of the recipient’s abilities.","weights":{"result":2}},
+  {"id":"102","main":"result","short":false,"pro":false,"zh":"如果得知一个令我惊叹的证明是 AI 从几十亿次尝试中筛选出来的，我会觉得它没有原来那么美了。","en":"If I learned that AI had singled out a proof I admired from billions of attempts, I would find the proof less beautiful.","weights":{"result":-1}},
+  {"id":"104","main":"result","short":false,"pro":true,"zh":"一道难题此前唯一公开的证明来自 AI。博士生独立找到同样的证明，也应算作博士论文中的原创成果。","en":"If the only publicly available proof of a difficult problem came from AI, a doctoral student who independently found the same proof should be able to count it as original work in their dissertation.","weights":{"result":-1.5}},
+  {"id":"04","main":"access","short":false,"pro":false,"zh":"数学工作者可以在公共平台发布借助 AI 得到的数学结果，即使没有注明自己对结果的理解程度。","en":"People who work in mathematics should be allowed to post AI-assisted mathematical results publicly even without stating how well they understand them.","weights":{"access":-1.25}},
+  {"id":"05","main":"access","short":false,"pro":false,"zh":"数学工作者只要注明自己对结果的理解程度，就可以在公共平台发布借助 AI 得到的数学结果。","en":"People who work in mathematics should be allowed to post AI-assisted mathematical results publicly as long as they state how well they understand them.","weights":{"access":-1}},
+  {"id":"06","main":"access","short":false,"pro":false,"zh":"非数学工作者只要注明自己对结果的理解程度，就可以在公共平台发布借助 AI 得到的数学结果。","en":"People outside mathematics should be allowed to post AI-assisted mathematical results publicly as long as they state how well they understand them.","weights":{"access":-1}},
+  {"id":"11","main":"access","short":false,"pro":false,"zh":"非数学工作者可以在公共平台发布借助 AI 得到的数学结果，即使没有注明自己对结果的理解程度。","en":"People outside mathematics should be allowed to post AI-assisted mathematical results publicly even without stating how well they understand them.","weights":{"access":-1.25}},
+  {"id":"57","main":"access","short":false,"pro":false,"zh":"即使注明了理解程度，在公共平台发布数学证明的人也应当先核查每一步。","en":"Anyone posting a mathematical proof publicly should check every step first, even if they state how well they understand it.","weights":{"access":2,"duty":0.5}},
+  {"id":"109","main":"access","short":false,"pro":false,"zh":"假如 AI 明天就能正确解答所有著名的数学难题，我赞成把其中一些解答封存五十年，留给人类自己试一试。","en":"If AI could give correct solutions to all the famous open problems in mathematics tomorrow, I would favor sealing some of those solutions away for fifty years to give humans a chance to try for themselves.","weights":{"access":1}},
+  {"id":"16","main":"duty","short":true,"pro":true,"zh":"只要一个结论在同行间广为流传，就可以将它作为公认事实引用，无须给出出处或证明。","en":"A result widely circulated among specialists may be cited as a known fact without a source or proof.","weights":{"duty":-1.75}},
+  {"id":"17","main":"duty","short":true,"pro":false,"zh":"已发表的证明有漏洞，即使同行都知道怎样补上，作者也有义务公开修正。","en":"Authors have a duty to publish a correction to a gap in a published proof even if everyone in the field knows how to fill it.","weights":{"duty":2}},
+  {"id":"21","main":"duty","short":true,"pro":true,"zh":"未经对方同意，我也可以把同行私下告诉我的未发表思路交给第三方 AI 服务处理。","en":"I may submit an unpublished idea a colleague shared with me privately to a third-party AI service without the colleague’s permission.","weights":{"duty":-2.25}},
+  {"id":"25","main":"duty","short":true,"pro":false,"zh":"即使使用 AI 的程度很难核实，作者也应说明论文中的关键思路有哪些来自 AI。","en":"Authors should identify which key ideas in a paper came from AI even when the extent of AI use is hard to verify.","weights":{"duty":1.75}},
+  {"id":"14","main":"duty","short":true,"pro":false,"zh":"审稿人有理由对知名数学家给出的证明少做一些核查。","en":"Referees are justified in checking proofs by well-known mathematicians less thoroughly.","weights":{"duty":-1.5}},
+  {"id":"15","main":"duty","short":false,"pro":true,"zh":"数学期刊应当尽量使审稿人不知道作者的身份。","en":"Mathematics journals should try to conceal authors’ identities from referees.","weights":{"duty":0.75}},
+  {"id":"13","main":"prestige","short":false,"pro":false,"zh":"审稿人往往更信任知名数学家给出的证明。","en":"Referees tend to place more trust in proofs by well-known mathematicians.","weights":{"prestige":2}},
+  {"id":"58","main":"prestige","short":false,"pro":false,"zh":"同一个猜想由知名数学家提出，更容易引起同行的兴趣。","en":"The same conjecture attracts more interest from other mathematicians when proposed by a well-known mathematician.","weights":{"prestige":1.75}},
+  {"id":"59","main":"prestige","short":false,"pro":false,"zh":"一份证明被同行广泛接受所需的时间，与作者的声望关系不大。","en":"An author’s reputation has little bearing on how long it takes a proof to gain wide acceptance.","weights":{"prestige":-1.5}},
+  {"id":"108","main":"prestige","short":false,"pro":false,"zh":"即使 AI 能毫无差错地翻译数学报告，年轻人能否在会后的英语闲聊中插上话，仍会显著影响其学术前途。","en":"Even if AI could translate mathematical talks flawlessly, a young researcher's career prospects would still depend heavily on how easily they could join informal conversations in English afterward.","weights":{"prestige":1.25}},
+  {"id":"113","main":"prestige","short":false,"pro":false,"zh":"即使没有 AI，数学工作者之间的竞争条件也极不平等。","en":"Even without AI, mathematicians would compete on highly unequal terms.","weights":{"prestige":2.25}},
+  {"id":"132","main":"prestige","short":false,"pro":false,"zh":"即使博士生津贴相同，需要在经济上接济家人的人也更难长期从事数学研究。","en":"Even with the same doctoral stipend, people who need to support their families have a harder time pursuing mathematical research in the long run.","weights":{"prestige":1.75}},
+  {"id":"133","main":"prestige","short":false,"pro":false,"zh":"一个有数学天分的孩子能否走上研究道路，与在哪里长大关系不大。","en":"Where a mathematically gifted child grows up has little bearing on whether they go on to do research.","weights":{"prestige":-1.75}},
+  {"id":"134","main":"prestige","short":false,"pro":false,"zh":"即使可以免费读到所有数学文献，远离研究中心的人仍然很难获得同等的研究机会。","en":"Even with free access to all mathematical literature, people far from research centers still struggle to get the same research opportunities.","weights":{"prestige":2}},
+  {"id":"89","main":"norms","short":false,"pro":false,"zh":"以今天的标准看，数学界有许多制度极不合理。","en":"By today’s standards, many institutional practices in mathematics are deeply unreasonable.","weights":{"norms":-2.25}},
+  {"id":"90","main":"norms","short":false,"pro":false,"zh":"数学界沿用至今的许多不成文规矩，仍有保留的必要。","en":"Many unwritten rules still observed in mathematics are worth keeping.","weights":{"norms":1.75}},
+  {"id":"18","main":"norms","short":false,"pro":false,"zh":"即使合作者的贡献相差很大，论文也应按姓氏的字母顺序署名。","en":"Coauthors should still be listed alphabetically by surname when their contributions differ greatly.","weights":{"norms":1}},
+  {"id":"60","main":"norms","short":false,"pro":false,"zh":"数学论文按姓氏字母顺序署名的惯例，今天已经没有保留的必要。","en":"There is no longer any reason to retain the convention of listing authors of mathematics papers alphabetically by surname.","weights":{"norms":-0.75}},
+  {"id":"61","main":"norms","short":false,"pro":true,"zh":"数学论文的第一作者应当是对论文贡献最大的人。","en":"The first author of a mathematics paper should be the person who contributed the most.","weights":{"norms":-0.75}},
+  {"id":"20","main":"norms","short":false,"pro":true,"zh":"得知一个问题是别人的博士论文题目后，数学工作者有义务暂缓公开自己的独立解答。","en":"On learning that a problem is the subject of someone else’s doctoral dissertation, a person who works in mathematics has a duty to delay publishing an independent solution.","weights":{"norms":1}},
+  {"id":"62","main":"norms","short":false,"pro":true,"zh":"得知一个问题是别人的博士论文题目后，非数学工作者有义务暂缓公开自己的独立解答。","en":"On learning that a problem is the subject of someone else’s doctoral dissertation, a person outside mathematics has a duty to delay publishing an independent solution.","weights":{"norms":1}},
+  {"id":"63","main":"norms","short":false,"pro":true,"zh":"从别人新发的预印本直接得到一个较强的结论，可以不联系原作者就发表。","en":"A stronger result that follows directly from a new preprint may be published without contacting its authors first.","weights":{"norms":-1.25}},
+  {"id":"91","main":"norms","short":false,"pro":false,"zh":"如果可以从头设计数学研究的评价制度，我仍会保留现行制度中的大部分做法。","en":"Even if I could redesign how mathematical research is evaluated from scratch, I would keep most current practices.","weights":{"norms":1.75}},
+  {"id":"105","main":"norms","short":false,"pro":true,"zh":"听众在报告中用 AI 证明了报告人刚提出的猜想，应当在公开之前先私下告诉报告人。","en":"If someone in the audience uses AI during a talk to prove a conjecture the speaker has just proposed, they should tell the speaker privately before announcing it to others.","weights":{"norms":1.25}},
+  {"id":"126","main":"publicDuty","short":false,"pro":false,"zh":"数学界有责任向公众讲述数学的美。","en":"The mathematical community has a responsibility to convey the beauty of mathematics to the public.","weights":{"publicDuty":2}},
+  {"id":"127","main":"publicDuty","short":false,"pro":false,"zh":"接受公共经费资助的数学工作者，应当向公众解释自己研究的问题为什么值得做。","en":"Publicly funded mathematicians should explain to the public why their research questions are worth pursuing.","weights":{"publicDuty":1.75}},
+  {"id":"128","main":"publicDuty","short":false,"pro":false,"zh":"只要做好研究和教学，数学系就没有义务再为公众组织数学活动。","en":"A mathematics department that fulfills its research and teaching duties has no further obligation to organize activities for the public.","weights":{"publicDuty":-1.5}},
+  {"id":"129","main":"publicDuty","short":false,"pro":false,"zh":"是否亲自参与数学科普，应当完全由数学工作者自己决定。","en":"It should be entirely up to individual mathematicians whether to take part in public outreach.","weights":{"publicDuty":-1.25}},
+  {"id":"130","main":"publicDuty","short":false,"pro":false,"zh":"当媒体夸大 AI 取得的数学成果时，熟悉这项工作的数学工作者有责任向公众说明实际进展。","en":"When the media overstate a mathematical result obtained with AI, mathematicians familiar with the work have a responsibility to explain to the public what was achieved.","weights":{"publicDuty":1.5}},
+  {"id":"28","main":"talent","short":false,"pro":false,"zh":"一个人能在数学研究中取得多大的成就，主要由天赋决定。","en":"How far a person can go in mathematical research depends mainly on innate ability.","weights":{"talent":2}},
+  {"id":"64","main":"talent","short":false,"pro":false,"zh":"在数学研究中，长期训练通常足以弥补天赋上的差距。","en":"In mathematical research, sustained training can usually make up for differences in innate ability.","weights":{"talent":-1.75}},
+  {"id":"93","main":"talent","short":false,"pro":false,"zh":"即使接受同样的训练，一个人能否独立提出有价值的数学问题，在很大程度上仍取决于天赋。","en":"Even with the same training, a person’s ability to pose worthwhile mathematical questions independently still depends largely on innate talent.","weights":{"talent":1.5}},
+  {"id":"30","main":"support","short":true,"pro":false,"zh":"即使一项纯数学研究永远不会有实际应用，也值得用公共经费支持。","en":"Pure mathematical research can merit public funding even if it will never have practical applications.","weights":{"support":2}},
+  {"id":"32","main":"support","short":true,"pro":false,"zh":"如果 AI 能以更低的成本取得同样的数学成果，政府就应减少对职业数学家的资助。","en":"If AI can produce the same mathematical results at lower cost, governments should reduce funding for professional mathematicians.","weights":{"support":-2}},
+  {"id":"68","main":"support","short":true,"pro":false,"zh":"如果 AI 公司的定价使研究者无法平等地使用 AI，后果应由研究者自己承担。","en":"If AI companies’ pricing gives researchers unequal access to AI, the researchers themselves should bear the consequences.","weights":{"support":-1.25}},
+  {"id":"69","main":"support","short":false,"pro":true,"zh":"今后数学系仍应保留长聘制度。","en":"Mathematics departments should retain tenure in the future.","weights":{"support":1.25}},
+  {"id":"112","main":"support","short":false,"pro":false,"zh":"如果 AI 在某个数学领域已经全面超过最优秀的人类研究者，大学就应停止招收这个方向的博士生。","en":"If AI surpasses the best human researchers in every aspect of a field of mathematics, universities should stop admitting doctoral students in that field.","weights":{"support":-2}},
+  {"id":"135","main":"support","short":false,"pro":false,"zh":"数学系资助学生参加学术会议时，应当优先考虑无力自费参加的学生。","en":"When funding students to attend conferences, mathematics departments should give priority to those who cannot afford to attend on their own.","weights":{"support":1.5}},
+  {"id":"34","main":"resources","short":false,"pro":false,"zh":"今后十年，少数公司的商业决策会在很大程度上决定某些数学方向的研究进度。","en":"Over the next ten years, business decisions by a few companies will largely determine the pace of research in some areas of mathematics.","weights":{"resources":2}},
+  {"id":"70","main":"resources","short":false,"pro":false,"zh":"今后十年，研究者能负担多少算力，对他们能取得什么数学成果影响不大。","en":"Over the next ten years, the computing power researchers can afford will have little effect on the mathematical results they obtain.","weights":{"resources":-1.75}},
+  {"id":"94","main":"resources","short":false,"pro":false,"zh":"如果最先进的 AI 服务大幅涨价，一些数学方向的研究进度会明显放缓。","en":"If the most advanced AI services became much more expensive, progress in some areas of mathematics would slow considerably.","weights":{"resources":1.75}},
+  {"id":"106","main":"gap","short":false,"pro":false,"zh":"AI 越擅长解题，数学家就越倾向于只在熟人之间交流真正好的问题。","en":"The better AI gets at solving problems, the more inclined mathematicians will be to share their best questions only with people they know.","weights":{"gap":1.25}},
+  {"id":"107","main":"gap","short":false,"pro":false,"zh":"借助 AI 研读公开文献，圈外人也能准确判断一个领域的专家私下最看重哪些问题。","en":"With AI's help in studying the published literature, even an outsider can accurately judge which problems specialists in a field privately consider most important.","weights":{"gap":-1.25}},
+  {"id":"114","main":"gap","short":false,"pro":false,"zh":"AI 的使用并没有明显加剧数学工作者之间原有的不平等。","en":"The use of AI has done little to worsen existing inequalities among mathematicians.","weights":{"gap":-2.25}},
+  {"id":"115","main":"gap","short":false,"pro":false,"zh":"有了 AI，研究经费充足的人比过去更容易把经费上的优势转化为研究成果。","en":"With AI, well-funded researchers can turn their financial advantage into research results more easily than before.","weights":{"gap":2}},
+  {"id":"116","main":"gap","short":false,"pro":false,"zh":"AI 使缺少同行指导的人更容易赶上有良好研究环境的人。","en":"AI makes it easier for people with little guidance from peers to catch up with those in well-supported research environments.","weights":{"gap":-1.75}},
+  {"id":"71","main":"ability","short":true,"pro":false,"zh":"AI 永远不会提出有价值的新数学理论。","en":"AI will never develop a valuable new mathematical theory.","weights":{"ability":-2.25}},
+  {"id":"72","main":"ability","short":true,"pro":false,"zh":"五年内，AI 将能独立发展一套数学理论，并在其中提出和解决新的问题。","en":"Within five years, AI will be able to develop a mathematical theory on its own and pose and solve new problems within it.","weights":{"ability":2}},
+  {"id":"73","main":"ability","short":false,"pro":false,"zh":"五年内，AI 将能把自己的数学工作写成高质量的论文，并作条理清楚、可当场答疑的报告。","en":"Within five years, AI will be able to write high-quality papers on its own mathematical work and present it clearly in talks with live questions and answers.","weights":{"ability":1.25}},
+  {"id":"37","main":"ability","short":false,"pro":false,"zh":"十年后，即使全体数学工作者分头阅读，也读不完 AI 一年之内提出且已有清楚讲解的数学理论。","en":"Ten years from now, even if everyone working in mathematics shared the reading, they could not cover a single year’s worth of new theories proposed by AI, even counting only those with clear explanations.","weights":{"ability":1.25}},
+  {"id":"87","main":"ability","short":true,"pro":false,"zh":"将来，AI 在每一项可观察的数学能力上都会远远超过人类。","en":"AI will eventually far surpass humans in every observable mathematical ability.","weights":{"ability":2}},
+  {"id":"88","main":"ability","short":false,"pro":false,"zh":"将来，无论做哪一类数学工作，最好的选择都会是向 AI 求助。","en":"In the future, seeking help from AI will be the best option for every kind of mathematical work.","weights":{"ability":1.5}},
+  {"id":"35","main":"outlook","short":false,"pro":false,"zh":"今后十年，AI 会使更多人有机会参与前沿数学研究。","en":"Over the next ten years, AI will give more people a chance to take part in research at the frontiers of mathematics.","weights":{"outlook":1.75}},
+  {"id":"36","main":"outlook","short":false,"pro":false,"zh":"今后十年，AI 会使年轻人更难以数学研究为业。","en":"Over the next ten years, AI will make it harder for young people to earn a living from mathematical research.","weights":{"outlook":-1.75}},
+  {"id":"74","main":"outlook","short":true,"pro":false,"zh":"今后十年，以数学研究为业的人数会大幅减少。","en":"Over the next ten years, the number of people who make a living from mathematical research will fall substantially.","weights":{"outlook":-1.5}},
+  {"id":"75","main":"outlook","short":true,"pro":false,"zh":"即使没有任何报酬，仍会有一批人长期独立探索数学。","en":"Even without any compensation, some people will continue to explore mathematics independently for years.","weights":{"outlook":1.25}},
+  {"id":"40","main":"outlook","short":true,"pro":false,"zh":"今后十年，AI 会加深人们对数学的理解。","en":"Over the next ten years, AI will deepen human understanding of mathematics.","weights":{"outlook":2.25}},
+  {"id":"103","main":"outlook","short":false,"pro":false,"zh":"如果 AI 解决了一个领域中大部分适合新手尝试的开放问题，培养下一代研究者就会困难得多。","en":"If AI solved most of the open problems in a field that are within reach of beginners, training the next generation of researchers in that field would become much harder.","weights":{"outlook":-1.5}},
+  {"id":"76","main":"response","short":false,"pro":false,"zh":"即使有人匿名成批公布 AI 对公开难题的解答，数学界也有能力减轻这对在研工作的冲击。","en":"Even if people anonymously post AI solutions to open problems in bulk, the mathematical community can limit the disruption to ongoing research.","weights":{"response":1.25}},
+  {"id":"142","main":"response","short":false,"pro":false,"zh":"即使有人实名成批公布 AI 对公开难题的解答，数学界也有能力减轻这对在研工作的冲击。","en":"Even if people post AI solutions to open problems in bulk under their own names, the mathematical community can limit the disruption to ongoing research.","weights":{"response":1.25}},
+  {"id":"143","main":"response","short":false,"pro":false,"zh":"即使有人投入巨资，用 AI 集中求解一批公开难题并实名公布解答，数学界也有能力减轻这对在研工作的冲击。","en":"Even if people spend large sums on AI to tackle a batch of open problems and publish the solutions under their own names, the mathematical community can limit the disruption to ongoing research.","weights":{"response":1.5}},
+  {"id":"77","main":"response","short":false,"pro":false,"zh":"即使新结果大量涌现，数学界仍能按「既重要又有开创性」的标准，合理地筛选研究成果。","en":"Even as new results proliferate, the mathematical community can still identify work worth pursuing by requiring both significance and originality.","weights":{"response":1.75}},
+  {"id":"78","main":"response","short":false,"pro":false,"zh":"如果有人抢先匿名公布了正确的证明，后来发表独立证明的人就很难再得到应有的认可。","en":"Once someone anonymously posts a correct proof first, those who later publish independent proofs will find it difficult to receive due credit.","weights":{"response":-1.75}},
+  {"id":"144","main":"response","short":false,"pro":false,"zh":"即使数学界在学术评价中不再奖励抢先发表，也很难阻止有人投入巨资，用 AI 批量求解公开难题并实名公布结果。","en":"Even if the mathematical community stopped rewarding publication priority, it would be hard to deter people from spending large sums to solve open problems in bulk with AI and publishing the results under their own names.","weights":{"response":-1.25}},
+  {"id":"79","main":"journal","short":false,"pro":false,"zh":"随着 AI 生成的论文增多，现有的数学期刊制度一定会崩溃。","en":"As AI-generated papers proliferate, the current system of mathematics journals will inevitably collapse.","weights":{"journal":-2}},
+  {"id":"80","main":"journal","short":false,"pro":false,"zh":"十年后，数学期刊的同行评审仍能帮助读者判断一篇论文是否可靠。","en":"Ten years from now, peer review at mathematics journals will still help readers judge whether a paper is reliable.","weights":{"journal":1.75,"response":0.5}},
+  {"id":"81","main":"journal","short":false,"pro":true,"zh":"十年后，论文发表在哪本期刊上，仍会显著影响数学系的聘任决定。","en":"Ten years from now, which journal publishes a paper will still carry considerable weight in hiring decisions in mathematics departments.","weights":{"journal":1.5}},
+  {"id":"82","main":"journal","short":false,"pro":false,"zh":"今后十年，数学期刊收到的稿件会多到让大部分符合投稿要求的论文都找不到审稿人。","en":"Within ten years, mathematics journals will receive so many submissions that they will be unable to find referees for most papers that meet their submission requirements.","weights":{"journal":-1.25}}
+]
+</script>
+<script>
+"use strict";
+const dimensions = {
+  depth: ["理论丰富性","Richness of mathematical theory","基本思想大多已知","Largely explored","仍有丰富内容","Much remains unexplored"],
+  value: ["人文价值","Humanistic value","较为怀疑","Less convinced","较为认同","More convinced"],
+  limits: ["人的认知边界","Limits of human cognition","原则上可以克服","Limits can be overcome","存在本质局限","Inherent limits exist"],
+  discovery: ["探索未知的兴趣","Interest in discovery","兴趣较弱","Less interest","兴趣较强","More interest"],
+  learning: ["学习已有数学的兴趣","Interest in established mathematics","兴趣较弱","Less interest","兴趣较强","More interest"],
+  social: ["社会价值与研究意愿","Social benefit and motivation","影响较小","Less influence","影响较大","Greater influence"],
+  freedom: ["研究自主","Freedom to pursue research","较少强调自主","Less emphasis","更强调自主","More emphasis"],
+  theory: ["理论取向","Preference for theory","侧重具体结果","Specific results","侧重解释与统一","Explanation and unity"],
+  ai: ["AI 参与","AI involvement","倾向限制","More restrictive","倾向接受","More accepting"],
+  formal: ["形式化证明","Formal proofs","有所保留","More reservations","较为信任","More confidence"],
+  insight: ["人的理解","Human understanding","较少要求","Less emphasis","更为重视","More emphasis"],
+  explanation: ["理解与证明","Understanding and proof","总要证明新命题","Always involves a new proof","理解可独立加深","Understanding can deepen independently"],
+  credit: ["贡献认定","Recognition of contributions","范围较窄","Narrower","范围较广","Broader"],
+  result: ["成果与过程","Results and process","侧重能力与过程","Ability and process","侧重成果","Results"],
+  access: ["公开条件","Conditions for sharing results","较宽松","Less restrictive","较严格","More restrictive"],
+  duty: ["学术责任要求","Academic obligations","个人裁量","More discretion","明确义务","Stricter duties"],
+  prestige: ["学术机会差异","Disparities in academic opportunity","差异较小","Smaller disparities","差异较大","Larger disparities"],
+  norms: ["制度与惯例","Institutions and conventions","倾向调整","Favor change","倾向保留","Favor continuity"],
+  publicDuty: ["公众沟通责任","Responsibility to the public","较少强调义务","Less emphasis on duty","较多强调义务","More emphasis on duty"],
+  talent: ["天赋与成就","Talent and achievement","较少取决于天赋","Less dependent on talent","更多取决于天赋","More dependent on talent"],
+  support: ["研究支持","Support for research","较少支持","Less support","较多支持","Greater support"],
+  resources: ["资源依赖","Dependence on resources","影响较小","Less influence","影响较大","Greater influence"],
+  gap: ["AI 对机会差距的影响","AI and disparities in opportunity","较少加剧","Little widening","明显加剧","Substantial widening"],
+  ability: ["对 AI 的预期","Expectations of AI","较低","Lower","较高","Higher"],
+  outlook: ["数学前景","Outlook for mathematics","较悲观","Pessimistic","较乐观","Optimistic"],
+  response: ["数学界的应变能力","Adaptability of the field","缺乏信心","Less confident","有信心","More confident"],
+  journal: ["期刊前景","Future of journals","难以维持","Unlikely to last","能够延续","Likely to last"]
+};
+const $ = selector => document.querySelector(selector);
+const bank = JSON.parse($("#bank").textContent);
+const formItems = (group, size) => bank.filter(q => (!q.pro || group === "yes") && (size === "full" || q.short));
+const choices = [
+  ["非常不认同","Strongly disagree"], ["比较不认同","Disagree"], ["略不认同","Slightly disagree"],
+  ["中立","Neutral"], ["略认同","Slightly agree"], ["比较认同","Agree"], ["非常认同","Strongly agree"]
+];
+const pad = n => n<10 ? "0"+n : String(n);
+const signed = n => n > 0 ? "+" + n : String(n);
+const number = n => (n > 0 ? "+" : "") + n.toFixed(2);
+const themes = [
+  ["数学与人","Mathematics and people",["depth","value","limits","discovery","learning","social","freedom","theory"]],
+  ["AI 与证明","AI and proof",["ai","formal","insight","explanation"]],
+  ["贡献与发表","Credit and publication",["credit","result","access"]],
+  ["学术规范","Academic norms",["duty","prestige","norms","publicDuty"]],
+  ["研究条件","Research conditions",["talent","support","resources","gap"]],
+  ["数学的未来","The future of mathematics",["ability","outlook","response","journal"]]
+];
+// core、related 表示主要和相关指标的方向。check 中的题号用于排除直接相反的回答。
+// require 中的题目还需要有明确支持该前提的回答。
+const profiles = [
+  {
+    id: "horizon", title: ["人能理解的数学也许有界限","Human understanding of mathematics may have limits"],
+    body: ["你认为数学中还有许多未被触及的思想，也认为人的认知有局限。一个理论能否由人独立发现，和有人讲解之后能否被人理解，值得分开看。","You see many unexplored ideas in mathematics and limits to human cognition. Discovering a theory and understanding it once someone explains it may place different demands on us."],
+    core: {"depth":1,"limits":1}, related: {"theory":1,"ability":1}, check: {"83":1,"85":-1}
+  },
+  {
+    id: "pursuit", title: ["为纯数学保留研究空间","Making room for pure mathematics"],
+    body: ["你看重数学的人文价值，也支持用公共经费维持纯数学研究。一个问题何时会有应用，往往很难在选题时判断。","You value mathematics as a cultural pursuit and favor public support for pure research. When choosing a problem, it can be hard to tell when it might find an application."],
+    core: {"value":1,"support":1}, related: {"freedom":1,"learning":1,"discovery":1}, check: {"30":1}
+  },
+  {
+    id: "richness", title: ["数学还有许多值得探索的内容","Much remains worth exploring"],
+    body: ["你相信数学中还有许多未被触及的思想，也看重数学在人类文化中的位置。一种新理论的文化意义，可能要等它进入教学、影响别的学科之后才会显现。","You see many unexplored ideas in mathematics and value its place in human culture. The cultural significance of a new theory may take time to emerge as it enters teaching or influences other fields."],
+    core: {"depth":1,"value":1}, related: {"discovery":1,"learning":1,"theory":1}, check: {"12":1,"31":1}
+  },
+  {
+    id: "practice", title: ["已有的数学也值得研习","The value of studying established mathematics"],
+    body: ["你倾向于认为数学中大部分基本思想已经出现，也认同数学的人文价值。即使一份证明早已写好，读懂它对每一代人来说仍是一次新的经历。","You think most fundamental ideas are already known and value mathematics as part of human culture. Each generation still has the experience of working through those proofs for itself."],
+    core: {"depth":-1,"value":1}, related: {"learning":1,"insight":1,"freedom":1}, check: {"33":1}
+  },
+  {
+    id: "frontier", title: ["AI 或许能独立发展新理论","AI may develop new theories independently"],
+    body: ["你认为数学有广阔的未知领域，也看好 AI 在其中独立研究的前景。提出问题、引入概念和完成证明，这几种能力的进展未必同步。","You see substantial unexplored territory in mathematics and expect AI to work independently in it. Its ability to pose problems, introduce concepts and prove results may advance at different rates."],
+    core: {"depth":1,"ability":1}, related: {"limits":1,"theory":1,"ai":1}, check: {"71":-1,"72":1}, require: ["72"]
+  },
+  {
+    id: "lead", title: ["研究中的主导权和理解","Human direction and understanding"],
+    body: ["你倾向于由人主导数学研究，也看重研究者对证明的理解。选定问题、找到证明和讲清思路，可以由不同的人完成。","You favor human direction in research and place weight on understanding the proof. Choosing a problem, finding a proof and explaining the argument can be separate roles."],
+    core: {"ai":-1,"insight":1}, related: {"result":-1,"access":1,"value":1}, check: {"07":1}
+  },
+  {
+    id: "explain", title: ["用 AI 解题，也关心证明的思路","Using AI and following the reasoning"],
+    body: ["你愿意让 AI 参与解题，也看重人对证明的理解。当结论已经知道，找出证明里真正起作用的那一步，仍可能引出新的问题。","You welcome AI in problem solving and value human understanding of the proof. Even after the result is known, isolating the crucial step may suggest new questions."],
+    core: {"ai":1,"insight":1}, related: {"learning":1,"theory":1,"formal":1,"credit":1}, check: {"01":1}
+  },
+  {
+    id: "proof", title: ["证明的成立与人的理解","Proof and human understanding"],
+    body: ["你接受 AI 参与研究，也较少把人先读懂证明当作问题解决的条件。一个命题何时算得到证明，和它何时能进入教材，可能相隔很久。","You accept AI involvement and put less emphasis on prior human understanding when deciding whether a problem is solved. A result may be proved long before it can be taught from a textbook."],
+    core: {"ai":1,"insight":-1}, related: {"formal":1,"result":1,"access":-1}, check: {"26":1}, require: ["26"]
+  },
+  {
+    id: "open", title: ["公开交流与贡献认定","Sharing results and recognizing contributions"],
+    body: ["你倾向于放宽公开结果的条件，也愿意承认多种形式的数学贡献。允许一份解答公开，和决定给它多少学术认可，可以分开处理。","You favor fewer restrictions on posting results and recognize a broad range of contributions. A community can decide separately whether to host a solution and how much credit to give it."],
+    core: {"access":-1,"credit":1}, related: {"ai":1,"formal":1}
+  },
+  {
+    id: "duty", title: ["公开结果时的责任","Responsibilities when sharing results"],
+    body: ["你对公开数学结果的要求较高，也倾向于把学术规范看作明确的义务。同一份工作在讨论班上交流和正式发表时，读者对作者的期望可能不同。","You set a high bar for public results and favor explicit academic obligations. Readers may expect different things of an author at a seminar and in a published paper."],
+    core: {"access":1,"duty":1}, related: {"insight":1,"norms":1}
+  },
+  {
+    id: "credit", title: ["接受 AI 参与，审慎认定贡献","Open to AI, selective about credit"],
+    body: ["你接受 AI 参与研究，对哪些参与方式值得记功有较严格的标准。即使最终证明相同，选择问题和设计求解过程所需的判断也可能相差很大。","You accept AI involvement and apply relatively narrow criteria for credit. Even identical proofs can involve very different judgments in choosing the problem and designing the search."],
+    core: {"ai":1,"credit":-1}, related: {"result":-1,"duty":1,"insight":1}
+  },
+  {
+    id: "bloom", title: ["看好 AI 给数学带来的变化","Optimism about AI in mathematics"],
+    body: ["你对 AI 的数学能力有较高预期，对数学研究的前景也较乐观。参与研究的人数、研究的深度和人们理解新成果的速度，各自都可以衡量这种变化。","You have high expectations for AI in mathematics and a favorable outlook on research. Participation, depth of inquiry and how quickly people understand new work are distinct ways to assess progress."],
+    core: {"ability":1,"outlook":1}, related: {"response":1,"depth":1,"ai":1}
+  },
+  {
+    id: "strain", title: ["看好 AI，对研究前景持保留态度","High expectations for AI, a cautious outlook for research"],
+    body: ["你预计 AI 的数学能力会有很大发展，对数学研究的整体前景则较为谨慎。得到更多结果之后，还要看人们有多少机会参与、理解和使用这些工作。","You expect substantial advances in AI’s mathematical abilities and are more cautious about the outlook for research. As results accumulate, it matters who gets to participate, understand and use the work."],
+    core: {"ability":1,"outlook":-1}, related: {"resources":1,"response":-1,"journal":-1}
+  },
+  {
+    id: "peers", title: ["同行的判断可以延续到期刊之外","Peer judgment beyond journals"],
+    body: ["你对现有期刊制度的前景有所保留，仍相信同行有能力筛选成果。即使发表渠道改变，研究者也可以继续向同一批人征求意见。","You have doubts about the future of the journal system and trust the field’s capacity to assess results. Researchers may still seek advice from the same peers even if publication moves elsewhere."],
+    core: {"response":1,"journal":-1}, related: {"norms":-1,"duty":1}
+  },
+  {
+    id: "continuity", title: ["数学界有办法适应","The field can adapt"],
+    body: ["你相信数学界有能力应对大量新结果，也看好期刊继续发挥作用。期刊能否找到审稿人，和读者是否仍然信任评审意见，可以分别观察。","You expect the field to cope with a growing volume of results and journals to retain a role. The supply of referees and readers’ trust in their judgments may change at different rates."],
+    core: {"response":1,"journal":1}, related: {"outlook":1,"norms":1}
+  },
+  {
+    id: "caution", title: ["对 AI 预期较低，对人的理解有信心","Modest expectations for AI, confidence in human understanding"],
+    body: ["你对 AI 能达到的数学水平有所保留，也较少认同人的认知存在不可逾越的界限。人需要多久才能读懂一种理论，又是一个实际问题。","You temper your expectations for AI and see fewer absolute limits to human understanding. How long a person would need to learn a given theory is a separate practical question."],
+    core: {"ability":-1,"limits":-1}, related: {"insight":1,"theory":1}, check: {"85":1}
+  },
+  {
+    id: "overload", title: ["同行的审阅时间有限","The limits of peer review"],
+    body: ["你担心数学界难以应对大量新结果，也怀疑期刊能否维持现有的评审方式。即使每篇论文都写得很清楚，读者的时间仍然有限。","You doubt the field can absorb an influx of results or journals can sustain current review practices. Even if every paper is clear, readers still have only so much time."],
+    core: {"response":-1,"journal":-1}, related: {"resources":1,"ability":1}, check: {"82":1}
+  },
+  {
+    id: "funding", title: ["对公共支持纯数学有所保留","Reservations about public support for pure mathematics"],
+    body: ["你对数学本身的人文价值和公共资源应当投向纯数学的程度都有所保留。经费应当支持哪些问题，和应当保障多少研究岗位，可以有不同的考虑。","You express reservations about the humanistic value of mathematics and the extent of public support for pure research. Choosing which problems to fund and how many research positions to support can involve different considerations."],
+    core: {"value":-1,"support":-1}, related: {"freedom":-1,"result":1}, check: {"30":-1}, require: ["30"]
+  },
+  {
+    id: "known", title: ["现有理论已涵盖多数基本思想","Most fundamental ideas are already known"],
+    body: ["你倾向于认为已知理论涵盖了大部分基本思想，对人的理解能力也较有信心。即使只在熟悉的理论中提问，仍可能遇到长久未解的难题。","You think most fundamental ideas are already known and have confidence in human understanding. Even familiar theories can give rise to long-standing open problems."],
+    core: {"depth":-1,"limits":-1}, related: {"ability":-1,"theory":1}, check: {"33":1}
+  },
+  {
+    id: "standards", title: ["珍视数学，也担心同行难以应对变化","Valuing mathematics while questioning the field’s adaptability"],
+    body: ["你认同数学的人文价值，对数学界消化大量新成果的能力有所保留。辨认真正值得读的工作，本身也需要同行投入时间。","You value mathematics as a cultural pursuit and have doubts about the field’s ability to absorb new work. Identifying what deserves close reading takes time in its own right."],
+    core: {"value":1,"response":-1}, related: {"prestige":1,"journal":-1,"duty":1}
+  },
+  {
+    id: "theory", title: ["从已有结果中寻找共同的思路","Finding common ideas in known results"],
+    body: ["你看重理论的解释力，也重视人对证明的理解。一套理论即使没有立刻解决新问题，也可能让人看清两个证明为何相似。","You value explanatory theories and human understanding of proofs. A theory may reveal why two arguments resemble one another before it solves a new problem."],
+    core: {"theory":1,"insight":1}, related: {"learning":1,"depth":1,"result":-1}, check: {"46":1}
+  },
+  {
+    id: "reputation", title: ["竞争条件与学术规范","Unequal conditions and academic standards"],
+    body: ["你认为研究者面对的学术机会有差异，也较为看重明确的学术规范。同样一份证明会受到怎样的审阅，和它应当受到怎样的审阅，是两个问题。","You see differences in academic opportunity and place weight on clear academic standards. How a proof is likely to be reviewed can differ from how you think it should be reviewed."],
+    core: {"prestige":1,"duty":1}, related: {"access":1,"resources":1}
+  },
+  {
+    id: "gift", title: ["评价成果时也在意个人能力","Individual ability matters in evaluation"],
+    body: ["你认为天赋会影响数学成就，评价研究者时也在意取得结果的过程和个人能力。天赋有多重要、评奖时该给它多少分量，仍可以有不同的答案。","You see talent as a factor in achievement and give weight to individual ability and process in evaluation. How much talent matters and how much it should count toward an award are distinct questions."],
+    core: {"talent":1,"result":-1}, related: {"credit":-1,"insight":1}, check: {"28":1,"67":-1}
+  },
+  {
+    id: "cost", title: ["研究机会与资源分配","Research opportunities and resources"],
+    body: ["你认为算力和商业决策会影响数学研究的进度，也支持为研究者提供保障。一次试用的开销和长期开展研究的费用可能相差很大。","You expect computing budgets and commercial decisions to affect research and favor support for researchers. Trying an AI service once can cost far less than using it for sustained research."],
+    core: {"resources":1,"support":1}, related: {"gap":1,"ability":1}
+  },
+  {
+    id: "curiosity", title: ["探索和学习都有乐趣","Enjoying discovery and learning"],
+    body: ["你既喜欢研究还没有答案的问题，也享受读懂已有数学的过程。一个证明即使已经流传了几百年，你第一次想通它的那一刻仍然是新的。","You enjoy working on open problems and studying established mathematics. Even a centuries-old proof can offer the pleasure of seeing it clearly for the first time."],
+    core: {"discovery":1,"learning":1}, related: {"freedom":1,"value":1,"depth":1}
+  },
+  {
+    id: "discover", title: ["更享受探索未知","Drawn to open questions"],
+    body: ["你对尝试新问题的兴趣较强，系统学习已有理论对你的吸引力相对有限。一个问题还没有公认的答案，可能正是它有趣的地方。","You enjoy exploring open questions and find studying established theory less appealing. Part of a problem’s appeal may lie in the absence of a known answer."],
+    core: {"discovery":1,"learning":-1}, related: {"freedom":1,"depth":1}, check: {"96":1}
+  },
+  {
+    id: "study", title: ["更享受读懂已有的数学","Drawn to learning established mathematics"],
+    body: ["对你来说，弄清一套理论或一个证明的来龙去脉，比尝试做出新结果更有吸引力。知道结论后，仍有许多关于方法和动机的问题可问。","You take greater pleasure in understanding an existing theory or proof than in pursuing an original result. Knowing the conclusion leaves plenty of questions about methods and motivations."],
+    core: {"learning":1,"discovery":-1}, related: {"insight":1,"theory":1,"value":1}, check: {"98":1}
+  },
+  {
+    id: "reform", title: ["对现行制度有保留，相信数学界能调整","Reservations about current practices, confidence in adaptation"],
+    body: ["你对一些现行制度和惯例持保留态度，也相信数学界有能力处理 AI 带来的变化。哪些做法值得留下，可以逐项讨论。","You have reservations about current practices and trust the field’s ability to respond to AI. Which conventions deserve to survive can be considered individually."],
+    core: {"norms":-1,"response":1}, related: {"journal":-1,"duty":1}, check: {"89":1}
+  },
+  {
+    id: "unequal", title: ["原有的差距，有限的变化","Longstanding inequalities, little change"],
+    body: ["你认为数学工作者原本就面临很不平等的竞争条件，AI 带来的额外影响相对有限。即使差距的大小变化不多，占优势的人也可能换了一批。","You see substantial inequalities predating AI and little additional widening so far. The size of a gap can stay much the same even as the people who benefit change."],
+    core: {"prestige":1,"gap":-1}, related: {"resources":1}, check: {"113":1,"114":1}, require: ["113","114"]
+  },
+  {
+    id: "widen", title: ["原有的差距可能进一步扩大","Existing gaps could widen"],
+    body: ["你认为数学工作者的竞争条件本来就不平等，也担心 AI 会扩大差距。除了能否使用 AI，哪些人能承担反复尝试的成本，也会影响研究机会。","You see unequal conditions predating AI and are concerned about a widening gap. The cost of repeated attempts may matter alongside access to AI itself."],
+    core: {"prestige":1,"gap":1}, related: {"resources":1}, check: {"113":1,"114":-1}, require: ["113","114"]
+  },
+  {
+    id: "benefit", title: ["既有兴趣，也在意研究能给谁带来好处","Curiosity and social benefit"],
+    body: ["你享受探索未知，也在意研究能给别人带来什么。有时，一个问题为什么值得研究和为什么值得自己花时间研究，会有不同的答案。","You enjoy exploring open questions and care about who might benefit. A problem may be worth studying for reasons different from those that lead you to spend your own time on it."],
+    core: {"discovery":1,"social":1}, related: {"value":1}, check: {"117":1}, require: ["117"]
+  },
+  {
+    id: "independent", title: ["探索本身就是动力","Motivated by discovery itself"],
+    body: ["你喜欢探索未知，预期的社会效益较少影响你投入的意愿。一个人可以希望研究有益于社会，也可以在还看不出用途时就愿意做下去。","You enjoy exploring open questions, and the anticipated social benefit has little effect on your motivation. Someone can hope a project will help others and still pursue it before any use is apparent."],
+    core: {"discovery":1,"social":-1}, related: {"freedom":1}, check: {"117":-1}, require: ["117"]
+  },
+  {
+    id: "public", title: ["把数学讲给更多人听","Sharing mathematics with a wider public"],
+    body: ["你看重数学的人文价值，也认为数学界有向公众讲解数学的责任。把一个问题为什么有趣讲明白，有时比介绍它的答案更费心思。","You value mathematics as a cultural pursuit and see public communication as a responsibility of the field. Explaining what makes a question interesting can take more thought than presenting the answer."],
+    core: {"value":1,"publicDuty":1}, related: {"credit":1,"social":1}, check: {"126":1}, require: ["126"]
+  },
+  {
+    id: "optional", title: ["欣赏数学，也尊重个人的选择","Valuing mathematics and leaving outreach voluntary"],
+    body: ["你认同数学的人文价值，倾向于把参与科普的决定留给个人。欣赏一篇出色的科普文章，和希望每位数学工作者都写一篇，是两回事。","You value mathematics as part of culture and favor leaving outreach to individual choice. Admiring a fine piece of mathematical writing need not mean expecting every mathematician to write one."],
+    core: {"value":1,"publicDuty":-1}, related: {"freedom":1,"learning":1}, check: {"129":1}, require: ["129"]
+  },
+  {
+    id: "understanding", title: ["没有新证明，也能有新的理解","New understanding without a new proof"],
+    body: ["你重视人对证明的理解，也认为理解可以独立于新证明而加深。两个人都能逐行复述同一个证明，未必都能说清当初为什么会想到这样做。","You value human understanding and think it can deepen without a new proof. Two people may be able to reproduce the same argument line by line, yet differ in how well they can explain what motivated it."],
+    core: {"explanation":1,"insight":1}, related: {"learning":1,"theory":1}, check: {"137":1,"138":-1}, require: ["137"]
+  },
+  {
+    id: "implicit", title: ["解释中也有待证的命题","The propositions behind an explanation"],
+    body: ["你看重理解，也倾向于把解释看作对新命题的证明。比如说两个证明用的是同一种方法，究竟要说明哪些步骤可以彼此对应？","You value understanding and tend to see an explanation as a proof of a new proposition. If two proofs use the same method, for instance, which steps would need to correspond?"],
+    core: {"explanation":-1,"insight":1}, related: {"theory":1,"learning":1}, check: {"138":1}, require: ["138"]
+  }
+];
+const versions = { short:["简要版","Short"], full:["详细版","Full"] };
+const roles = { yes:["数学工作者","Works in mathematics"], no:["非数学工作者","Does not work in mathematics"] };
+// Keep the static short form visible until the interactive survey is ready.
+function setChildren(element, nodes) {
+  const fragment = document.createDocumentFragment();
+  nodes.forEach(node => fragment.appendChild(node));
+  element.textContent = "";
+  element.appendChild(fragment);
+}
+function selected(name) {
+  const input = $("#setup input[name="+name+"]:checked");
+  return input ? input.value : "";
+}
+function bilingual(el,zh,en) {
+  const other = document.createElement("span");
+  other.className = "en";
+  other.lang = "en";
+  other.textContent = en;
+  setChildren(el,[document.createTextNode(zh),other]);
+}
+function updateCounts() {
+  const group = selected("role");
+  Array.prototype.forEach.call(document.querySelectorAll(".select input"), r=>{
+    r.parentElement.classList.toggle("chosen",r.checked);
+  });
+  for (const size of ["short","full"]) {
+    const n = group ? formItems(group,size).length : formItems("no",size).length + "–" + formItems("yes",size).length;
+    bilingual($("#"+size+"Count"),n+" 题",n+" items");
+  }
+}
+updateCounts();
+let questions = [], role, version, index;
+const answers = new Map();
+const complete = () => questions.every(q => answers.has(q.id));
+const views = ["setup","quiz","results"];
+function view(name) {
+  for (const id of views) $("#"+id).hidden = name !== id;
+  $("#purpose").hidden = name!=="setup";
+  document.body.classList.toggle("answering",name==="quiz");
+  window.scrollTo(0,0);
+}
+const radios = choices.map(([zh,en],i) => {
+  const label = document.createElement("label");
+  label.className = "choice";
+  label.style.setProperty("--d", (25 + Math.abs(i-3)*7) + "px");
+  const input = document.createElement("input");
+  input.type = "radio";
+  input.name = "rating";
+  input.value = i-3;
+  input.setAttribute("aria-label",signed(i-3)+" "+zh+" / "+en);
+  input.onchange = () => {
+    answers.set(questions[index].id,i-3);
+    $("#quiz .error").textContent = "";
+    update();
+  };
+  const split = zh.match(/^(非常|比较|略)(.+)$/);
+  const caption = split ? "<span>" + split[1] + "</span><span>" + split[2] + "</span>" : zh;
+  label.innerHTML = '<span class="circle"></span><span class="caption">' + caption +
+    '</span><span class="en" lang="en">' + en + '</span><span class="rating">' + signed(i-3) + '</span>';
+  label.insertBefore(input,label.firstChild);
+  $(".scale").appendChild(label);
+  return input;
+});
+$("#setup").onchange = () => { $("#setup .error").textContent = ""; updateCounts() };
+$("#setup").onsubmit = event => {
+  event.preventDefault();
+  role = selected("role");
+  version = selected("length");
+  if (!role || !version) {
+    bilingual($("#setup .error"),"请先选择身份和问卷版本。","Choose your group and a version.");
+    $("#setup input[name="+(!role?"role":"length")+"]").focus();
+    return;
+  }
+  questions = formItems(role,version);
+  $("#total").textContent = questions.length;
+  const first = questions.findIndex(q => !answers.has(q.id));
+  showQuestion(Math.max(first,0));
+};
+function update() {
+  radios.forEach(r=>r.parentElement.classList.toggle("chosen",r.checked));
+  $("#current").textContent = pad(index + 1);
+  $("#bar").style.width = (index+1)/questions.length*100+"%";
+  bilingual($("#back span"),...(index ? ["上一题","Back"] : ["返回选择","Setup"]));
+  const last = index === questions.length - 1;
+  bilingual($("#next"),...(complete() ? ["查看结果","Results"] : last ? ["补答漏题","Unanswered"] : ["下一题","Next"]));
+}
+function showQuestion(i) {
+  index = i;
+  const q = questions[i];
+  const section = questions.filter(item => item.main === q.main);
+  const theme = themeOf(q);
+  const labels = dimensions[q.main];
+  bilingual($("#axis"),theme[0]+" · "+labels[0],theme[1]+" · "+labels[1]);
+  $("#local").textContent = (section.indexOf(q)+1)+" / "+section.length;
+  bilingual($("#prompt"),q.zh,q.en);
+  $("#quiz .error").textContent = "";
+  radios.forEach(r => r.checked = answers.get(q.id) === Number(r.value));
+  update();
+  view("quiz");
+  if (window.innerWidth<=480 && $("#quiz").getBoundingClientRect().bottom > window.innerHeight) {
+    $("#quiz").scrollIntoView({block:"start"});
+  }
+  $("#prompt").focus({preventScroll:true});
+}
+$("#back").onclick = () => index ? showQuestion(index-1) : view("setup");
+$("#quiz").onsubmit = event => {
+  event.preventDefault();
+  if (!answers.has(questions[index].id)) {
+    bilingual($("#quiz .error"),"请选择认同程度。","Please choose a response.");
+    radios[0].focus();
+  } else if (complete()) showResults();
+  else showQuestion(index+1 < questions.length ? index+1 : questions.findIndex(q => !answers.has(q.id)));
+};
+function openDialog(box) {
+  if (typeof box.showModal==="function" && typeof box.close==="function") {
+    box.showModal();
+    return;
+  }
+  box.classList.add("legacy");
+  box.setAttribute("open","");
+  box.setAttribute("role","dialog");
+  box.querySelector(".close").focus();
+}
+function closeDialog(box) {
+  if (box.classList.contains("legacy")) {
+    box.removeAttribute("open");
+    $(box.id==="guide" ? "#help" : "#jump").focus();
+  } else box.close();
+}
+$("#help").onclick = () => openDialog($("#guide"));
+Array.prototype.forEach.call(document.querySelectorAll("dialog"), box=>{
+  box.querySelector(".close").onclick = () => closeDialog(box);
+});
+const themeOf = q => themes.find(theme => theme[2].includes(q.main));
+function withHeadings(render, group = q => dimensions[q.main]) {
+  const nodes=[];
+  questions.forEach((q,i)=>{
+    const labels=group(q);
+    if (!i || labels!==group(questions[i-1])) {
+      const heading=document.createElement("h3");
+      bilingual(heading,labels[0],labels[1]);
+      nodes.push(heading);
+    }
+    nodes.push(render(q,i));
+  });
+  return nodes;
+}
+$("#jump").onclick = () => {
+  const missing = questions.filter(q => !answers.has(q.id)).length;
+  bilingual($("#mapInfo"),"还有 "+missing+" 题未答。蓝色表示已答，红色表示当前题。",
+    missing+" unanswered. Blue marks answered items and red marks the current one.");
+  setChildren($("#map"),withHeadings((q,i) => {
+    const b = document.createElement("button");
+    b.textContent = pad(i+1);
+    const done = answers.has(q.id);
+    b.classList.toggle("answered",done);
+    b.setAttribute("aria-label",pad(i+1)+(done ? " 已答 Answered" : " 未答 Unanswered"));
+    if (i === index) b.setAttribute("aria-current","step");
+    b.onclick = () => { closeDialog($("#navigator")); showQuestion(i) };
+    return b;
+  },themeOf));
+  openDialog($("#navigator"));
+  $("#map [aria-current]").scrollIntoView({block:"center"});
+};
+document.addEventListener("keydown",e => {
+  const legacy=$("dialog.legacy[open]");
+  if (legacy && e.key==="Escape") { closeDialog(legacy); return; }
+  if ($("#quiz").hidden || $("dialog[open]") || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  if (/^[1-7]$/.test(e.key)) {
+    e.preventDefault();
+    const r = radios[Number(e.key)-1];
+    r.focus({preventScroll:true});
+    r.click();
+  } else if (e.key==="Enter" && !e.target.closest("button")) {
+    e.preventDefault();
+    $("#quiz button[type=submit]").click();
+  }
+});
+
+// 每项用带符号的权重算均分，另存主问题数和正反两边相互抵消的程度。
+function score(items, values) {
+  const active = new Set(items.map(q => q.main));
+  return Object.entries(dimensions).filter(([key]) => active.has(key)).map(([key,labels]) => {
+    let sum=0, total=0, positive=0, negative=0, count=0, pos=false, neg=false;
+    for (const q of items) {
+      const w=q.weights[key];
+      if (!w) continue;
+      const v=values.get(q.id)*Math.sign(w);
+      sum+=v*Math.abs(w);
+      total+=Math.abs(w);
+      if (q.main!==key) continue;
+      count++;
+      positive+=Math.max(v,0)*Math.abs(w);
+      negative+=Math.max(-v,0)*Math.abs(w);
+      pos = pos || v>=2;
+      neg = neg || v<=-2;
+    }
+    if (count<2) throw Error("Fewer than two primary items for " + key);
+    const mean=sum/total;
+    const balance = Math.min(positive,negative)/(positive+negative || 1);
+    return {key,labels,mean,count,signal:mean*(1-balance),band:pos&&neg ? 3 : mean<=-1 ? 0 : mean>=1 ? 2 : 1};
+  });
+}
+// 同一指标可以支持多个结论。未涉及的方向不加分也不扣分，未问的指标不作推断。
+function nearestProfile(scores,values) {
+  const point=new Map(scores.map(s=>[s.key,s.signal]));
+  const matches=[];
+  for (const profile of profiles) {
+    const main=Object.entries(profile.core).map(([key,sign])=>sign*point.get(key));
+    if (!main.every(x=>x>=.5)) continue;
+    // 题目明确询问了标题所作的判断时，以这道题的回答为限。
+    if (Object.entries(profile.check||{}).some(([id,sign])=>values.has(id) && values.get(id)*sign<0)) continue;
+    if (profile.require && profile.require.some(id=>!values.has(id) || values.get(id)*profile.check[id]<=0)) continue;
+    const related=Object.entries(profile.related).filter(([key])=>point.has(key));
+    const support=related.reduce((sum,[key,sign])=>sum+point.get(key)*sign,0);
+    const strength=.75*Math.sqrt(main[0]*main[1])+.25*support/Math.max(1,related.length);
+    if (strength>=.6) matches.push({profile,strength});
+  }
+  matches.sort((a,b)=>b.strength-a.strength);
+  if (!matches.length || (matches.length>1 && Math.abs(matches[0].strength-matches[1].strength)<1e-9)) return null;
+  const result=matches[0].profile;
+  if (result.id==="strain" && (values.get("36")>0 || values.get("74")>0)) {
+    return Object.assign({},result,{
+      title:["看好 AI，担心做数学的人","High expectations for AI, concerns for researchers"],
+      body:["你对 AI 的数学能力有较高预期，也担心以数学研究为业的机会减少。一个领域能产生多少新结果，和它能容纳多少职业研究者，可能朝不同方向变化。","You have high expectations for AI’s mathematical abilities and worry about opportunities to make a living from research. The volume of new results and the number of research careers may move in different directions."]});
+  }
+  return result;
+}
+function classify(scores,values) {
+  const a = [...values.values()];
+  if (a.every(v=>v===0)) return {
+    id:"neutral", title:["暂未表态","No position taken"],
+    body:["你在每道题都选择了中立，暂时看不出更偏向哪种立场。","You chose neutral throughout, so there is no clear leaning to report."]
+  };
+  // 只提示全卷严格重复的答题模式，观点相左不在判断之列。
+  for (let period=1; period<=7 && period*4<=a.length; period++) {
+    if (!a.every((v,i)=>v===a[i%period])) continue;
+    const pattern = a.slice(0,period).map(signed).join(" · ");
+    return {
+      id:"pattern", title:["你是瞎填的？","Just clicking through?"],
+      body:period===1 ?
+        ["全部 "+a.length+" 题都选了 "+pattern+"。保留各项得分，暂不推断你的立场。","You chose "+pattern+" for all "+a.length+" items. Your scores are shown without assigning a profile."] :
+        ["从第一题到最后一题，你的答案一直按「"+pattern+"」循环。保留各项得分，暂不推断你的立场。","Your answers repeat the sequence “"+pattern+"” throughout. Your scores are shown without assigning a profile."]
+    };
+  }
+  return nearestProfile(scores,values) || {
+    id:"mixed", title:["没有明显的主导倾向","No dominant outlook"],
+    body:["几种立场与你的回答同样接近，或现有题目还不足以把你归到其中一类。","Several profiles fit equally well, or your answers do not give enough support to any single profile."]
+  };
+}
+function report(items,values) {
+  const current = new Map(items.map(q=>[q.id,values.get(q.id)]));
+  const scores = score(items,current);
+  const result = classify(scores,current);
+  const notes = result.id==="pattern" ? [] : comparisons(current);
+  return {scores,result,notes};
+}
+function comparisons(values) {
+  const notes=[];
+  const agree = id => values.get(id)>=1;
+  const disagree = id => values.get(id)<=-1;
+  if (agree("12") && disagree("40"))
+    notes.push(["你相信数学中仍有许多基本思想尚未触及，对 AI 在未来十年加深人的理解持保留态度。","You see much left to explore in mathematics and doubt that AI will deepen human understanding in the next decade."]);
+  if (agree("39") && agree("36"))
+    notes.push(["你认为探索数学值得投入一生，也预计年轻人以此为业会更难。","You see mathematics as worth a lifetime of study and expect it to become harder for young people to make a living from research."]);
+  else if (agree("35") && agree("36"))
+    notes.push(["你预计参与前沿研究的机会会增多，年轻人以此为业会更难。","You expect more opportunities to take part in research and fewer prospects for young people to earn a living from it."]);
+  if (agree("13") && disagree("14"))
+    notes.push(["你认为名家更容易得到审稿人的信任，也认为名声不足以成为减少核查的理由。","You think referees tend to trust well-known authors more, and that reputation does not justify less scrutiny."]);
+  if (agree("03") && disagree("23"))
+    notes.push(["你认可设计探索流程的贡献，单凭一次提问还不足以记功。","You give credit for designing an AI workflow and consider a single prompt insufficient for credit."]);
+  else if (agree("03") && disagree("52"))
+    notes.push(["你认可设计 AI 探索流程的贡献，认为只出钱不足以分得证明的功劳。","You credit the design of an AI workflow and consider payment alone insufficient for proof credit."]);
+  if (agree("02") && disagree("26"))
+    notes.push(["你接受通过核验的证明，也要求有人理解思路才算解出了问题。","You accept a verified proof as valid and also require human understanding before calling a problem solved."]);
+  if (agree("05") && agree("06") && disagree("04") && disagree("11"))
+    notes.push(["对两类发布者，你都要求注明理解程度。","You expect both groups to state how well they understand a result before posting it."]);
+  if (agree("79") && agree("77"))
+    notes.push(["你预计现有的期刊制度会崩溃，仍对数学界筛选研究成果的能力有信心。","You expect the current journal system to collapse and remain confident in the field’s ability to select significant, original work."]);
+  if (agree("74") && agree("75"))
+    notes.push(["你预计职业研究者会大幅减少，也相信仍会有人无偿探索数学。","You expect far fewer professional researchers and believe some people will continue to pursue mathematics without pay."]);
+  if (agree("87") && disagree("88"))
+    notes.push(["你预计 AI 的各项数学能力都会远超人类，仍认为有些数学工作有比求助 AI 更好的做法。","You expect AI to surpass humans in every observable mathematical ability and see some tasks where consulting AI would not be the best option."]);
+  if (disagree("87") && agree("88"))
+    notes.push(["你认为各类数学工作的最佳选择都是求助 AI，同时怀疑它能在每项数学能力上都远超人类。","You see consulting AI as the best choice for every mathematical task and doubt it will far surpass humans in every ability."]);
+  if (agree("113") && agree("114"))
+    notes.push(["你认为原有的竞争条件已经极不平等，AI 至今没有明显扩大这种差距。","You see highly unequal starting conditions and little additional widening due to AI so far."]);
+  else if (agree("113") && disagree("114"))
+    notes.push(["你认为即使没有 AI，竞争条件也极不平等。你也不认同 AI 对原有差距的影响很小。","You see highly unequal conditions even without AI and disagree that AI has done little to widen existing gaps."]);
+  if (agree("89") && agree("90"))
+    notes.push(["你对现行制度有较强的保留，也愿意保留许多不成文的规矩。","You have serious reservations about existing institutions and would retain many informal conventions."]);
+  if (agree("95") && agree("117"))
+    notes.push(["你把探索数学视为最有趣的事。如果它几乎不能给社会带来价值，你投入其中的意愿仍会明显降低。","You find exploring mathematics more interesting than anything else. Your motivation would still drop substantially if it brought almost no social benefit."]);
+  if (agree("96") && agree("98"))
+    notes.push(["你喜欢琢磨未解的问题，也享受读懂一个早已为人熟知的证明。","You enjoy working on open problems and understanding proofs that others already know."]);
+  if (agree("102") && agree("56"))
+    notes.push(["你赞成给独立得到同一结果的人同等的学术评价，知道 AI 搜索的过程也会改变你对一个证明的审美感受。","You favor equal academic recognition for independent solutions, while knowing how AI searched for a proof can change your appreciation of its beauty."]);
+  if (agree("126") && agree("129"))
+    notes.push(["你认为数学界有责任向公众讲述数学的美，也希望每个人能自己决定是否参与科普。","You see conveying the beauty of mathematics as a responsibility of the community and would leave participation to each individual."]);
+  if (agree("120") && disagree("124"))
+    notes.push(["你看重追溯一个定理的来历，对考证其证明者能否算作数学贡献有所保留。","You value tracing the origins of a theorem and have reservations about counting the identification of its first prover as a contribution to mathematics."]);
+  if (agree("125") && agree("129"))
+    notes.push(["你认可科普可以构成数学贡献，也认为是否参与应由个人决定。","You recognize outreach as a possible contribution to mathematics and favor voluntary participation."]);
+  if (disagree("131") && agree("132"))
+    notes.push(["你认为家庭负担会影响研究机会，也反对把家境和地区当成从事数学研究的资格条件。","You see family obligations affecting research opportunities and reject making wealth and location conditions for pursuing mathematics."]);
+  if (agree("125") && agree("136"))
+    notes.push(["你认可向公众讲清数学思想的贡献，也认可吸引年轻人投身数学研究的贡献。","You recognize contributions both in explaining mathematics to the public and in bringing young people into research."]);
+  if (agree("137") && agree("138"))
+    notes.push(["你认为一个人可以在没有证明新命题的情况下加深理解，也认为把一个数学事实解释清楚总要证明某个命题。自己想通和向别人解释，可能是两件不同的事。","You think understanding can deepen without proving a new proposition and that explaining a mathematical fact always involves proving one. Seeing it for yourself and explaining it to someone else may be different activities."]);
+  if (disagree("137") && agree("141"))
+    notes.push(["你在意一个人是否证明了自己原先不知道的命题。这个命题在数学史上可能早已有了证明。","You see a role for proving something new to the person learning it, even if the result has long been known to mathematicians."]);
+  if (agree("138") && agree("24"))
+    notes.push(["你认可讲清已有证明的贡献，也认为解释本身包含新的论证。这个论证所涉及的命题未必会在论文中被单独列成定理。","You credit explanations of existing proofs and see a new argument within an explanation. The proposition it establishes may never appear as a separate theorem in a paper."]);
+  if (agree("76") && disagree("142"))
+    notes.push(["对于批量公布的 AI 解答，你对数学界减轻匿名发布所带来冲击的信心较强，对实名发布的情形信心较弱。","You are more confident that mathematicians can limit disruption from bulk AI solutions when the people posting them remain anonymous than when they use their own names."]);
+  else if (disagree("76") && agree("142"))
+    notes.push(["对于批量公布的 AI 解答，你对数学界应对实名发布的信心高于匿名发布。","You have more confidence in the field’s ability to handle bulk AI solutions when people post them under their own names than when they post anonymously."]);
+  if (agree("142") && disagree("143"))
+    notes.push(["同样是实名批量发布，题目明确提到巨额投入时，你对数学界减轻冲击的信心有所下降。","For bulk publication under real names, you express less confidence in the field’s ability to limit disruption when substantial spending is specified."]);
+  if (agree("143") && agree("144"))
+    notes.push(["你认为数学界很难阻止有人投入巨资批量攻题，也认为它有办法减轻这对在研工作的冲击。","You think it would be difficult to deter well-funded attempts to solve many problems at once, and that the field could still limit the disruption to ongoing research."]);
+  return notes;
+}
+function weights(q,lang) {
+  return Object.entries(q.weights).map(([key,w])=>dimensions[key][lang]+" "+signed(w)).join(" · ");
+}
+function showResults() {
+  $("#csvBackup").hidden=true;
+  $("#csvText").value="";
+  const {scores,result,notes}=report(questions,answers);
+  bilingual($("#type"),...result.title);
+  bilingual($("#interpretation"),...result.body);
+  bilingual($("#who"),...[0,1].map(i=>roles[role][i]+" · "+versions[version][i]+" · "+questions.length+[" 题"," items"][i]));
+  // 摘出和这份答卷最相关的几项，完整分数仍按题单顺序列出。
+  const examples = scores.filter(s => result.core && result.core[s.key]);
+  if (result.related) {
+    const rest = scores.filter(s=>s.mean * result.related[s.key] >= 1 && s.band!==3);
+    rest.sort((a,b)=>Math.abs(b.mean)-Math.abs(a.mean));
+    examples.push(...rest.slice(0,2));
+  }
+  setChildren($("#basis"),examples.map(s=>{
+    const part = document.createElement("div");
+    const name = document.createElement("span"), value = document.createElement("strong");
+    bilingual(name,...s.labels);
+    value.textContent=number(s.mean);
+    part.appendChild(name);
+    part.appendChild(value);
+    return part;
+  }));
+  $("#cross").hidden = !notes.length;
+  setChildren($("#summary"),notes.map(pair=>{
+    const p=document.createElement("p");
+    p.className="rule";
+    bilingual(p,...pair);
+    return p;
+  }));
+  setChildren($("#scores"),themes.filter(([, ,keys])=>scores.some(s=>keys.includes(s.key))).map(([zh,en,keys])=>{
+    const section=document.createElement("section"), heading=document.createElement("h3");
+    bilingual(heading,zh,en);
+    const list=document.createElement("div");
+    list.className="metrics";
+    setChildren(list,scores.filter(s=>keys.includes(s.key)).map(({labels,mean,band,count})=>{
+      const item=document.createElement("div");
+      item.className="stat";
+      item.innerHTML='<header><h4></h4><div><strong></strong><small></small></div></header><div class="track"></div><div class="poles"><span></span><span></span></div>';
+      bilingual(item.querySelector("h4"),labels[0],labels[1]);
+      item.querySelector("strong").textContent=number(mean);
+      bilingual(item.querySelector("small"),count+" 题"+(band===3?" · 视情形而定":""),count+" items"+(band===3?" · Mixed":""));
+      item.querySelector(".track").style.setProperty("--pos",(mean+3)/6*100+"%");
+      bilingual(item.querySelector(".poles span"),labels[2],labels[3]);
+      bilingual(item.querySelector(".poles span+span"),labels[4],labels[5]);
+      return item;
+    }));
+    section.appendChild(heading);
+    section.appendChild(list);
+    return section;
+  }));
+  setChildren($("#answers"),withHeadings((q,i)=>{
+    const b=document.createElement("button");
+    b.innerHTML='<span></span><span class="wording"></span><b></b>';
+    b.firstElementChild.textContent=pad(i+1);
+    const wording=b.querySelector(".wording"), key=document.createElement("span");
+    bilingual(wording,q.zh,q.en);
+    key.className="key";
+    bilingual(key,weights(q,0),weights(q,1));
+    wording.appendChild(key);
+    const v=answers.get(q.id), labels=choices[v+3];
+    bilingual(b.querySelector("b"),signed(v)+" "+labels[0],labels[1]);
+    b.onclick=()=>showQuestion(i);
+    return b;
+  }));
+  view("results");
+  $("#type").focus({preventScroll:true});
+}
+$("#restart").onclick = () => {
+  if (!confirm("清空答案并重新作答？\nClear all responses and restart?")) return;
+  answers.clear();
+  $("#csvText").value="";
+  $("#setup").reset();
+  updateCounts();
+  Array.prototype.forEach.call(document.querySelectorAll("details"),el => el.open=false);
+  view("setup");
+};
+$("#save").onclick = () => {
+  const {scores,result}=report(questions,answers);
+  const rows=[
+    ["数学工作者 / Works in mathematics","问卷版本 / Version","综合结果 / Overall result",
+      ...scores.map(s => s.labels[0]+" / "+s.labels[1]),...questions.map(q=>"Q"+q.id+" "+q.zh+" / "+q.en)],
+    [roles[role].join(" / "),versions[version].join(" / "),result.title.join(" / "),
+      ...scores.map(s=>s.mean.toFixed(2)),...questions.map(q=>answers.get(q.id))]
+  ];
+  const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+  $("#csvText").value=csv;
+  $("#csvBackup").hidden=false;
+  const a=document.createElement("a");
+  if (!("download" in a) || typeof Blob==="undefined" || !window.URL || !URL.createObjectURL) return;
+  try {
+    a.href=URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}));
+    a.download="数学与AI-Math-AI-"+version+"-"+Date.now()+".csv";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  } catch (err) {
+    $("#csvText").focus();
+  } finally {
+    if (a.parentNode) a.parentNode.removeChild(a);
+  }
+};
+$("#csvText").onfocus = () => $("#csvText").select();
+$("#preview").hidden=true;
+$("#setup").hidden=false;
+$("#help").hidden=false;
+$(".footnote").hidden=false;
+</script>
+</body>
+</html>

@@ -1,7 +1,33 @@
 import { pickNextIndex } from "./selection.js";
 
+function adaptPioEyes(model) {
+  // Pio's motions include blinks. Between motions the SDK would set both
+  // eyes to 1, but this model uses 0.5 for open eyes and 0.8–0.9 for smiles.
+  model.eyeBlink = null;
+  const eyes = ["PARAM_EYE_L_OPEN", "PARAM_EYE_R_OPEN"];
+  const motions = model.mainMotionManager;
+  const update = motions.updateParam.bind(motions);
+  motions.updateParam = rig => {
+    const active = update(rig);
+    // Some motions exceed the last visible smile before Cubism saves the pose.
+    for (const eye of eyes) {
+      if (rig.getParamFloat(eye) > 0.9) rig.setParamFloat(eye, 0.9);
+    }
+    return active;
+  };
+}
+
 // Adapter for the pinned Cubism 2 renderer.
-export function enableClassicInteractions(renderer) {
+export function enableClassicInteractions(renderer, characterId) {
+  if (characterId === "pio") {
+    // init() draws the first frame synchronously once the model is ready.
+    const startDraw = renderer.startDraw.bind(renderer);
+    renderer.startDraw = () => {
+      adaptPioEyes(renderer.live2DMgr.getModel());
+      startDraw();
+    };
+  }
+
   const initCanvas = renderer.initL2dCanvas.bind(renderer);
   const originalTap = renderer.modelTurnHead.bind(renderer);
   const pixel = new Uint8Array(4);
