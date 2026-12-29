@@ -1,0 +1,8 @@
+{{ $scss := resources.Get .source | resources.ExecuteAsTemplate .temp .ctx }}
+{{ $css := $scss | toCSS (dict "targetPath" .target "outputStyle" "expanded") }}
+{{ if hugo.IsProduction }}
+  {{ $css = $css | minify }}
+{{ end }}
+{{/* Refresh local previews when an imported stylesheet changes. */}}
+{{ $css = $css | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" />

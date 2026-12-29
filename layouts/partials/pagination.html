@@ -1,0 +1,41 @@
+{{ $pag := .Paginator }}
+{{ $total := $pag.TotalPages }}
+{{ $current := $pag.PageNumber }}
+{{ if gt $total 1 }}
+  {{/* Keep seven slots, including the first and last pages and any gaps. */}}
+  {{ $start := 1 }}
+  {{ $end := $total }}
+  {{ if gt $total 7 }}
+    {{ if le $current 4 }}
+      {{ $end = 5 }}
+    {{ else if ge $current (sub $total 3) }}
+      {{ $start = sub $total 4 }}
+    {{ else }}
+      {{ $start = sub $current 1 }}
+      {{ $end = add $current 1 }}
+    {{ end }}
+  {{ end }}
+
+  <nav id="page-nav" aria-label="分页，共 {{ $total }} 页" data-aos="{{ .Site.Params.animation.options.archive.nav }}">
+    {{ if $pag.HasPrev }}
+      <a class="extend prev" rel="prev" href="{{ $pag.Prev.URL }}">‹ {{ i18n "prev" }}</a>
+    {{ else }}
+      <span class="extend prev" aria-disabled="true">‹ {{ i18n "prev" }}</span>
+    {{ end }}
+    {{ range $pag.Pagers }}
+      {{ $n := .PageNumber }}
+      {{ if eq $n $current }}
+        <span class="page-number current" aria-current="page" data-total="{{ $total }}">{{ $n }}</span>
+      {{ else if or (eq $n 1) (eq $n $total) (and (ge $n $start) (le $n $end)) }}
+        <a class="page-number" href="{{ .URL }}" aria-label="{{ i18n "page" $n }}">{{ $n }}</a>
+      {{ else if or (eq $n 2) (eq $n (sub $total 1)) }}
+        <span class="page-gap" aria-hidden="true">…</span>
+      {{ end }}
+    {{ end }}
+    {{ if $pag.HasNext }}
+      <a class="extend next" rel="next" href="{{ $pag.Next.URL }}">{{ i18n "next" }} ›</a>
+    {{ else }}
+      <span class="extend next" aria-disabled="true">{{ i18n "next" }} ›</span>
+    {{ end }}
+  </nav>
+{{ end }}
